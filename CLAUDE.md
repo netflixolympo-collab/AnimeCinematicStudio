@@ -24,6 +24,9 @@
 - `seed_san` é dublê técnica (`status: tecnico`) e nunca aparece na série.
 - Mudou algo em `story/`? Rode `uv run python -m pipeline bible` para regenerar `docs/bible/` (nunca editar esses arquivos à mão).
 - Mudança visual permanente de personagem/cenário = `continuity_events` no episódio + trava em `continuity` da ficha.
-- Na nuvem: só perfil `preview`; renderizar um `--still` antes da animação inteira; conferir o quadro visualmente.
+- Movimento (Fase 3): nunca animar pernas por rotação; usar ações do ator (`performer.py`), que planeja passos
+  e resolve pernas por IK. Antes de renderizar movimento novo: `python tools/measure_shot.py` (pés < 0,5 cm, sem pops).
+- Física de cabelo/tecido = spring bones do VRM (via `secondary.py`); cadeias extras na ficha técnica (`secondary_chains`).
+- Na nuvem: só perfis `preview`/`demo`; renderizar um `--still` antes da animação inteira; conferir o quadro visualmente.
 - Todo asset de terceiros precisa de licença registrada em `docs/CREDITOS.md`.
 - Commits pequenos e frequentes; o ambiente de nuvem é efêmero.

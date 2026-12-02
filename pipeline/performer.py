@@ -357,9 +357,11 @@ class Performer:
         flat = Vector((target.x, target.y))
         to = flat - tl.root[s]
         f0 = s
-        if to.length > 0.6:
+        # ombro direito fica ~0,16 m à direita do centro: o alvo ideal está ~0,40 m à frente e um pouco à direita
+        shoulder = tl.root[s] + lm.rot2(tl.yaw[s], Vector((-0.16, 0.0)))
+        if (flat - shoulder).length > 0.48:
             yaw = math.atan2(to.x, -to.y)
-            goal = flat - lm.fwd(yaw) * 0.45
+            goal = flat - lm.fwd(yaw) * 0.40 + lm.rot2(yaw, Vector((0.12, 0.0)))
             f_app = s + self.fr(0.7)
             lm.plan_turn(tl, s, s + self.fr(0.25), yaw)
             lm.plan_shift(tl, s, f_app, lm.rot2(-yaw, goal - tl.root[s]))
@@ -391,8 +393,12 @@ class Performer:
 
     def _a_place(self, a, s, e, nxt):
         spec = self.prop_specs[a.prop]
-        p = Vector(a.place_at) + Vector((0, 0, spec.size[2] * 0.35))
+        # place_at = ponto onde a BASE do objeto apoia; a mão mira um pouco acima do centro
+        p = Vector(a.place_at) + Vector((0, 0, spec.size[2] * 0.5 + spec.size[2] * 0.35))
         self._reach(a, s, e, nxt, p, grab=False)
+        for at in self.attach:
+            if at.prop == a.prop and at.f_release is not None and not hasattr(at, "rest"):
+                at.rest = Vector(a.place_at) + Vector((0, 0, spec.size[2] * 0.5))
 
     def _finish_dips(self):
         tl = self.tl
@@ -465,7 +471,8 @@ class Performer:
             lat = d.hip_lateral * (1 if side == "left" else -1)
             hip_xy = tl.root[f] + rot2(tl.yaw[f], Vector((lat + shift_x, 0.0)))
             dxy = (Vector((ankle.x, ankle.y)) - hip_xy).length
-            reach = d.leg_length * 0.965  # folga: perna 100% reta deixa o IK instável (singularidade)
+            # folga do IK: em movimento a perna 100% reta é instável (singularidade); parada pode quase esticar
+            reach = d.leg_length * (0.988 - 0.023 * min(1.0, tl.speed[f] / 1.0))
             if dxy < reach:
                 limit = min(limit, ankle.z + math.sqrt(reach * reach - dxy * dxy) - d.hip_height)
         return Vector((shift_x, 0.0, min(want, limit)))
@@ -556,6 +563,23 @@ class Performer:
             out[f] = pose
         return out
 
+    def _settle_prop(self, at: Attach, obj, f: int):
+        """Objeto solto: cai (gravidade) e desliza até o ponto de apoio, voltando à orientação em pé."""
+        if not hasattr(at, "_rel"):
+            at._rel = (obj.location.copy(), obj.rotation_quaternion.copy(), f)
+        p0, r0, f0 = at._rel
+        rest = getattr(at, "rest", Vector((p0.x, p0.y, self.prop_specs[at.prop].size[2] / 2)))
+        t = (f - f0) / self.fps
+        drop = max(0.0, p0.z - rest.z)
+        t_fall = math.sqrt(2 * drop / lm.G) if drop > 0 else 0.05
+        u = min(1.0, t / max(0.05, t_fall))
+        xy = Vector((p0.x, p0.y)).lerp(Vector((rest.x, rest.y)), ease(u))
+        z = max(rest.z, p0.z - 0.5 * lm.G * t * t)
+        obj.location = (xy.x, xy.y, z)
+        obj.rotation_quaternion = r0.slerp(Quaternion(), ease(u))
+        obj.keyframe_insert("location", frame=f)
+        obj.keyframe_insert("rotation_quaternion", frame=f)
+
     def _hand_ik(self, side: str, f: int):
         for h in self.hand_ik:
             if h.side == side and h.f0 <= f <= h.f1:
@@ -601,6 +625,7 @@ class Performer:
                 if f < at.f_grab:
                     continue
                 if at.f_release is not None and f > at.f_release:
+                    self._settle_prop(at, obj, f)
                     continue
                 if i not in offsets:
                     if at.canonical:

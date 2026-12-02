@@ -6,7 +6,6 @@ import shutil
 from pathlib import Path
 
 import bpy
-from mathutils import Euler, Vector
 
 from . import camera as camera_mod
 from . import location as location_mod
@@ -123,7 +122,8 @@ def build(shot: Shot, bible: SeriesBible, chars: dict, locs: dict, profile: Rend
     _PERF.update(performances)
 
     follow = actors[shot.camera.follow].armature if shot.camera.follow else None
-    camera_mod.build(shot.camera, scene, shot.frames, follow)
+    path = performances[shot.camera.follow].timeline.root if shot.camera.follow else None
+    camera_mod.build(shot.camera, scene, shot.frames, follow, follow_path=path)
     scene.frame_set(1)
     return scene
 

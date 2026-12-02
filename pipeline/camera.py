@@ -7,7 +7,7 @@ from mathutils import Vector
 from .schema import Camera
 
 
-def build(cam: Camera, scene, frames: int, follow_obj=None):
+def build(cam: Camera, scene, frames: int, follow_obj=None, follow_path=None):
     data = bpy.data.cameras.new("CAM")
     data.lens = cam.lens_mm
     data.sensor_width = 36
@@ -18,7 +18,7 @@ def build(cam: Camera, scene, frames: int, follow_obj=None):
 
     target = bpy.data.objects.new("CAM_target", None)
     scene.collection.objects.link(target)
-    if follow_obj is not None:
+    if follow_obj is not None and follow_path is None:
         target.parent = follow_obj
     tc = ob.constraints.new("TRACK_TO")
     tc.target = target
@@ -30,6 +30,13 @@ def build(cam: Camera, scene, frames: int, follow_obj=None):
         target.location = key.target
         ob.keyframe_insert("location", frame=f)
         target.keyframe_insert("location", frame=f)
+    if follow_path is not None:
+        # segue a TRAJETÓRIA planejada (suave), não o esqueleto animado em 2s — câmera sem trancos
+        off = Vector(cam.start.target)
+        for f in range(1, frames + 1):
+            p = follow_path[f]
+            target.location = (p.x + off.x, p.y + off.y, off.z)
+            target.keyframe_insert("location", frame=f)
     interp = "BEZIER" if cam.easing == "ease" else "LINEAR"
     for o in (ob, target):
         for fc in o.animation_data.action.fcurves if hasattr(o.animation_data.action, "fcurves") else _fcurves(o):

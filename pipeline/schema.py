@@ -137,7 +137,7 @@ class Location(Strict):
     name: str
     status: Status = "proposta"
     approval: str = ""
-    generator: Literal["procedural_ruins", "planejado"] = "planejado"
+    generator: Literal["procedural_ruins", "test_stage", "planejado"] = "planejado"
     seed: int = 7
     lighting: Literal["moonlit", "ember_dusk"] = "moonlit"
     lighting_mood: str = ""  # preset narrativo de story/world/look.yaml

@@ -21,6 +21,13 @@ render_profiles:
     frame_step: 2              # só na nuvem: CPU leva ~1,5 s por amostra
     volumetrics: false
     line_art: true
+  demo:                      # nuvem: demonstrações técnicas da Fase 3 (o mais barato possível)
+    engine: BLENDER_EEVEE
+    resolution: {width: 400, height: 225}
+    eevee_samples: 2
+    frame_step: 2
+    volumetrics: false
+    line_art: false
   final:                     # Windows, GTX 1660 Super (6 GB)
     engine: BLENDER_EEVEE
     resolution: {width: 1920, height: 1080}

@@ -10,7 +10,12 @@ Isso permite que o Claude edite histórias, revise, re-renderize e compare — s
 | `schema.py` | Modelos pydantic da bíblia, personagens, cenários e planos; `validate_all` faz checagens de continuidade |
 | `blender_env.py` | Cena limpa + ativação do add-on VRM incorporado |
 | `rig.py` | `VrmCharacter`: importa VRM, mapeia ossos humanoides, converte rotações do espaço de repouso para o osso, lê expressões |
-| `motion.py` | Ciclos procedurais: `idle`, `walk`, `cast`; piscadas |
+| `performer.py` | **Ator (Fase 3)**: ações → trajetória → passos → IK de pernas/braços → camadas → keyframes; objetos na mão |
+| `locomotion.py` | **Planejador de passos (Fase 3)**: raiz em cadeia, passos orientados a eventos, pés presos ao chão |
+| `clips.py` | **Clipes de tronco/cabeça/braços (Fase 3)** por ação, olhar distribuído, gestos, combate |
+| `secondary.py` | **Física secundária (Fase 3)**: spring bones do VRM assadas frame a frame, auditoria, cadeias extras |
+| `analysis.py` | **Métricas (Fase 3)**: deslizamento/contato dos pés, pops, interpenetração aproximada |
+| `motion.py` | Piscadas |
 | `look.py` | Render (EEVEE/Cycles, GPU automática), céu, lua, preenchimento, recorte, névoa, cel-shading, Line Art |
 | `location.py` | Cenário procedural "ruínas do templo" (semente fixa) |
 | `camera.py` | Lente, movimento com easing, alvo, câmera na mão (ruído), profundidade de campo, seguir personagem |
@@ -24,6 +29,9 @@ Isso permite que o Claude edite histórias, revise, re-renderize e compare — s
    então trocar a dublê Seed-san pelo elenco definitivo do VRoid não exige reescrever planos.
 3. `continuity` na ficha do personagem guarda estados fixos (figurino, ferimentos), checados pelo validador (a ampliar).
 
+## Motor de movimento (Fase 3)
+Ver `docs/fase3/BIBLIOTECA_DE_MOVIMENTOS.md` e `docs/fase3/RELATORIO_TECNICO.md`.
+
 ## Próximas extensões previstas
-IK de pés (sem deslizar), spring bones (cabelo/roupa), biblioteca de ações em `.blend`/BVH, Piper TTS + Rhubarb lip sync,
+Biblioteca de ações capturadas (BVH/mocap livre) como camada opcional, Piper TTS + Rhubarb lip sync,
 cenários `.blend` feitos à mão, pós-produção (bloom/glare via compositor), Remotion opcional para títulos.

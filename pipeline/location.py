@@ -23,7 +23,37 @@ def _obj(name, mesh_op, coll, **kw):
     return o
 
 
+def _grid_material():
+    """Chão quadriculado (50 cm): qualquer deslizamento de pé fica visível a olho nu."""
+    m = bpy.data.materials.new("stage_grid")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    diff = nt.nodes.new("ShaderNodeBsdfDiffuse")
+    chk = nt.nodes.new("ShaderNodeTexChecker")
+    chk.inputs["Scale"].default_value = 40.0  # plano de 20 m -> quadrados de 50 cm
+    chk.inputs["Color1"].default_value = (0.20, 0.21, 0.27, 1)
+    chk.inputs["Color2"].default_value = (0.11, 0.115, 0.15, 1)
+    nt.links.new(chk.outputs["Color"], diff.inputs["Color"])
+    nt.links.new(diff.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def build_test_stage(loc: Location, scene):
+    coll = bpy.data.collections.new(f"LOC_{loc.id}")
+    scene.collection.children.link(coll)
+    g = _obj("stage_floor", bpy.ops.mesh.primitive_plane_add, coll, size=20)
+    g.data.materials.append(_grid_material())
+    back = _obj("stage_backdrop", bpy.ops.mesh.primitive_plane_add, coll, size=40, location=(-12, 0, 6))
+    back.rotation_euler = (0, math.radians(90), 0)
+    back.data.materials.append(toon_material("backdrop", (0.06, 0.07, 0.12), 0.6))
+    return coll
+
+
 def build(loc: Location, scene):
+    if loc.generator == "test_stage":
+        return build_test_stage(loc, scene)
     coll = bpy.data.collections.new(f"LOC_{loc.id}")
     scene.collection.children.link(coll)
     rnd = random.Random(loc.seed)

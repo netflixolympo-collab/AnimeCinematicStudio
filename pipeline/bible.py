@@ -271,7 +271,7 @@ def _swatches(p: dict[str, str]) -> str:
 def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
     uni, look, seasons, cont = load_universe(), load_look(), load_seasons(), load_continuity()
     chars = {k: c for k, c in load_characters().items() if c.status != "tecnico"}
-    locs = load_locations()
+    locs = {k: v for k, v in load_locations().items() if v.status != "tecnico"}
     L: list[str] = []
     a = L.append
     a(f"# {uni.working_title} — Bíblia da Série\n")

@@ -1,0 +1,9 @@
+# CENÁRIO TÉCNICO (não pertence à série): palco plano com grade de 50 cm para testes de movimento.
+id: test_stage
+name: "Palco de testes (técnico)"
+status: tecnico
+generator: test_stage
+lighting: moonlit
+lighting_mood: luar_frio
+fog_density: 0.0
+description: "Chão quadriculado de 50 cm e fundo neutro. Usado só pela Fase 3 para verificar pés, peso e transições."

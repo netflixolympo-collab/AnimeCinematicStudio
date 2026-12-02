@@ -28,6 +28,13 @@ Resultado em `out\TECH-TEST\final\`. Anote o tempo por quadro que aparece no log
 - Para editar personagens VRM no Blender com interface, instale o add-on VRM pelo menu
   *Edit → Preferences → Get Extensions → "VRM format"*.
 
+## Fase 3 no Windows
+```powershell
+uv run python -m pipeline render story\tests\motion_lib.yaml --profile final   # demonstrações de movimento em 1080p
+uv run python tools\measure_shot.py story\tests\motion_lib.yaml              # métricas (não precisa de GPU)
+uv run pytest -q                                                              # inclui os testes de movimento
+```
+
 ## Notas sobre a GTX 1660 Super (6 GB)
 - EEVEE é o motor principal (rápido, ideal para toon).
 - Cycles também funciona via CUDA/OptiX (sem núcleos RT, então mais lento); é detectado automaticamente.
