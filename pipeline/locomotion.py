@@ -47,6 +47,10 @@ class RigDims:
     stance_width: float  # metade da distância entre os pés parados
     ball_forward: float = 0.14  # do tornozelo até a "bola do pé" (onde os dedos dobram)
     ball_height: float = 0.015
+    scale: float = 1.0  # perna do modelo / perna de referência (0,731 m): distâncias do motor escalam com isto
+    head_height: float = 1.33  # altura da cabeça em repouso (para mirar o olhar)
+    arm_length: float = 0.55  # braço + antebraço
+    shoulder_lateral: float = 0.16  # distância lateral do ombro (cabeça do braço) ao centro
 
 
 @dataclass
@@ -200,10 +204,13 @@ def gait_steps(tl: Timeline, dims: RigDims, f0: int, f1: int, kind: str, speed: 
         return lerp(0.62, 0.30, runf(v))
 
     def stride(v: float) -> float:
-        # comprimento de UM passo, proporcional à perna (Seed-san: perna 0,73 m -> ~0,50 m a 1,2 m/s)
+        # comprimento de UM passo, proporcional à perna (Seed-san: perna 0,73 m -> ~0,50 m a 1,2 m/s).
+        # Semelhança dinâmica: usa a velocidade EQUIVALENTE para o tamanho do corpo (v / raiz da escala),
+        # então uma pessoa menor dá passos relativamente mais longos na mesma velocidade, como na vida real.
         if kind == "turn":
             return leg * 0.45
-        return lerp(leg * (0.30 + 0.32 * v), leg * (0.55 + 0.30 * v), runf(v))
+        ve = v / math.sqrt(max(dims.scale, 0.2))
+        return lerp(leg * (0.30 + 0.32 * ve), leg * (0.55 + 0.30 * ve), runf(v))
 
     def period(v: float) -> float:
         if kind == "turn":
@@ -236,7 +243,7 @@ def gait_steps(tl: Timeline, dims: RigDims, f0: int, f1: int, kind: str, speed: 
         T = period(v)
         duty = duty_of(v)
         r = runf(v)
-        arc = 0.06 if kind == "turn" else lerp(0.09, 0.15, r)
+        arc = (0.06 if kind == "turn" else lerp(0.09, 0.15, r)) * dims.scale
         f_lift = t_lift
         f_land = min(tl.n, f_lift + max(4, int(round((1 - duty) * T * fps))))
         v_land = tl.speed[f_land]
@@ -291,14 +298,14 @@ def settle(tl: Timeline, dims: RigDims, f: int, frames_per_step: int = 8):
         cur_yaw = last.yaw if last else tl.yaw[1]
         target = tl.stance(f, side, dims)
         err = (target - cur).length + abs(wrap(tl.yaw[f] - cur_yaw)) * 0.15
-        if err > 0.045:
+        if err > 0.045 * dims.scale:
             need.append((err, side, target))
     need.sort(reverse=True)
     start = max(f, max((s[-1].f_land for s in tl.swings.values() if s), default=0) + 1)
     for _err, side, target in need:
         if start + frames_per_step > tl.n:
             break
-        tl.add_swing(side, Swing(start, start + frames_per_step, target, tl.yaw[f], arc=0.05, toe_off=10, heel_strike=6))
+        tl.add_swing(side, Swing(start, start + frames_per_step, target, tl.yaw[f], arc=0.05 * dims.scale, toe_off=10, heel_strike=6))
         start += frames_per_step + 1
 
 
@@ -328,7 +335,11 @@ def foot_state(tl: Timeline, side: str, f: int, dims: RigDims, body_offset: Vect
                 return Vector((xy.x, xy.y, z + tuck)), yaw, -6.0 * ease(u)
             a3 = _planted(prev_pos, prev_yaw, s.toe_off, dims)  # pose exata de saída (calcanhar já erguido)
             b3 = _planted(s.pos, s.yaw, -s.heel_strike, dims)  # pose exata de chegada (calcanhar primeiro)
-            e = 0.4 * u + 0.6 * ease(u)  # perfil mais uniforme: menos pico de velocidade no meio do passo
+            # perfil do passo: passos curtos (poucos quadros) ficam mais lineares para não concentrar o
+            # movimento numa única pose (com animação em 2s isso viraria um "estalo")
+            n_frames = max(1, s.f_land - s.f_lift)
+            lin = 0.4 if n_frames >= 10 else 0.4 + 0.5 * (10 - n_frames) / 6
+            e = min(1.0, lin) * u + (1 - min(1.0, lin)) * ease(u)
             xy = Vector((a3.x, a3.y)).lerp(Vector((b3.x, b3.y)), e)
             z = a3.z + (b3.z - a3.z) * e + s.arc * math.sin(math.pi * u) ** 0.8
             pitch = s.toe_off * (1 - ease(u * 1.6)) - s.heel_strike * ease((u - 0.55) / 0.45)

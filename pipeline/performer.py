@@ -67,6 +67,9 @@ class Performance:
     planted: dict[str, list[tuple[int, int]]]  # intervalos em que cada pé deve estar parado
     secondary: dict = field(default_factory=dict)  # estatísticas da física secundária
     impact_frames: set = field(default_factory=set)  # quadros de impacto intencionais (golpe/tranco): sem filtro
+    warnings: list = field(default_factory=list)
+    knee_check: dict = field(default_factory=dict)  # verificação do joelho após a calibração (m)
+    pole_angle: dict = field(default_factory=dict)
 
 
 # ------------------------------------------------------------------ medidas e rig
@@ -76,11 +79,19 @@ def measure(c: VrmCharacter) -> RigDims:
     toe_tail = b[c.bones["left_toes"]].tail_local if "left_toes" in c.bones else ft.tail_local
     ball = b[c.bones["left_toes"]].head_local if "left_toes" in c.bones else ft.tail_local
     lat = abs(th.head_local.x)
+    ua, hd = b[c.bones["right_upper_arm"]], b[c.bones["right_hand"]]
+    leg = (th.head_local - sh.head_local).length + (sh.head_local - sh.tail_local).length
+    from .compat import REFERENCE_LEG
+
     return RigDims(hip_lateral=lat, hip_height=th.head_local.z, hips_bone_height=b[c.bones["hips"]].head_local.z,
                    leg_length=(th.head_local - sh.head_local).length + (sh.head_local - sh.tail_local).length,
                    ankle_height=ft.head_local.z, toe_forward=abs(toe_tail.y - ft.head_local.y) * 0.9,
                    heel_back=0.045, stance_width=lat * 1.08,
-                   ball_forward=abs(ball.y - ft.head_local.y), ball_height=max(0.0, ball.z))
+                   ball_forward=abs(ball.y - ft.head_local.y), ball_height=max(0.0, ball.z),
+                   scale=leg / REFERENCE_LEG, head_height=b[c.bones["head"]].head_local.z,
+                   # ombro -> punho (não soma ossos: alguns modelos têm osso extra de torção no antebraço)
+                   arm_length=(ua.head_local - hd.head_local).length,
+                   shoulder_lateral=abs(ua.head_local.x))
 
 
 def _empty(scene, name: str, kind: str = "SPHERE", size: float = 0.04):
@@ -127,26 +138,48 @@ class Rig:
         self.pole[side].location = Vector((p.x, p.y, self.dims.hip_height * 0.6 + dz))
 
     def _calibrate_poles(self):
-        """Escolhe o pole_angle que faz o joelho apontar para a frente (depende da orientação dos ossos do modelo)."""
+        """Ângulo de polo por VARREDURA CONTÍNUA (15° e depois 1°): o joelho deve apontar para a frente (-Y) e
+        ficar no plano da perna. Depois verifica; se falhar, o modelo é recusado (não segue com joelho torto)."""
         arm, d = self.c.armature, self.dims
         root = Vector((arm.location.x, arm.location.y))
+        lift = 0.25 * d.leg_length  # dobra o joelho o suficiente para a direção ficar bem definida
         for side in SIDES:
             lat = d.hip_lateral * (1 if side == "left" else -1)
-            self.place_foot(side, Vector((lat, 0.0, d.ankle_height + 0.18)), 0.0, 0.0)
+            self.place_foot(side, Vector((lat, 0.0, d.ankle_height + lift)), 0.0, 0.0)
             self.place_pole(side, root, 0.0, 0.0)
-        best = {}
+        self.pole_angle, self.knee_check = {}, {}
         for side in SIDES:
             con = self.c.pbone(f"{side}_lower_leg").constraints["IK_leg"]
-            scores = []
-            for ang in (-90, 0, 90, 180):
-                con.pole_angle = math.radians(ang)
+
+            def score(ang_deg: float) -> float:
+                con.pole_angle = math.radians(ang_deg)
                 bpy.context.view_layer.update()
-                knee = arm.matrix_world @ self.c.pbone(f"{side}_lower_leg").head
-                hip = arm.matrix_world @ self.c.pbone(f"{side}_upper_leg").head
-                scores.append((-(knee.y - hip.y) - 2 * abs(knee.x - hip.x), ang))
-            best[side] = max(scores)[1]
-            con.pole_angle = math.radians(best[side])
-        self.pole_angle = best
+                f_, lat_ = self._knee_offsets(side)
+                return f_ - 2.0 * abs(lat_)
+
+            best = max(range(-180, 180, 15), key=score)
+            best = max((best + k for k in range(-15, 16)), key=score)
+            score(best)
+            fwd_, lat_ = self._knee_offsets(side)
+            self.pole_angle[side] = ((best + 180) % 360) - 180
+            self.knee_check[side] = {"forward_m": round(fwd_, 4), "lateral_m": round(lat_, 4)}
+            if fwd_ < 0.08 * d.leg_length or abs(lat_) > 0.03 * d.leg_length:
+                from .compat import CompatReport, IncompatibleModel
+
+                rep = CompatReport(model=self.c.id)
+                rep.add("ERRO", "JOELHO_NAO_CALIBRA",
+                        f"perna {side}: melhor polo {best}° deixa o joelho {fwd_:.3f} m à frente e {lat_:.3f} m "
+                        "fora do plano. Verifique a orientação dos ossos da perna no modelo.")
+                raise IncompatibleModel(rep)
+
+    def _knee_offsets(self, side: str) -> tuple[float, float]:
+        """(quanto o joelho está à frente da linha quadril-tornozelo, desvio lateral do plano da perna) em m."""
+        arm = self.c.armature
+        hip = arm.matrix_world @ self.c.pbone(f"{side}_upper_leg").head
+        knee = arm.matrix_world @ self.c.pbone(f"{side}_lower_leg").head
+        ankle = arm.matrix_world @ self.c.pbone(f"{side}_lower_leg").tail
+        mid = (hip + ankle) / 2
+        return -(knee.y - mid.y), (knee.x - hip.x)
 
 
 # ------------------------------------------------------------------ ator
@@ -167,6 +200,7 @@ class Performer:
         self.base_dip = [0.0] * (self.n + 2)
         self.seed = abs(hash(ch.id)) % 97
         self.impact: set[int] = set()
+        self.warnings: list[str] = []
         for p in shot.props:
             if p.held_by == ch.id:
                 self.attach.append(Attach(p.id, p.hand, 1, None, canonical=True))
@@ -222,7 +256,8 @@ class Performer:
     def _locomote_chain(self, chain, nxt):
         segs = []
         for a, s, e in chain:
-            speed = a.speed or (1.2 if a.type == "walk" else 3.6)
+            # velocidade padrão escala com a raiz da perna (semelhança dinâmica: um gigante anda mais rápido)
+            speed = a.speed or (1.2 if a.type == "walk" else 3.6) * math.sqrt(self.dims.scale)
             segs.append((s, e, speed, [Vector(p) for p in a.path] if a.path else None))
         s0, e1 = chain[0][1], chain[-1][2]
         lm.plan_locomotion(self.tl, segs)
@@ -254,7 +289,7 @@ class Performer:
             t = (f - s) / self.fps
             crouch = clips.window(t, 0, t_take) * (1 - clips.window(t, t_take, t_take + 0.07))
             absorb = clips.window(t, t_land, t_land + 0.07) * (1 - clips.window(t, t_land + 0.12, t_land + 0.55))
-            tl.dip[f] += -0.17 * crouch - 0.22 * absorb
+            tl.dip[f] += (-0.17 * crouch - 0.22 * absorb) * d.scale
         for side in SIDES:
             tl.add_swing(side, Swing(f_take, f_land, tl.stance(f_land, side, d), tl.yaw[f_land], arc=0.0, mode="air",
                                      toe_off=28, heel_strike=0))
@@ -267,33 +302,33 @@ class Performer:
         abrir as pernas além do alcance (senão o quadril teria de quase sentar no chão)."""
         tl, d = self.tl, self.dims
         vec = {"left": Vector((0.80, 0.0)), "right": Vector((-0.80, 0.0)), "back": Vector((0.0, 0.75)),
-               "forward": Vector((0.0, -0.75))}[a.direction]
+               "forward": Vector((0.0, -0.75))}[a.direction] * d.scale
         f_m0, f_m1, f_end = s + self.fr(0.06), s + self.fr(0.40), min(self.n, s + self.fr(0.85))
         lm.plan_shift(tl, f_m0, f_m1, vec, curve=lambda u: ease(u) * 0.6 + (1 - (1 - u) ** 2) * 0.4)
         lead = "left" if a.direction in ("left", "back") else "right"
         trail = "right" if lead == "left" else "left"
         mid = s + self.fr(0.22)
         tl.add_swing(lead, Swing(s + 1, mid, tl.stance(mid, lead, d) + lm.rot2(tl.yaw[mid], vec * 0.25),
-                                 tl.yaw[mid], arc=0.07, toe_off=18, heel_strike=4))
+                                 tl.yaw[mid], arc=0.07 * d.scale, toe_off=18, heel_strike=4))
         tl.add_swing(trail, Swing(s + self.fr(0.12), s + self.fr(0.42), tl.stance(f_m1, trail, d), tl.yaw[f_m1],
-                                  arc=0.06, toe_off=18, heel_strike=4))
+                                  arc=0.06 * d.scale, toe_off=18, heel_strike=4))
         for f in range(s, f_end + 1):
             t = (f - s) / self.fps
-            tl.dip[f] += -0.12 * math.sin(math.pi * min(1.0, t / 0.65))
+            tl.dip[f] += -0.12 * d.scale * math.sin(math.pi * min(1.0, t / 0.65))
         self.overlays.append(Overlay(s, f_end, clips.dodge, blend_in=2, blend_out=6, params={"direction": a.direction}))
         self._settle_if_idle(f_end, nxt)
 
     def _a_attack(self, a, s, e, nxt):
         tl, d = self.tl, self.dims
-        dist = a.distance or 0.35
+        dist = a.distance or 0.35 * d.scale
         f_l0, f_l1, f_end = s + self.fr(0.22), s + self.fr(0.45), min(self.n, s + self.fr(1.45))
         lm.plan_shift(tl, f_l0, f_l1, Vector((0.0, -dist)))
-        front = lm.rot2(tl.yaw[f_l1], Vector((0.0, -0.22)))
+        front = lm.rot2(tl.yaw[f_l1], Vector((0.0, -0.22 * d.scale)))
         tl.add_swing("right", Swing(s + self.fr(0.18), s + self.fr(0.40), tl.stance(f_l1, "right", d) + front,
-                                    tl.yaw[f_l1], arc=0.07, toe_off=16, heel_strike=10))
+                                    tl.yaw[f_l1], arc=0.07 * d.scale, toe_off=16, heel_strike=10))
         for f in range(s, f_end + 1):
             t = (f - s) / self.fps
-            tl.dip[f] += -0.11 * clips.window(t, 0.2, 0.42) * (1 - clips.window(t, 0.8, 1.4))
+            tl.dip[f] += -0.11 * d.scale * clips.window(t, 0.2, 0.42) * (1 - clips.window(t, 0.8, 1.4))
         self.overlays.append(Overlay(s, f_end, clips.attack, blend_in=2, blend_out=6))
         self.impact.update(range(s + self.fr(0.28), s + self.fr(0.50) + 1))
         self._settle_if_idle(f_end, nxt)
@@ -301,16 +336,16 @@ class Performer:
     def _a_hit(self, a, s, e, nxt):
         tl, d = self.tl, self.dims
         back = {"forward": Vector((0.0, 0.42)), "back": Vector((0.0, -0.42)),
-                "left": Vector((-0.42, 0.0)), "right": Vector((0.42, 0.0))}[a.direction]
+                "left": Vector((-0.42, 0.0)), "right": Vector((0.42, 0.0))}[a.direction] * d.scale
         f_m1, f_end = s + self.fr(0.45), min(self.n, s + self.fr(1.2))
         lm.plan_shift(tl, s, f_m1, back, curve=lambda u: 1 - (1 - u) ** 2.5)
         tl.add_swing("left", Swing(s + 1, s + self.fr(0.26), tl.stance(s + self.fr(0.3), "left", d), tl.yaw[s],
-                                   arc=0.05, toe_off=8, heel_strike=4))
+                                   arc=0.05 * d.scale, toe_off=8, heel_strike=4))
         tl.add_swing("right", Swing(s + self.fr(0.24), s + self.fr(0.5), tl.stance(f_m1, "right", d), tl.yaw[s],
-                                    arc=0.05, toe_off=8, heel_strike=4))
+                                    arc=0.05 * d.scale, toe_off=8, heel_strike=4))
         for f in range(s, f_end + 1):
             t = (f - s) / self.fps
-            tl.dip[f] += -0.08 * math.exp(-t * 4) * (1 - math.exp(-t * 30))
+            tl.dip[f] += -0.08 * d.scale * math.exp(-t * 4) * (1 - math.exp(-t * 30))
         self.overlays.append(Overlay(s, f_end, clips.hit, blend_in=1, blend_out=8))
         self.impact.update(range(s, s + self.fr(0.18) + 1))
         self._settle_if_idle(f_end, nxt)
@@ -327,7 +362,7 @@ class Performer:
         delta_w = target - tl.root[s]
         local = lm.rot2(-tl.yaw[s], delta_w)
         lm.plan_shift(tl, s, f1, local)
-        dz_seat = top + 0.10 - d.hip_height
+        dz_seat = top + 0.10 * d.scale - d.hip_height
         for f in range(s, self.n + 1):
             u = ease((f - s) / max(1, f1 - s)) if f <= f1 else 1.0
             self.base_dip[f] = dz_seat * u
@@ -357,22 +392,27 @@ class Performer:
         to = flat - tl.root[s]
         f0 = s
         # ombro direito fica ~0,16 m à direita do centro: o alvo ideal está ~0,40 m à frente e um pouco à direita
-        shoulder = tl.root[s] + lm.rot2(tl.yaw[s], Vector((-0.16, 0.0)))
-        if (flat - shoulder).length > 0.48:
+        # ombro direito real do modelo; alcance confortável ~87% do braço (sem esticar 100%)
+        shoulder = tl.root[s] + lm.rot2(tl.yaw[s], Vector((-d.shoulder_lateral, 0.0)))
+        if (flat - shoulder).length > 0.87 * d.arm_length:
             yaw = math.atan2(to.x, -to.y)
-            goal = flat - lm.fwd(yaw) * 0.40 + lm.rot2(yaw, Vector((0.12, 0.0)))
+            goal = flat - lm.fwd(yaw) * 0.73 * d.arm_length + lm.rot2(yaw, Vector((0.75 * d.shoulder_lateral, 0.0)))
             f_app = s + self.fr(0.7)
             lm.plan_turn(tl, s, s + self.fr(0.25), yaw)
             lm.plan_shift(tl, s, f_app, lm.rot2(-yaw, goal - tl.root[s]))
-            tl.add_swing("right", Swing(s + 2, s + self.fr(0.4), tl.stance(f_app, "right", d), yaw, arc=0.06))
-            tl.add_swing("left", Swing(s + self.fr(0.38), s + self.fr(0.68), tl.stance(f_app, "left", d), yaw, arc=0.06))
+            tl.add_swing("right", Swing(s + 2, s + self.fr(0.4), tl.stance(f_app, "right", d), yaw, arc=0.06 * d.scale))
+            tl.add_swing("left", Swing(s + self.fr(0.38), s + self.fr(0.68), tl.stance(f_app, "left", d), yaw, arc=0.06 * d.scale))
             f0 = f_app
         dur = 1.4
         f_end = min(self.n, f0 + self.fr(dur))
+        if f_end > e + 1:
+            self.warnings.append(f"{a.type} '{a.prop}' precisa até o quadro {f_end} (intervalo no YAML termina em {e}): "
+                                 "a ação seguinte começa com esta ainda em andamento" +
+                                 (" — houve aproximação com passos (alvo fora do alcance do braço)" if f0 > s else ""))
         f_contact = f0 + self.fr(0.62)
         for f in range(f0, f_end + 1):
             u = (f - f0) / max(1, f_end - f0)
-            tl.dip[f] += -0.40 * math.sin(math.pi * ease(u)) * (1 if target.z < 0.5 else 0.4)
+            tl.dip[f] += -0.40 * d.scale * math.sin(math.pi * ease(u)) * (1 if target.z < 0.68 * d.hip_height else 0.4)
         self.overlays.append(Overlay(f0, f_end, clips.reach_down, blend_in=3, blend_out=5))
         self.hand_ik.append(HandIK("right", f0 + self.fr(0.15), f_contact - 2, f_contact + self.fr(0.12),
                                    f0 + self.fr(1.05), target.copy()))
@@ -437,7 +477,7 @@ class Performer:
             if s <= f <= e:
                 if a.look_at is not None:
                     tl = self.tl
-                    head = Vector((tl.root[f].x, tl.root[f].y, self.dims.hip_height + 0.55))
+                    head = Vector((tl.root[f].x, tl.root[f].y, self.dims.head_height))
                     dv = Vector(a.look_at) - head
                     yaw = math.degrees(wrap(lm._yaw_towards(Vector((dv.x, dv.y))) - tl.yaw[f]))
                     pitch = -math.degrees(math.atan2(dv.z, Vector((dv.x, dv.y)).length))
@@ -461,8 +501,8 @@ class Performer:
         tl, d = self.tl, self.dims
         k = min(1.0, tl.speed[f] / 1.3)
         phase = tl.phase[f]
-        shift_x = -(0.022 if tl.speed[f] < 2 else 0.012) * k * math.sin(2 * math.pi * phase)
-        shift_x += 0.006 * math.sin(f / self.fps * 2 * math.pi / 6.0 + self.seed * 0.7) * (1 - k)
+        shift_x = -(0.022 if tl.speed[f] < 2 else 0.012) * d.scale * k * math.sin(2 * math.pi * phase)
+        shift_x += 0.006 * d.scale * math.sin(f / self.fps * 2 * math.pi / 6.0 + self.seed * 0.7) * (1 - k)
         want = tl.dip[f] + tl.air[f]
         limit = 9.0
         for side in SIDES:
@@ -533,7 +573,11 @@ class Performer:
                     for kp in fc.keyframe_points:
                         kp.interpolation = "CONSTANT"
         self._bake_attachments(frames)
-        return Performance(tl, d, self.attach, self._planted_ranges(), impact_frames=set(self.impact))
+        for w in self.warnings:
+            print(f"[ator] {self.c.id}: AVISO: {w}")
+        return Performance(tl, d, self.attach, self._planted_ranges(), impact_frames=set(self.impact),
+                           warnings=list(self.warnings), knee_check=dict(self.rig.knee_check),
+                           pole_angle=dict(self.rig.pole_angle))
 
     def _smoothed_poses(self) -> dict:
         """Filtro 1-2-3-2-1 nas rotações de tronco/braços: arredonda trocas bruscas entre camadas.
