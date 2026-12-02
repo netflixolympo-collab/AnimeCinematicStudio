@@ -32,7 +32,7 @@ episodes:
       - "Plano de estabelecimento: milhares de lanternas subindo sobre o porto (silêncio, música suave)."
       - "Akane no telhado, cachecol ao vento; Hisae grita com ela lá de baixo."
       - "O céu racha: linha laranja sobre o mar. Lanternas se apagam em cadeia."
-      - "Fiapos (Utsuro pequenos) caem como gotas de tinta; Akane usa Passo de Sombra e Luas Crescentes."
+      - "Fiapos (Utsuro pequenos) caem como gotas de tinta; Akane desperta por instinto o Passo de Sombra e as Luas Crescentes, mas não consegue controlá-los."
       - "Um Casca enorme a encurrala — um anel dourado o bloqueia. Silhueta de um garoto de chapéu cônico no alto da ponte."
     characters: [akane, hisae, haru]
     locations: [kazahana]
@@ -43,7 +43,7 @@ episodes:
     title: "Pincel de Luz"
     logline: "Haru tenta curar um Utsuro em vez de destruí-lo; Akane acha loucura, até ver um rosto voltar."
     beats:
-      - "Haru se apresenta tropeçando; Tsumugi reclama no ombro."
+      - "Haru chega calmamente, comendo um bolinho de arroz enquanto o caos acontece ao redor; Tsumugi reclama no ombro."
       - "Selo de Luz em detalhe: o ideograma se desenha em câmera lenta."
       - "Círculo do Nome Verdadeiro: um Utsuro volta a ser um pescador assustado."
       - "Akane e Haru discutem métodos; Tsumugi faz piada."
@@ -79,6 +79,8 @@ episodes:
     locations: [kazahana]
     showcase: {class: ambos, skills: ["Luz e Sombra (técnica conjunta) — versão inicial"]}
     hook: "Fim do Arco 1: a dupla parte ao amanhecer."
+    continuity_events:
+      - {character: akane, key: traje, change: "troca o traje nobre de seda pelo antigo traje ninja do clã e passa a levar os dois tantō da família"}
   - id: EP05
     arc: A2
     title: "A Academia nas Nuvens"
@@ -128,13 +130,13 @@ episodes:
       - "Combate grande nas ruínas: Utsuro-marionetes em ondas."
       - "Luz e Sombra completo: selo vira lua cheia atrás de Akane."
       - "Círculo do Nome Verdadeiro em Mukuro: máscaras caem uma a uma."
-      - "Uma criança chorando no lugar; a mecha branca de Haru cresce."
+      - "Uma criança chorando no lugar; surge mais um fio dourado-luminoso no cabelo de Haru."
     characters: [akane, haru, tsumugi, mukuro]
     locations: [temple_ruins]
     showcase: {class: ambos, skills: ["Luz e Sombra (técnica conjunta)", "Onda Branca"]}
     hook: "Fim do Arco 2: no céu, o quarto fio se rompe."
     continuity_events:
-      - {character: haru, key: mecha_branca, change: "duas mechas brancas"}
+      - {character: haru, key: fios_dourados, change: "dois fios dourado-luminosos"}
   - id: EP09
     arc: A3
     title: "Mar de Cinzas"
@@ -194,4 +196,4 @@ episodes:
     continuity_events:
       - {location: kazahana, key: casa_de_cha, change: "reconstruída"}
       - {character: xogum_cinzento, key: mascara, change: "parte inferior quebrada"}
-      - {character: haru, key: mecha_branca, change: "franja metade branca"}
+      - {character: haru, key: fios_dourados, change: "franja metade dourado-luminosa"}

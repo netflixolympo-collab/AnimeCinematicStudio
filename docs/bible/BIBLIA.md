@@ -136,7 +136,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - Silhueta: Cachecol vermelho longo (2× a altura dela) esvoaçando + rabo de cavalo alto preso com um ornamento nobre + (a partir do EP04) dois tantō cruzados nas costas.
 - Cabelo: Preto-azulado, longo e muito bem cuidado, rabo de cavalo alto com ornamento de prata em forma de onda; franja assimétrica sobre o olho esquerdo.
 - Olhos: Violeta-claro, grandes e curiosos; brilham violeta ao usar técnicas.
-- Roupa: EP01–EP03 (proposta C2): traje nobre curto de seda azul-noite com bordados prateados de onda, mangas presas para correr. A partir do EP04: antigo traje ninja do clã, azul-noite com placas leves de aço-lunar, ajustado às pressas (fica um pouco grande no começo).
+- Roupa: EP01–EP03: traje nobre curto de seda azul-noite com bordados prateados de onda, mangas presas para correr. A partir do EP04: antigo traje ninja do clã, azul-noite com placas leves de aço-lunar, ajustado às pressas (fica um pouco grande no começo).
 - Acessórios: cachecol vermelho da mãe (sempre); ornamento de cabelo de prata em forma de onda; brinco de onda branca na orelha direita
 - Props (Blender): 2 tantō de aço-lunar da família (a partir do EP04; bainha nas costas, cabo para a direita); bolsinha de seda com moedas e grampos de ouro (que ela tenta usar como dinheiro)
 - Pose-assinatura: Na ponta dos pés no parapeito, segurando o cachecol contra o vento, olhando o horizonte com curiosidade.
@@ -150,18 +150,15 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - 02/12/2026 — v1 proposta (Fase 2): ninja solitária criada numa casa de chá, sarcástica, vingadora, treinada sozinha.
 - 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
 - 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (nascida em família nobre, criada com conforto e privilégios, meiga e curiosa, aprende a se virar). Volta para 'proposta' até a autora conferir. Massacre, Hisae como mãe adotiva, Jin e a mitologia preservados.
-
-> ⚠️ **Pendências para decisão da autora:**
-> - C1 — Origem nobre × acontecimentos aprovados: RESOLVIDO SEM ALTERAR outros arquivos. Os Shiranami eram uma CASA NOBRE de guardiões ninjas; após o massacre, a fortuna e a mansão de verão em Kazahana ficaram para a única herdeira. Hisae (ex-informante do clã) a salvou e a criou como mãe adotiva, administrando a mansão e os criados e proibindo treino de combate para mantê-la longe de vinganças. Continua valendo: 'última do clã', 'Hisae mãe adotiva', 'amiga de infância de Jin', massacre aos 5 anos. Confirme se aceita esta leitura.
-> - C2 — Visual nobre × conceito aprovado: PROPOSTA de evolução visual. EP01–EP03: traje nobre curto de seda (adaptado para correr), cachecol vermelho, sem armas próprias. EP04 (partida): veste o antigo traje ninja do clã, guardado na mansão, e leva os dois tantō da família. Exige um novo 'continuity_event' no EP04; aguarda autorização.
-> - C5 — EP01: as técnicas 'Passo de Sombra' e 'Luas Crescentes' continuam no episódio, mas passam a ser um DESPERTAR instintivo e desajeitado do sangue Shiranami (ela não sabe controlar, e por isso Haru precisa salvá-la). Nenhum texto do episódio precisa mudar; só a interpretação na hora de roteirizar.
+- 02/12/2026 — decisões da autora: C1 ACEITO (casa nobre Shiranami; Hisae a criou na mansão herdada). C2 APROVADO (traje nobre do EP01 ao EP03; traje ninja do clã e tantō a partir do EP04, registrado como evento de continuidade). C5 APROVADO (EP01: despertar instintivo e descontrolado; Haru precisa salvá-la; ela tem potencial, mas ainda não domina o Caminho da Sombra).
 
 **Travas de continuidade:**
 - *cachecol*: Vermelho #c7372f, sempre presente. Rasga no EP06 (ponta esquerda fica mais curta dali em diante).
 - *franja*: Sempre cobre o olho ESQUERDO.
-- *tantos*: A partir do EP04 (proposta C2): cruzados nas costas, cabo para a DIREITA (ela é destra).
+- *tantos*: A partir do EP04: cruzados nas costas, cabo para a DIREITA (ela é destra).
 - *brinco*: Só na orelha DIREITA.
 - *ornamento*: Ornamento de prata em onda no rabo de cavalo.
+- *traje*: EP01–EP03: traje nobre curto de seda azul-noite com bordados de onda. A partir do EP04: antigo traje ninja do clã.
 
 ### Haru Tsukishiro — Protagonista — o Mago
 
@@ -210,13 +207,10 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - 02/12/2026 — v1 proposta (Fase 2): órfão da Academia, curioso, otimista, fala demais quando nervoso; cabelo castanho com mecha branca.
 - 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
 - 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados.
-
-> ⚠️ **Pendências para decisão da autora:**
-> - C3 — Cabelo branco × trava 'mecha_branca' (eventos aprovados do EP08 e do EP12): com o cabelo já branco, a mecha branca deixa de marcar o custo da Centelha. PROPOSTA: a marca passa a ser fios DOURADO-LUMINOSOS que surgem a cada uso grande (EP01 um fio, EP08 dois, EP12 franja metade dourada). Exige trocar só o texto desses dois eventos; aguarda autorização.
-> - C4 — EP02 diz 'Haru se apresenta tropeçando'. Pode continuar (ele é calmo, mas desajeitado com coisas da cidade) ou virar 'Haru se apresenta sem pressa, comendo um bolinho de arroz no meio do caos'. Aguarda decisão.
+- 02/12/2026 — decisões da autora: C3 APROVADO (custo da Centelha = fios dourado-luminosos no cabelo branco; trava renomeada de mecha_branca para fios_dourados nos eventos do EP08 e do EP12). C4 TROCADO (EP02: Haru chega calmamente comendo um bolinho de arroz no meio do caos). Equilíbrio da dupla registrado como regra de continuidade.
 
 **Travas de continuidade:**
-- *mecha_branca*: PENDENTE (ver C3): o cabelo agora é todo branco; a marca do custo da Centelha precisa ser redefinida. Eventos do EP08/EP12 mantidos até decisão.
+- *fios_dourados*: Cabelo branco natural; cada uso grande de Centelha deixa um fio dourado-luminoso permanente: EP01 um fio; EP08 dois; EP12 franja metade dourada.
 - *pincel*: Sempre na mão DIREITA; ponta luminosa dourada.
 - *tsumugi*: Fica no ombro ESQUERDO quando não está em cena própria.
 - *remendos*: Robe com remendos no cotovelo direito e na barra.
@@ -606,7 +600,7 @@ Durante o Festival das Lanternas, o céu racha e Utsuro caem sobre Kazahana; Aka
 1. Plano de estabelecimento: milhares de lanternas subindo sobre o porto (silêncio, música suave).
 2. Akane no telhado, cachecol ao vento; Hisae grita com ela lá de baixo.
 3. O céu racha: linha laranja sobre o mar. Lanternas se apagam em cadeia.
-4. Fiapos (Utsuro pequenos) caem como gotas de tinta; Akane usa Passo de Sombra e Luas Crescentes.
+4. Fiapos (Utsuro pequenos) caem como gotas de tinta; Akane desperta por instinto o Passo de Sombra e as Luas Crescentes, mas não consegue controlá-los.
 5. Um Casca enorme a encurrala — um anel dourado o bloqueia. Silhueta de um garoto de chapéu cônico no alto da ponte.
 
 - Personagens: akane, hisae, haru
@@ -617,7 +611,7 @@ Durante o Festival das Lanternas, o céu racha e Utsuro caem sobre Kazahana; Aka
 #### EP02 — Pincel de Luz
 Haru tenta curar um Utsuro em vez de destruí-lo; Akane acha loucura, até ver um rosto voltar.
 
-1. Haru se apresenta tropeçando; Tsumugi reclama no ombro.
+1. Haru chega calmamente, comendo um bolinho de arroz enquanto o caos acontece ao redor; Tsumugi reclama no ombro.
 2. Selo de Luz em detalhe: o ideograma se desenha em câmera lenta.
 3. Círculo do Nome Verdadeiro: um Utsuro volta a ser um pescador assustado.
 4. Akane e Haru discutem métodos; Tsumugi faz piada.
@@ -653,6 +647,7 @@ Na ponte vermelha, a dupla descobre que o Selo de Haru cria sombras que Akane po
 - Cenários: kazahana
 - Técnica em destaque: ambos → Luz e Sombra (técnica conjunta) — versão inicial
 - Gancho: Fim do Arco 1: a dupla parte ao amanhecer.
+- **Continuidade:** akane.traje → troca o traje nobre de seda pelo antigo traje ninja do clã e passa a levar os dois tantō da família
 
 ### Arco A2 — A Trilha dos Oito Fios
 *Viagem, verdade sobre o Selo, rival revelado, combo Luz e Sombra.*
@@ -703,13 +698,13 @@ Combo completo Luz e Sombra derrota Mukuro; o Círculo de Haru revela que ele er
 1. Combate grande nas ruínas: Utsuro-marionetes em ondas.
 2. Luz e Sombra completo: selo vira lua cheia atrás de Akane.
 3. Círculo do Nome Verdadeiro em Mukuro: máscaras caem uma a uma.
-4. Uma criança chorando no lugar; a mecha branca de Haru cresce.
+4. Uma criança chorando no lugar; surge mais um fio dourado-luminoso no cabelo de Haru.
 
 - Personagens: akane, haru, tsumugi, mukuro
 - Cenários: temple_ruins
 - Técnica em destaque: ambos → Luz e Sombra (técnica conjunta), Onda Branca
 - Gancho: Fim do Arco 2: no céu, o quarto fio se rompe.
-- **Continuidade:** haru.mecha_branca → duas mechas brancas
+- **Continuidade:** haru.fios_dourados → dois fios dourado-luminosos
 
 ### Arco A3 — Eclipse
 *Fortaleza do Sol Negro, confronto com o Xogum, sacrifício e gancho.*
@@ -769,7 +764,7 @@ Na Fenda, Oboro oferece sua memória para segurar o Sétimo Fio; o Xogum é engo
 - Gancho: Fim da temporada: 'Restam quatro fios.' — cartão de título e prévia da 2ª temporada.
 - **Continuidade:** kazahana.casa_de_cha → reconstruída
 - **Continuidade:** xogum_cinzento.mascara → parte inferior quebrada
-- **Continuidade:** haru.mecha_branca → franja metade branca
+- **Continuidade:** haru.fios_dourados → franja metade dourado-luminosa
 
 ## 10. Regras de continuidade
 
@@ -778,6 +773,13 @@ Na Fenda, Oboro oferece sua memória para segurar o Sétimo Fio; o Xogum é engo
 - Nenhuma mudança visual permanente sem um 'continuity_event' registrado no episódio (story/arcs).
 - As 'travas' (campo continuity de cada ficha) valem em TODO plano até um evento mudá-las.
 - Lateralidade é sagrada: lado da franja, mão da arma, lado da máscara, orelha do brinco.
+
+**Dupla**
+- Equilíbrio obrigatório (decisão da autora, 02/12/2026): Haru ensina Akane a sobreviver, improvisar e enfrentar dificuldades; Akane apresenta a Haru experiências, arte, festas e conhecimentos que ele nunca teve.
+- Os dois aprendem um com o outro: nenhum episódio mostra só Akane evoluindo; o crescimento do Haru também precisa aparecer ao longo de cada arco.
+- A relação evolui naturalmente: amizade → confiança → cumplicidade. Possibilidade de sentimentos mais profundos só ao longo da série.
+- 1ª temporada: NADA de romance declarado (sem confissões, beijos ou declarações). Ternura e cumplicidade, sim.
+- Humor do contraste nunca humilha: Haru nunca ri de Akane por não saber algo simples; Akane nunca despreza a origem humilde de Haru.
 
 **Cores**
 - Cores dos personagens só pelas paletas das fichas; alterações exigem aprovação.

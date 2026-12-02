@@ -6,9 +6,8 @@ approval_history:
   - "02/12/2026 — v1 proposta (Fase 2): órfão da Academia, curioso, otimista, fala demais quando nervoso; cabelo castanho com mecha branca."
   - "02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D."
   - "02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados."
-review_notes:
-  - "C3 — Cabelo branco × trava 'mecha_branca' (eventos aprovados do EP08 e do EP12): com o cabelo já branco, a mecha branca deixa de marcar o custo da Centelha. PROPOSTA: a marca passa a ser fios DOURADO-LUMINOSOS que surgem a cada uso grande (EP01 um fio, EP08 dois, EP12 franja metade dourada). Exige trocar só o texto desses dois eventos; aguarda autorização."
-  - "C4 — EP02 diz 'Haru se apresenta tropeçando'. Pode continuar (ele é calmo, mas desajeitado com coisas da cidade) ou virar 'Haru se apresenta sem pressa, comendo um bolinho de arroz no meio do caos'. Aguarda decisão."
+  - "02/12/2026 — decisões da autora: C3 APROVADO (custo da Centelha = fios dourado-luminosos no cabelo branco; trava renomeada de mecha_branca para fios_dourados nos eventos do EP08 e do EP12). C4 TROCADO (EP02: Haru chega calmamente comendo um bolinho de arroz no meio do caos). Equilíbrio da dupla registrado como regra de continuidade."
+review_notes: []
 role: "Protagonista — o Mago"
 character_class: mago
 alias: "Pincel de Luz"
@@ -59,7 +58,7 @@ visual:
   references: ["lavradores e caminhantes de xilogravura ukiyo-e", "monge-calígrafo de pintura shan shui"]
 default_expression: relaxed
 continuity:
-  mecha_branca: "PENDENTE (ver C3): o cabelo agora é todo branco; a marca do custo da Centelha precisa ser redefinida. Eventos do EP08/EP12 mantidos até decisão."
+  fios_dourados: "Cabelo branco natural; cada uso grande de Centelha deixa um fio dourado-luminoso permanente: EP01 um fio; EP08 dois; EP12 franja metade dourada."
   pincel: "Sempre na mão DIREITA; ponta luminosa dourada."
   tsumugi: "Fica no ombro ESQUERDO quando não está em cena própria."
   remendos: "Robe com remendos no cotovelo direito e na barra."

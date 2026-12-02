@@ -74,5 +74,11 @@ def test_revised_protagonists_keep_history():
     for cid in ("akane", "haru"):
         c = chars[cid]
         assert c.status == "proposta"
-        assert len(c.approval_history) >= 3 and "aprovada" in c.approval_history[1]
-        assert c.review_notes
+        assert len(c.approval_history) >= 4 and "aprovada" in c.approval_history[1]
+        assert "decisões da autora" in c.approval_history[-1]
+        assert c.review_notes == []  # C1–C5 decididos
+
+
+def test_duo_balance_rule_registered():
+    rules = " ".join(bible.load_continuity().rules["dupla"])
+    assert "romance declarado" in rules and "aprendem um com o outro" in rules

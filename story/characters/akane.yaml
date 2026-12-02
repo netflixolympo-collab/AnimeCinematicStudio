@@ -6,10 +6,8 @@ approval_history:
   - "02/12/2026 — v1 proposta (Fase 2): ninja solitária criada numa casa de chá, sarcástica, vingadora, treinada sozinha."
   - "02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D."
   - "02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (nascida em família nobre, criada com conforto e privilégios, meiga e curiosa, aprende a se virar). Volta para 'proposta' até a autora conferir. Massacre, Hisae como mãe adotiva, Jin e a mitologia preservados."
-review_notes:
-  - "C1 — Origem nobre × acontecimentos aprovados: RESOLVIDO SEM ALTERAR outros arquivos. Os Shiranami eram uma CASA NOBRE de guardiões ninjas; após o massacre, a fortuna e a mansão de verão em Kazahana ficaram para a única herdeira. Hisae (ex-informante do clã) a salvou e a criou como mãe adotiva, administrando a mansão e os criados e proibindo treino de combate para mantê-la longe de vinganças. Continua valendo: 'última do clã', 'Hisae mãe adotiva', 'amiga de infância de Jin', massacre aos 5 anos. Confirme se aceita esta leitura."
-  - "C2 — Visual nobre × conceito aprovado: PROPOSTA de evolução visual. EP01–EP03: traje nobre curto de seda (adaptado para correr), cachecol vermelho, sem armas próprias. EP04 (partida): veste o antigo traje ninja do clã, guardado na mansão, e leva os dois tantō da família. Exige um novo 'continuity_event' no EP04; aguarda autorização."
-  - "C5 — EP01: as técnicas 'Passo de Sombra' e 'Luas Crescentes' continuam no episódio, mas passam a ser um DESPERTAR instintivo e desajeitado do sangue Shiranami (ela não sabe controlar, e por isso Haru precisa salvá-la). Nenhum texto do episódio precisa mudar; só a interpretação na hora de roteirizar."
+  - "02/12/2026 — decisões da autora: C1 ACEITO (casa nobre Shiranami; Hisae a criou na mansão herdada). C2 APROVADO (traje nobre do EP01 ao EP03; traje ninja do clã e tantō a partir do EP04, registrado como evento de continuidade). C5 APROVADO (EP01: despertar instintivo e descontrolado; Haru precisa salvá-la; ela tem potencial, mas ainda não domina o Caminho da Sombra)."
+review_notes: []
 role: "Protagonista — a Ninja"
 character_class: ninja
 alias: "A Última Onda"
@@ -51,7 +49,7 @@ visual:
   silhouette: "Cachecol vermelho longo (2× a altura dela) esvoaçando + rabo de cavalo alto preso com um ornamento nobre + (a partir do EP04) dois tantō cruzados nas costas."
   hair: "Preto-azulado, longo e muito bem cuidado, rabo de cavalo alto com ornamento de prata em forma de onda; franja assimétrica sobre o olho esquerdo."
   eyes: "Violeta-claro, grandes e curiosos; brilham violeta ao usar técnicas."
-  outfit: "EP01–EP03 (proposta C2): traje nobre curto de seda azul-noite com bordados prateados de onda, mangas presas para correr. A partir do EP04: antigo traje ninja do clã, azul-noite com placas leves de aço-lunar, ajustado às pressas (fica um pouco grande no começo)."
+  outfit: "EP01–EP03: traje nobre curto de seda azul-noite com bordados prateados de onda, mangas presas para correr. A partir do EP04: antigo traje ninja do clã, azul-noite com placas leves de aço-lunar, ajustado às pressas (fica um pouco grande no começo)."
   accessories: ["cachecol vermelho da mãe (sempre)", "ornamento de cabelo de prata em forma de onda", "brinco de onda branca na orelha direita"]
   props: ["2 tantō de aço-lunar da família (a partir do EP04; bainha nas costas, cabo para a direita)", "bolsinha de seda com moedas e grampos de ouro (que ela tenta usar como dinheiro)"]
   palette: {traje: "#1b1f3a", bordado: "#c9d2ea", cachecol: "#c7372f", aco_lunar: "#c9d2ea", pele: "#f6dccb", cabelo: "#151a2e", olhos: "#a493d6", tecnica: "#5b3fa8"}
@@ -64,6 +62,7 @@ default_expression: happy
 continuity:
   cachecol: "Vermelho #c7372f, sempre presente. Rasga no EP06 (ponta esquerda fica mais curta dali em diante)."
   franja: "Sempre cobre o olho ESQUERDO."
-  tantos: "A partir do EP04 (proposta C2): cruzados nas costas, cabo para a DIREITA (ela é destra)."
+  tantos: "A partir do EP04: cruzados nas costas, cabo para a DIREITA (ela é destra)."
   brinco: "Só na orelha DIREITA."
   ornamento: "Ornamento de prata em onda no rabo de cavalo."
+  traje: "EP01–EP03: traje nobre curto de seda azul-noite com bordados de onda. A partir do EP04: antigo traje ninja do clã."
