@@ -3,7 +3,7 @@
 | Fase | Entrega | Onde | Status |
 |---|---|---|---|
 | 0 | Estrutura do repositório, documentação, scripts nuvem/Windows | Nuvem | ✅ feito |
-| 1 | Teste técnico: Blender sem interface, VRM com esqueleto, caminhada/gesto/expressões, câmera, render EEVEE | Nuvem | ✅ feito (aguardando sua avaliação) |
+| 1 | Teste técnico: Blender sem interface, VRM com esqueleto, caminhada/gesto/expressões, câmera, render EEVEE — prévia em `docs/media/tech_test_preview.mp4` (480×270, ~10 min de render na CPU) | Nuvem | ✅ feito (aguardando sua avaliação) |
 | 2 | Bíblia real da série + fichas do elenco (texto) + escolha do visual | Nuvem | ⏸ precisa de aprovação |
 | 3 | Biblioteca de movimentos ampliada (correr, lutar, sentar, virar, olhar, pegar objetos), pés sem deslizar (IK), física de cabelo/roupa (spring bones) | Nuvem | ⏸ |
 | 4 | Visual: cenários mais ricos, névoa volumétrica, céu pintado, partículas, pós-processamento | Nuvem (preview) + Windows (final) | ⏸ |
