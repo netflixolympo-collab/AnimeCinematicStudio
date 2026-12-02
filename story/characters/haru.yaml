@@ -1,45 +1,65 @@
 id: haru
 name: "Haru Tsukishiro"
-status: aprovado
-approval: "Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada."
+status: proposta
+approval: ""
+approval_history:
+  - "02/12/2026 — v1 proposta (Fase 2): órfão da Academia, curioso, otimista, fala demais quando nervoso; cabelo castanho com mecha branca."
+  - "02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D."
+  - "02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados."
+review_notes:
+  - "C3 — Cabelo branco × trava 'mecha_branca' (eventos aprovados do EP08 e do EP12): com o cabelo já branco, a mecha branca deixa de marcar o custo da Centelha. PROPOSTA: a marca passa a ser fios DOURADO-LUMINOSOS que surgem a cada uso grande (EP01 um fio, EP08 dois, EP12 franja metade dourada). Exige trocar só o texto desses dois eventos; aguarda autorização."
+  - "C4 — EP02 diz 'Haru se apresenta tropeçando'. Pode continuar (ele é calmo, mas desajeitado com coisas da cidade) ou virar 'Haru se apresenta sem pressa, comendo um bolinho de arroz no meio do caos'. Aguarda decisão."
 role: "Protagonista — o Mago"
 character_class: mago
 alias: "Pincel de Luz"
 age: "16"
 faction: academia_selo_lunar
 height_m: 1.66
-personality: [curioso, otimista, fala demais quando nervoso, gentil, teimoso com regras que acha injustas]
+personality: [tranquilo, paciente, simples, determinado, não reclama, gentil, observador, teimoso quando algo é injusto]
 backstory: >
-  Órfão deixado na porta da Academia do Selo Lunar com um pincel que ninguém conseguia usar. Péssimo nas provas
-  escritas, prodígio em caligrafia de luz. Foi rebaixado por usar o Círculo do Nome Verdadeiro para 'curar' um
-  Utsuro em vez de destruí-lo — algo proibido. Desce até Kazahana atrás de um fio rompido.
-motivation: "Provar que os Utsuro podem ser salvos, não só destruídos."
-fear: "Que sua magia apague as memórias de quem ele ama (o custo da Centelha)."
-arc: "De idealista que quer salvar todos a mago que aceita escolhas difíceis sem perder a compaixão."
+  Nasceu em Hinokura, um vilarejo pobre de arrozais em terraços nas montanhas, filho de lavradores. Cresceu
+  carregando água, consertando telhados e passando inverno com pouca comida — aprendeu cedo que reclamar não
+  muda o frio. Descobriu o dom da caligrafia de luz escrevendo com um galho na neve; entrou na Academia do
+  Selo Lunar por um exame aberto, depois de subir a montanha a pé durante sete dias. Na Academia, é o aluno
+  que limpa o pátio antes do amanhecer e estuda à luz das próprias letras. Foi rebaixado por usar o Círculo do
+  Nome Verdadeiro para 'curar' um Utsuro em vez de destruí-lo, e aceitou a punição em silêncio. Desce até
+  Kazahana atrás de um fio rompido.
+motivation: "Proteger lugares como o vilarejo de onde veio e provar que os Utsuro podem ser salvos, não só destruídos."
+fear: "Que o custo da Centelha apague as lembranças da família e do vilarejo — as únicas riquezas que ele tem."
+arc: >
+  Ensina Akane a enfrentar o desconforto e o perigo com naturalidade. Aprende com ela que também pode pedir,
+  receber, descansar, ter curiosidade pelo que é belo e inútil, e que o mundo é muito maior que sua montanha.
+  Termina a temporada sabendo que força não é só aguentar sozinho.
 abilities:
   - {name: "Selo de Luz", description: "Barreira caligráfica dourada.", visual_fx: "Ideograma dourado desenhado em 12 quadros, explode em anel."}
   - {name: "Tinta de Cinábrio (fogo)", description: "Pinceladas que viram chamas vermelhas.", visual_fx: "Respingos vermelho-cinábrio que se acendem como lanternas."}
   - {name: "Círculo do Nome Verdadeiro", description: "Devolve a Centelha a um Utsuro.", visual_fx: "Mandala de caracteres girando; pétalas de luz sobem."}
 relationships:
-  akane: "Admira a coragem dela; tenta fazê-la rir."
-  tsumugi: "Seu shikigami de papel e melhor amigo."
-  oboro: "Mestra rígida que ele teme decepcionar."
-voice: "Clara, rápida, sobe de tom quando empolgado; usa termos de livro de forma errada."
+  akane: >
+    Contraste de origens: ele sabe acender fogo com pedra, dormir no chão e consertar uma sandália; ela sabe ler
+    mapas antigos, poesia, música, etiqueta da corte e a história das grandes casas. Ele nunca ri dela quando
+    ela não sabe fazer algo simples — ensina com paciência. Ela o apresenta a coisas que ele nunca teve (um doce
+    caro, um livro, uma festa). Amizade que cresce para confiança e cumplicidade; possibilidade de sentimentos
+    mais profundos ao longo da série, sem pressa e sem romance declarado na 1ª temporada.
+  tsumugi: "Seu shikigami de papel e melhor amigo; Tsumugi reclama por ele, já que Haru nunca reclama."
+  oboro: "Mestra rígida que ele respeita; ela vê nele a resistência que ela perdeu."
+voice: "Calma, baixa, frases simples e sem pressa; humor seco e gentil. Quase nunca levanta a voz — quando levanta, todos param."
 visual:
-  silhouette: "Chapéu de mago de abas largas e pontudo-oriental (estilo chapéu de palha cônico com fitas) + pincel-cajado maior que ele."
-  hair: "Castanho-claro bagunçado, mecha branca na frente (marca do uso de Centelha)."
-  eyes: "Âmbar-dourado; acendem ouro ao escrever selos."
-  outfit: "Robe de mago branco-papel com bordas índigo, mangas enormes, faixa dourada na cintura com amuletos de papel (ofuda) pendurados."
-  accessories: ["chapéu cônico com fitas índigo", "estojo de pergaminhos no quadril", "ofudas presos na faixa"]
+  silhouette: "Chapéu cônico de palha com fitas índigo + pincel-cajado maior que ele + cabelo branco aparecendo sob o chapéu."
+  hair: "Branco natural desde a infância, curto e um pouco desarrumado; uma mecha cai sobre a testa."
+  eyes: "Âmbar-dourado, olhar sereno; acendem ouro ao escrever selos."
+  outfit: "Robe de mago branco-papel com bordas índigo, simples e remendado em dois lugares (costurado por ele), faixa dourada com amuletos de papel (ofuda), sandálias de palha gastas."
+  accessories: ["chapéu cônico de palha com fitas índigo", "remendos no robe (cotovelo direito e barra)", "ofudas presos na faixa", "trouxinha de pano com bolinhos de arroz"]
   props: ["pincel-cajado de 1,8 m com ponta de pelo luminoso", "Tsumugi (grou de papel) no ombro"]
-  palette: {robe: "#f4ecd8", borda: "#1f2f6b", ouro: "#d4a537", pele: "#f3dcc8", cabelo: "#8a5a3c", olhos: "#d9a441", tecnica: "#ffd77a"}
-  signature_pose: "Pincel girando acima da cabeça, mangas abertas como asas, selo dourado atrás."
-  signature_expression: "Sorriso aberto com olhos fechados (de alegria)."
-  motion_style: "Amplo e circular; tropeça fora de combate; em combate vira um dançarino de caligrafia."
-  vroid_notes: "Corpo VRoid masculino jovem; robe com saia longa do VRoid; mangas largas via edição de textura; chapéu e pincel como props no Blender."
-  references: ["monge-calígrafo de pintura shan shui", "mangas e fitas como linhas de tinta em movimento"]
-default_expression: happy
+  palette: {robe: "#f4ecd8", borda: "#1f2f6b", ouro: "#d4a537", pele: "#e9c9a8", cabelo: "#eceff6", olhos: "#d9a441", tecnica: "#ffd77a"}
+  signature_pose: "Em pé, firme, pincel apoiado no chão e mão livre aberta — calmo diante do caos."
+  signature_expression: "Meio-sorriso tranquilo, olhos semicerrados."
+  motion_style: "Econômico e estável fora de combate (anda sem pressa, nunca se assusta); em combate vira um dançarino de caligrafia, amplo e circular."
+  vroid_notes: "Corpo VRoid masculino jovem; cabelo branco curto do VRoid; robe com saia longa; remendos na textura; chapéu e pincel como props no Blender."
+  references: ["lavradores e caminhantes de xilogravura ukiyo-e", "monge-calígrafo de pintura shan shui"]
+default_expression: relaxed
 continuity:
-  mecha_branca: "Cresce a cada uso grande de Centelha: EP01 uma mecha; EP08 duas; EP12 franja metade branca."
+  mecha_branca: "PENDENTE (ver C3): o cabelo agora é todo branco; a marca do custo da Centelha precisa ser redefinida. Eventos do EP08/EP12 mantidos até decisão."
   pincel: "Sempre na mão DIREITA; ponta luminosa dourada."
   tsumugi: "Fica no ombro ESQUERDO quando não está em cena própria."
+  remendos: "Robe com remendos no cotovelo direito e na barra."

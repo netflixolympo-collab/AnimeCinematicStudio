@@ -92,7 +92,9 @@ class Character(Strict):
     id: str
     name: str
     status: Status = "proposta"
-    approval: str = ""  # registro histórico da aprovação do conceito
+    approval: str = ""  # registro da aprovação vigente do conceito
+    approval_history: list[str] = []  # todas as propostas, aprovações e revisões, em ordem
+    review_notes: list[str] = []  # pendências/conflitos que aguardam decisão da autora
     model: str | None = None  # caminho relativo à raiz do projeto (.vrm)
     model_approval: str = ""  # registro da aprovação do MODELO 3D (separada da ficha)
     credit: str = ""

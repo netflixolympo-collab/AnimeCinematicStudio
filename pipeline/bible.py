@@ -329,6 +329,10 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
                 a(f"- Props (Blender): {'; '.join(v.props)}")
             a(f"- Pose-assinatura: {v.signature_pose}\n- Expressão-assinatura: {v.signature_expression}\n- Movimento: {v.motion_style}"
               f"\n- Montagem (VRoid/Blender): {v.vroid_notes}\n- Referências: {'; '.join(v.references)}\n- Paleta: {_swatches(v.palette)}\n")
+        if c.approval_history:
+            a("**Histórico de aprovação:**\n" + "\n".join(f"- {h}" for h in c.approval_history) + "\n")
+        if c.review_notes:
+            a("> ⚠️ **Pendências para decisão da autora:**\n" + "\n".join(f"> - {n}" for n in c.review_notes) + "\n")
         if c.continuity:
             a("**Travas de continuidade:**\n" + "\n".join(f"- *{k}*: {r}" for k, r in c.continuity.items()) + "\n")
     a("## 7. Cenários\n")

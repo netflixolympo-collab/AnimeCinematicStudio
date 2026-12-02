@@ -105,7 +105,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Akane Shiranami — Protagonista — a Ninja
 
-**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+**Status:** `proposta` — 
 
 | | |
 |---|---|
@@ -113,46 +113,59 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 | Apelido | A Última Onda |
 | Idade / altura | 17 / 1.60 m |
 | Facção | shiranami |
-| Personalidade | reservada, sarcástica, leal até o fim, impulsiva quando alguém inocente sofre, odeia pedir ajuda |
-| Voz | Grave para a idade, frases curtas, quase sem exclamações. Ri pelo nariz. |
+| Personalidade | meiga, curiosa, gentil, otimista, mimada sem maldade, desajeitada com tarefas simples, corajosa quando importa, aprende rápido |
+| Voz | Doce, expressiva, faz muitas perguntas; fala com vocabulário refinado e às vezes formal demais para a situação (fonte de humor). |
 
-**História:** Aos 5 anos sobreviveu à noite em que o Clã Shiranami foi apagado: escondida numa sombra, viu tudo e não fez nada. Criada pela taverneira Hisae em Kazahana, treinou sozinha com os pergaminhos do clã. Guarda o cachecol vermelho da mãe, a única cor que se permite usar.
+**História:** Única herdeira da Casa Shiranami, uma família nobre de guardiões ninjas. Aos 5 anos sobreviveu à noite em que o clã foi destruído; guarda só fragmentos daquela noite. Hisae, antiga informante do clã, a salvou e a criou na mansão de verão da família, no alto de Kazahana, cercada de criados, sedas, professores de poesia, música, caligrafia e etiqueta — e proibida de aprender a lutar. Akane nunca cozinhou, nunca lavou a própria roupa e nunca dormiu ao relento. Não é arrogante nem cruel: é gentil com os criados, generosa e cheia de perguntas sobre o mundo que vê pela janela. Às escondidas, lê os pergaminhos do clã e sonha com aventuras. Guarda o cachecol vermelho da mãe.
 
-**Quer:** Descobrir quem destruiu o clã e provar que a sombra também pode proteger.  
-**Teme:** Ficar parada de novo enquanto alguém que ela ama desaparece.  
-**Arco:** De vingadora solitária a protetora que confia: aprende a lutar 'à luz' do Haru e a perdoar a si mesma.
+**Quer:** Ver o mundo com os próprios olhos, entender quem foi sua família e provar (para si mesma) que consegue se virar sozinha.  
+**Teme:** Ser só a 'herdeira protegida' — inútil quando as pessoas que ama precisarem dela.  
+**Arco:** Começa sem saber acender uma fogueira, reclamando de dormir no chão e assustada com o perigo. Com Haru, aprende a lidar com o desconforto e o medo com naturalidade, descobre que gosta da estrada e das aventuras, e desperta o Caminho da Sombra do clã. Em troca, abre para Haru um mundo de conhecimento, arte e experiências que ele nunca teve. Termina a temporada independente, sem perder a doçura.
+
 
 | Habilidade | O que faz | Na tela |
 |---|---|---|
-| Passo de Sombra | Teleporte curto entre sombras. | Fitas negras com borda violeta, rastro do cachecol vermelho fica 2 quadros no ar. |
-| Dança das Luas Crescentes | Combo de dois tantō de aço-lunar. | Arcos prateados cruzados que formam uma lua. |
+| Passo de Sombra | Teleporte curto entre sombras (no início, instintivo e descontrolado). | Fitas negras com borda violeta, rastro do cachecol vermelho fica 2 quadros no ar. |
+| Dança das Luas Crescentes | Combo de dois tantō de aço-lunar; mistura a dança de corte que ela aprendeu com a técnica do clã. | Arcos prateados cruzados que formam uma lua. |
 | Onda Branca (técnica do clã) | Avança como uma onda de sombras que derruba vários Utsuro. | Onda estilo ukiyo-e em violeta e branco com espuma de luz. |
 
-**Relações:** *haru*: Parceiro improvável; acha-o ingênuo, depois passa a protegê-lo como família.; *jin*: Amigo de infância do clã que ela julgava morto; hoje rival.; *hisae*: Mãe adotiva.; *xogum_cinzento*: Suspeita que ele destruiu o clã.
+**Relações:** *haru*: Contraste de origens que gera humor e ternura: ela tenta pagar uma pousada com um grampo de ouro, não sabe tirar água do poço, estranha comida simples (e depois pede mais); ele, por sua vez, nunca viu um livro ilustrado, não sabe dançar e fica sem jeito numa casa de chá elegante. Os dois se ensinam. A amizade vira confiança e cumplicidade; possibilidade de sentimentos mais profundos ao longo da série, sem pressa e sem romance declarado na 1ª temporada.
+; *jin*: Amigo de infância do clã que ela julgava morto; hoje rival. Ele a lembra como a menina mimada que ele protegia.; *hisae*: Mãe adotiva superprotetora; Akane a ama e foge dela pela janela.; *xogum_cinzento*: Descobre ao longo da temporada que ele destruiu o clã.
 
 **Identidade visual**
-- Silhueta: Cachecol vermelho longo (2× a altura dela) esvoaçando + rabo de cavalo alto + dois tantō cruzados nas costas.
-- Cabelo: Preto-azulado, rabo de cavalo alto, franja assimétrica cobrindo o olho esquerdo.
-- Olhos: Violeta-acinzentado, olhar semicerrado; brilham violeta ao usar técnicas.
-- Roupa: Traje ninja justo azul-noite com placas leves de aço-lunar nos ombros, faixas nos antebraços e canelas, sandálias tabi.
-- Acessórios: cachecol vermelho da mãe (sempre); brinco de onda branca na orelha direita; faixa na testa com o símbolo do clã riscado
-- Props (Blender): 2 tantō de aço-lunar (bainha nas costas, cabo para a direita); kunai de reserva na coxa esquerda
-- Pose-assinatura: Agachada num telhado, um joelho no chão, cachecol voando contra a lua.
-- Expressão-assinatura: Meio-sorriso torto de um lado só.
-- Movimento: Rápida e baixa; parada total antes de atacar; nunca corre em linha reta.
-- Montagem (VRoid/Blender): Corpo VRoid feminino esguio; cabelo: preset de rabo de cavalo + mechas manuais; cachecol modelado à parte no Blender com spring bones (física).
-- Referências: silhueta de ninja de xilogravura ukiyo-e; cachecol como 'pincelada' vermelha na composição sumi-e
-- Paleta: `traje #1b1f3a` `cachecol #c7372f` `aco_lunar #c9d2ea` `pele #f1d6c4` `cabelo #151a2e` `olhos #8a7bbf` `tecnica #5b3fa8`
+- Silhueta: Cachecol vermelho longo (2× a altura dela) esvoaçando + rabo de cavalo alto preso com um ornamento nobre + (a partir do EP04) dois tantō cruzados nas costas.
+- Cabelo: Preto-azulado, longo e muito bem cuidado, rabo de cavalo alto com ornamento de prata em forma de onda; franja assimétrica sobre o olho esquerdo.
+- Olhos: Violeta-claro, grandes e curiosos; brilham violeta ao usar técnicas.
+- Roupa: EP01–EP03 (proposta C2): traje nobre curto de seda azul-noite com bordados prateados de onda, mangas presas para correr. A partir do EP04: antigo traje ninja do clã, azul-noite com placas leves de aço-lunar, ajustado às pressas (fica um pouco grande no começo).
+- Acessórios: cachecol vermelho da mãe (sempre); ornamento de cabelo de prata em forma de onda; brinco de onda branca na orelha direita
+- Props (Blender): 2 tantō de aço-lunar da família (a partir do EP04; bainha nas costas, cabo para a direita); bolsinha de seda com moedas e grampos de ouro (que ela tenta usar como dinheiro)
+- Pose-assinatura: Na ponta dos pés no parapeito, segurando o cachecol contra o vento, olhando o horizonte com curiosidade.
+- Expressão-assinatura: Olhos arregalados de encanto, boca entreaberta — ou bico de desagrado diante de algo simples (lama, comida fria).
+- Movimento: Graciosa e treinada em dança, mas desajeitada em tarefas práticas; no começo hesita antes do perigo; com o tempo, a graça da dança vira técnica ninja.
+- Montagem (VRoid/Blender): Corpo VRoid feminino esguio; cabelo longo com rabo de cavalo + ornamento como prop; dois trajes (nobre e ninja) como variações de roupa no VRoid; cachecol modelado no Blender com spring bones.
+- Referências: retratos de damas em ukiyo-e (bijinga); silhueta de ninja de xilogravura; cachecol como 'pincelada' vermelha na composição sumi-e
+- Paleta: `traje #1b1f3a` `bordado #c9d2ea` `cachecol #c7372f` `aco_lunar #c9d2ea` `pele #f6dccb` `cabelo #151a2e` `olhos #a493d6` `tecnica #5b3fa8`
+
+**Histórico de aprovação:**
+- 02/12/2026 — v1 proposta (Fase 2): ninja solitária criada numa casa de chá, sarcástica, vingadora, treinada sozinha.
+- 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
+- 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (nascida em família nobre, criada com conforto e privilégios, meiga e curiosa, aprende a se virar). Volta para 'proposta' até a autora conferir. Massacre, Hisae como mãe adotiva, Jin e a mitologia preservados.
+
+> ⚠️ **Pendências para decisão da autora:**
+> - C1 — Origem nobre × acontecimentos aprovados: RESOLVIDO SEM ALTERAR outros arquivos. Os Shiranami eram uma CASA NOBRE de guardiões ninjas; após o massacre, a fortuna e a mansão de verão em Kazahana ficaram para a única herdeira. Hisae (ex-informante do clã) a salvou e a criou como mãe adotiva, administrando a mansão e os criados e proibindo treino de combate para mantê-la longe de vinganças. Continua valendo: 'última do clã', 'Hisae mãe adotiva', 'amiga de infância de Jin', massacre aos 5 anos. Confirme se aceita esta leitura.
+> - C2 — Visual nobre × conceito aprovado: PROPOSTA de evolução visual. EP01–EP03: traje nobre curto de seda (adaptado para correr), cachecol vermelho, sem armas próprias. EP04 (partida): veste o antigo traje ninja do clã, guardado na mansão, e leva os dois tantō da família. Exige um novo 'continuity_event' no EP04; aguarda autorização.
+> - C5 — EP01: as técnicas 'Passo de Sombra' e 'Luas Crescentes' continuam no episódio, mas passam a ser um DESPERTAR instintivo e desajeitado do sangue Shiranami (ela não sabe controlar, e por isso Haru precisa salvá-la). Nenhum texto do episódio precisa mudar; só a interpretação na hora de roteirizar.
 
 **Travas de continuidade:**
 - *cachecol*: Vermelho #c7372f, sempre presente. Rasga no EP06 (ponta esquerda fica mais curta dali em diante).
 - *franja*: Sempre cobre o olho ESQUERDO.
-- *tantos*: Cruzados nas costas, cabo para a DIREITA (ela é destra).
+- *tantos*: A partir do EP04 (proposta C2): cruzados nas costas, cabo para a DIREITA (ela é destra).
 - *brinco*: Só na orelha DIREITA.
+- *ornamento*: Ornamento de prata em onda no rabo de cavalo.
 
 ### Haru Tsukishiro — Protagonista — o Mago
 
-**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+**Status:** `proposta` — 
 
 | | |
 |---|---|
@@ -160,14 +173,15 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 | Apelido | Pincel de Luz |
 | Idade / altura | 16 / 1.66 m |
 | Facção | academia_selo_lunar |
-| Personalidade | curioso, otimista, fala demais quando nervoso, gentil, teimoso com regras que acha injustas |
-| Voz | Clara, rápida, sobe de tom quando empolgado; usa termos de livro de forma errada. |
+| Personalidade | tranquilo, paciente, simples, determinado, não reclama, gentil, observador, teimoso quando algo é injusto |
+| Voz | Calma, baixa, frases simples e sem pressa; humor seco e gentil. Quase nunca levanta a voz — quando levanta, todos param. |
 
-**História:** Órfão deixado na porta da Academia do Selo Lunar com um pincel que ninguém conseguia usar. Péssimo nas provas escritas, prodígio em caligrafia de luz. Foi rebaixado por usar o Círculo do Nome Verdadeiro para 'curar' um Utsuro em vez de destruí-lo — algo proibido. Desce até Kazahana atrás de um fio rompido.
+**História:** Nasceu em Hinokura, um vilarejo pobre de arrozais em terraços nas montanhas, filho de lavradores. Cresceu carregando água, consertando telhados e passando inverno com pouca comida — aprendeu cedo que reclamar não muda o frio. Descobriu o dom da caligrafia de luz escrevendo com um galho na neve; entrou na Academia do Selo Lunar por um exame aberto, depois de subir a montanha a pé durante sete dias. Na Academia, é o aluno que limpa o pátio antes do amanhecer e estuda à luz das próprias letras. Foi rebaixado por usar o Círculo do Nome Verdadeiro para 'curar' um Utsuro em vez de destruí-lo, e aceitou a punição em silêncio. Desce até Kazahana atrás de um fio rompido.
 
-**Quer:** Provar que os Utsuro podem ser salvos, não só destruídos.  
-**Teme:** Que sua magia apague as memórias de quem ele ama (o custo da Centelha).  
-**Arco:** De idealista que quer salvar todos a mago que aceita escolhas difíceis sem perder a compaixão.
+**Quer:** Proteger lugares como o vilarejo de onde veio e provar que os Utsuro podem ser salvos, não só destruídos.  
+**Teme:** Que o custo da Centelha apague as lembranças da família e do vilarejo — as únicas riquezas que ele tem.  
+**Arco:** Ensina Akane a enfrentar o desconforto e o perigo com naturalidade. Aprende com ela que também pode pedir, receber, descansar, ter curiosidade pelo que é belo e inútil, e que o mundo é muito maior que sua montanha. Termina a temporada sabendo que força não é só aguentar sozinho.
+
 
 | Habilidade | O que faz | Na tela |
 |---|---|---|
@@ -175,26 +189,37 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 | Tinta de Cinábrio (fogo) | Pinceladas que viram chamas vermelhas. | Respingos vermelho-cinábrio que se acendem como lanternas. |
 | Círculo do Nome Verdadeiro | Devolve a Centelha a um Utsuro. | Mandala de caracteres girando; pétalas de luz sobem. |
 
-**Relações:** *akane*: Admira a coragem dela; tenta fazê-la rir.; *tsumugi*: Seu shikigami de papel e melhor amigo.; *oboro*: Mestra rígida que ele teme decepcionar.
+**Relações:** *akane*: Contraste de origens: ele sabe acender fogo com pedra, dormir no chão e consertar uma sandália; ela sabe ler mapas antigos, poesia, música, etiqueta da corte e a história das grandes casas. Ele nunca ri dela quando ela não sabe fazer algo simples — ensina com paciência. Ela o apresenta a coisas que ele nunca teve (um doce caro, um livro, uma festa). Amizade que cresce para confiança e cumplicidade; possibilidade de sentimentos mais profundos ao longo da série, sem pressa e sem romance declarado na 1ª temporada.
+; *tsumugi*: Seu shikigami de papel e melhor amigo; Tsumugi reclama por ele, já que Haru nunca reclama.; *oboro*: Mestra rígida que ele respeita; ela vê nele a resistência que ela perdeu.
 
 **Identidade visual**
-- Silhueta: Chapéu de mago de abas largas e pontudo-oriental (estilo chapéu de palha cônico com fitas) + pincel-cajado maior que ele.
-- Cabelo: Castanho-claro bagunçado, mecha branca na frente (marca do uso de Centelha).
-- Olhos: Âmbar-dourado; acendem ouro ao escrever selos.
-- Roupa: Robe de mago branco-papel com bordas índigo, mangas enormes, faixa dourada na cintura com amuletos de papel (ofuda) pendurados.
-- Acessórios: chapéu cônico com fitas índigo; estojo de pergaminhos no quadril; ofudas presos na faixa
+- Silhueta: Chapéu cônico de palha com fitas índigo + pincel-cajado maior que ele + cabelo branco aparecendo sob o chapéu.
+- Cabelo: Branco natural desde a infância, curto e um pouco desarrumado; uma mecha cai sobre a testa.
+- Olhos: Âmbar-dourado, olhar sereno; acendem ouro ao escrever selos.
+- Roupa: Robe de mago branco-papel com bordas índigo, simples e remendado em dois lugares (costurado por ele), faixa dourada com amuletos de papel (ofuda), sandálias de palha gastas.
+- Acessórios: chapéu cônico de palha com fitas índigo; remendos no robe (cotovelo direito e barra); ofudas presos na faixa; trouxinha de pano com bolinhos de arroz
 - Props (Blender): pincel-cajado de 1,8 m com ponta de pelo luminoso; Tsumugi (grou de papel) no ombro
-- Pose-assinatura: Pincel girando acima da cabeça, mangas abertas como asas, selo dourado atrás.
-- Expressão-assinatura: Sorriso aberto com olhos fechados (de alegria).
-- Movimento: Amplo e circular; tropeça fora de combate; em combate vira um dançarino de caligrafia.
-- Montagem (VRoid/Blender): Corpo VRoid masculino jovem; robe com saia longa do VRoid; mangas largas via edição de textura; chapéu e pincel como props no Blender.
-- Referências: monge-calígrafo de pintura shan shui; mangas e fitas como linhas de tinta em movimento
-- Paleta: `robe #f4ecd8` `borda #1f2f6b` `ouro #d4a537` `pele #f3dcc8` `cabelo #8a5a3c` `olhos #d9a441` `tecnica #ffd77a`
+- Pose-assinatura: Em pé, firme, pincel apoiado no chão e mão livre aberta — calmo diante do caos.
+- Expressão-assinatura: Meio-sorriso tranquilo, olhos semicerrados.
+- Movimento: Econômico e estável fora de combate (anda sem pressa, nunca se assusta); em combate vira um dançarino de caligrafia, amplo e circular.
+- Montagem (VRoid/Blender): Corpo VRoid masculino jovem; cabelo branco curto do VRoid; robe com saia longa; remendos na textura; chapéu e pincel como props no Blender.
+- Referências: lavradores e caminhantes de xilogravura ukiyo-e; monge-calígrafo de pintura shan shui
+- Paleta: `robe #f4ecd8` `borda #1f2f6b` `ouro #d4a537` `pele #e9c9a8` `cabelo #eceff6` `olhos #d9a441` `tecnica #ffd77a`
+
+**Histórico de aprovação:**
+- 02/12/2026 — v1 proposta (Fase 2): órfão da Academia, curioso, otimista, fala demais quando nervoso; cabelo castanho com mecha branca.
+- 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
+- 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados.
+
+> ⚠️ **Pendências para decisão da autora:**
+> - C3 — Cabelo branco × trava 'mecha_branca' (eventos aprovados do EP08 e do EP12): com o cabelo já branco, a mecha branca deixa de marcar o custo da Centelha. PROPOSTA: a marca passa a ser fios DOURADO-LUMINOSOS que surgem a cada uso grande (EP01 um fio, EP08 dois, EP12 franja metade dourada). Exige trocar só o texto desses dois eventos; aguarda autorização.
+> - C4 — EP02 diz 'Haru se apresenta tropeçando'. Pode continuar (ele é calmo, mas desajeitado com coisas da cidade) ou virar 'Haru se apresenta sem pressa, comendo um bolinho de arroz no meio do caos'. Aguarda decisão.
 
 **Travas de continuidade:**
-- *mecha_branca*: Cresce a cada uso grande de Centelha: EP01 uma mecha; EP08 duas; EP12 franja metade branca.
+- *mecha_branca*: PENDENTE (ver C3): o cabelo agora é todo branco; a marca do custo da Centelha precisa ser redefinida. Eventos do EP08/EP12 mantidos até decisão.
 - *pincel*: Sempre na mão DIREITA; ponta luminosa dourada.
 - *tsumugi*: Fica no ombro ESQUERDO quando não está em cena própria.
+- *remendos*: Robe com remendos no cotovelo direito e na barra.
 
 ### Vovó Hisae — Secundária — taverneira de Kazahana e mãe adotiva de Akane
 

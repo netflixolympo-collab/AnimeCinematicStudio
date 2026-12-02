@@ -25,6 +25,11 @@
 - **02/12/2026:** **Fase 2 aprovada** item a item pela autora (10 itens, incluindo os 8 personagens). A aprovação cobre a
   bíblia narrativa e os conceitos visuais, **não** os modelos 3D finais (cada modelo terá aprovação própria, `model_approval`).
   Mitologia e acontecimentos aprovados só mudam com autorização explícita. Fase 3 aguarda autorização.
+- **02/12/2026:** **revisão dos protagonistas** pedida pela autora (nova direção oficial): Haru = garoto de cabelo branco,
+  origem humilde de vilarejo, tranquilo e resistente; Akane = garota de família nobre, criada com conforto, meiga e curiosa,
+  que aprende a se virar. Os dois crescem um com o outro; relação lenta (amizade → confiança → possível sentimento).
+  Fichas de Akane e Haru voltam a **proposta (v2)** com histórico preservado; pendências C1–C5 registradas nas fichas.
+  Demais personagens, mitologia e acontecimentos sem alteração.
 
 ## Aprovação da Fase 2 (checklist) — APROVADO em 02/12/2026
 Aprovação da bíblia narrativa e dos conceitos visuais. **Não inclui modelos 3D finais.**
@@ -34,8 +39,8 @@ Aprovação da bíblia narrativa e dos conceitos visuais. **Não inclui modelos 
 - [x] 3. Sistema de poder: Ninja (Caminho da Sombra), Mago (Caminho do Selo), "Luz e Sombra", custo de memória
 - [x] 4. Facções e criaturas: Clã Shiranami, Academia do Selo Lunar, Corte Cinzenta, Povo de Kazahana, Utsuro
 - [x] 5. Fichas (conceitos):
-  - [x] Akane Shiranami
-  - [x] Haru Tsukishiro
+  - [ ] Akane Shiranami — **v2 em revisão** (aguarda conferência)
+  - [ ] Haru Tsukishiro — **v2 em revisão** (aguarda conferência)
   - [x] Tsumugi
   - [x] Mestra Oboro Kiyose
   - [x] Jin Kurogane

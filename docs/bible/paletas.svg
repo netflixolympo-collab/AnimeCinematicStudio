@@ -35,24 +35,27 @@
 <rect x="230" y="80" width="86" height="42" rx="6" fill="#1b1f3a" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="230" y="136" fill="#c9d2ea" font-size="10">traje</text>
 <text x="230" y="147" fill="#7a7a80" font-size="9">#1b1f3a</text>
-<rect x="322" y="80" width="86" height="42" rx="6" fill="#c7372f" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="322" y="136" fill="#c9d2ea" font-size="10">cachecol</text>
-<text x="322" y="147" fill="#7a7a80" font-size="9">#c7372f</text>
-<rect x="414" y="80" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="414" y="136" fill="#c9d2ea" font-size="10">aco_lunar</text>
-<text x="414" y="147" fill="#7a7a80" font-size="9">#c9d2ea</text>
-<rect x="506" y="80" width="86" height="42" rx="6" fill="#f1d6c4" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="506" y="136" fill="#c9d2ea" font-size="10">pele</text>
-<text x="506" y="147" fill="#7a7a80" font-size="9">#f1d6c4</text>
-<rect x="598" y="80" width="86" height="42" rx="6" fill="#151a2e" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="598" y="136" fill="#c9d2ea" font-size="10">cabelo</text>
-<text x="598" y="147" fill="#7a7a80" font-size="9">#151a2e</text>
-<rect x="690" y="80" width="86" height="42" rx="6" fill="#8a7bbf" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="690" y="136" fill="#c9d2ea" font-size="10">olhos</text>
-<text x="690" y="147" fill="#7a7a80" font-size="9">#8a7bbf</text>
-<rect x="782" y="80" width="86" height="42" rx="6" fill="#5b3fa8" stroke="#c9d2ea" stroke-width="0.5"/>
-<text x="782" y="136" fill="#c9d2ea" font-size="10">tecnica</text>
-<text x="782" y="147" fill="#7a7a80" font-size="9">#5b3fa8</text>
+<rect x="322" y="80" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="136" fill="#c9d2ea" font-size="10">bordado</text>
+<text x="322" y="147" fill="#7a7a80" font-size="9">#c9d2ea</text>
+<rect x="414" y="80" width="86" height="42" rx="6" fill="#c7372f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="136" fill="#c9d2ea" font-size="10">cachecol</text>
+<text x="414" y="147" fill="#7a7a80" font-size="9">#c7372f</text>
+<rect x="506" y="80" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="136" fill="#c9d2ea" font-size="10">aco_lunar</text>
+<text x="506" y="147" fill="#7a7a80" font-size="9">#c9d2ea</text>
+<rect x="598" y="80" width="86" height="42" rx="6" fill="#f6dccb" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="136" fill="#c9d2ea" font-size="10">pele</text>
+<text x="598" y="147" fill="#7a7a80" font-size="9">#f6dccb</text>
+<rect x="690" y="80" width="86" height="42" rx="6" fill="#151a2e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="136" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="690" y="147" fill="#7a7a80" font-size="9">#151a2e</text>
+<rect x="782" y="80" width="86" height="42" rx="6" fill="#a493d6" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="782" y="136" fill="#c9d2ea" font-size="10">olhos</text>
+<text x="782" y="147" fill="#7a7a80" font-size="9">#a493d6</text>
+<rect x="874" y="80" width="86" height="42" rx="6" fill="#5b3fa8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="874" y="136" fill="#c9d2ea" font-size="10">tecnica</text>
+<text x="874" y="147" fill="#7a7a80" font-size="9">#5b3fa8</text>
 <text x="12" y="180" fill="#f4ecd8" font-size="15">Haru Tsukishiro</text>
 <rect x="230" y="150" width="86" height="42" rx="6" fill="#f4ecd8" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="230" y="206" fill="#c9d2ea" font-size="10">robe</text>
@@ -63,12 +66,12 @@
 <rect x="414" y="150" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="414" y="206" fill="#c9d2ea" font-size="10">ouro</text>
 <text x="414" y="217" fill="#7a7a80" font-size="9">#d4a537</text>
-<rect x="506" y="150" width="86" height="42" rx="6" fill="#f3dcc8" stroke="#c9d2ea" stroke-width="0.5"/>
+<rect x="506" y="150" width="86" height="42" rx="6" fill="#e9c9a8" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="506" y="206" fill="#c9d2ea" font-size="10">pele</text>
-<text x="506" y="217" fill="#7a7a80" font-size="9">#f3dcc8</text>
-<rect x="598" y="150" width="86" height="42" rx="6" fill="#8a5a3c" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="217" fill="#7a7a80" font-size="9">#e9c9a8</text>
+<rect x="598" y="150" width="86" height="42" rx="6" fill="#eceff6" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="598" y="206" fill="#c9d2ea" font-size="10">cabelo</text>
-<text x="598" y="217" fill="#7a7a80" font-size="9">#8a5a3c</text>
+<text x="598" y="217" fill="#7a7a80" font-size="9">#eceff6</text>
 <rect x="690" y="150" width="86" height="42" rx="6" fill="#d9a441" stroke="#c9d2ea" stroke-width="0.5"/>
 <text x="690" y="206" fill="#c9d2ea" font-size="10">olhos</text>
 <text x="690" y="217" fill="#7a7a80" font-size="9">#d9a441</text>

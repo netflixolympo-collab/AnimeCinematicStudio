@@ -25,7 +25,8 @@ def test_phase2_approved_without_3d_models():
     """Fase 2 aprovou conceitos, não modelos: nenhum personagem da série tem modelo 3D ainda."""
     chars = schema.load_characters()
     series = [c for c in chars.values() if c.status != "tecnico"]
-    assert series and all(c.status == "aprovado" and c.approval for c in series)
+    assert series and all(c.status in ("aprovado", "proposta") for c in series)
+    assert all(c.approval for c in series if c.status == "aprovado")
     assert all(c.model is None and not c.model_approval for c in series)
     assert bible.load_universe().approval and bible.load_seasons()[0].approval
 
@@ -62,6 +63,16 @@ def test_bad_palette_color_rejected(story_copy):
 
 
 def test_model_without_model_approval_rejected(story_copy):
-    _edit(story_copy / "characters" / "akane.yaml",
+    _edit(story_copy / "characters" / "oboro.yaml",
           lambda d: d.update(model="assets/characters/seed_san/seed_san.vrm"))
     assert any("model_approval" in p for p in bible.validate_story())
+
+
+def test_revised_protagonists_keep_history():
+    """Akane e Haru (revisão v2) voltam a 'proposta' sem apagar o histórico da aprovação v1."""
+    chars = schema.load_characters()
+    for cid in ("akane", "haru"):
+        c = chars[cid]
+        assert c.status == "proposta"
+        assert len(c.approval_history) >= 3 and "aprovada" in c.approval_history[1]
+        assert c.review_notes
