@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1070" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#0b0f24"/>
+<text x="12" y="40" fill="#f4ecd8" font-size="15">GLOBAL</text>
+<rect x="230" y="10" width="86" height="42" rx="6" fill="#0b0f24" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="66" fill="#c9d2ea" font-size="10">noite_tinta</text>
+<text x="230" y="77" fill="#7a7a80" font-size="9">#0b0f24</text>
+<rect x="322" y="10" width="86" height="42" rx="6" fill="#1f2f6b" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="66" fill="#c9d2ea" font-size="10">indigo_profundo</text>
+<text x="322" y="77" fill="#7a7a80" font-size="9">#1f2f6b</text>
+<rect x="414" y="10" width="86" height="42" rx="6" fill="#5b3fa8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="66" fill="#c9d2ea" font-size="10">violeta_sombra</text>
+<text x="414" y="77" fill="#7a7a80" font-size="9">#5b3fa8</text>
+<rect x="506" y="10" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="66" fill="#c9d2ea" font-size="10">prata_lunar</text>
+<text x="506" y="77" fill="#7a7a80" font-size="9">#c9d2ea</text>
+<rect x="598" y="10" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="66" fill="#c9d2ea" font-size="10">dourado_selo</text>
+<text x="598" y="77" fill="#7a7a80" font-size="9">#d4a537</text>
+<rect x="690" y="10" width="86" height="42" rx="6" fill="#f4ecd8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="66" fill="#c9d2ea" font-size="10">papel_antigo</text>
+<text x="690" y="77" fill="#7a7a80" font-size="9">#f4ecd8</text>
+<rect x="782" y="10" width="86" height="42" rx="6" fill="#c7372f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="782" y="66" fill="#c9d2ea" font-size="10">cinabrio</text>
+<text x="782" y="77" fill="#7a7a80" font-size="9">#c7372f</text>
+<rect x="874" y="10" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="874" y="66" fill="#c9d2ea" font-size="10">brasa_eclipse</text>
+<text x="874" y="77" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="966" y="10" width="86" height="42" rx="6" fill="#7a7a80" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="966" y="66" fill="#c9d2ea" font-size="10">cinza_cinzas</text>
+<text x="966" y="77" fill="#7a7a80" font-size="9">#7a7a80</text>
+<rect x="1058" y="10" width="86" height="42" rx="6" fill="#3f8f6e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="1058" y="66" fill="#c9d2ea" font-size="10">jade</text>
+<text x="1058" y="77" fill="#7a7a80" font-size="9">#3f8f6e</text>
+<text x="12" y="110" fill="#f4ecd8" font-size="15">Akane Shiranami</text>
+<rect x="230" y="80" width="86" height="42" rx="6" fill="#1b1f3a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="136" fill="#c9d2ea" font-size="10">traje</text>
+<text x="230" y="147" fill="#7a7a80" font-size="9">#1b1f3a</text>
+<rect x="322" y="80" width="86" height="42" rx="6" fill="#c7372f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="136" fill="#c9d2ea" font-size="10">cachecol</text>
+<text x="322" y="147" fill="#7a7a80" font-size="9">#c7372f</text>
+<rect x="414" y="80" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="136" fill="#c9d2ea" font-size="10">aco_lunar</text>
+<text x="414" y="147" fill="#7a7a80" font-size="9">#c9d2ea</text>
+<rect x="506" y="80" width="86" height="42" rx="6" fill="#f1d6c4" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="136" fill="#c9d2ea" font-size="10">pele</text>
+<text x="506" y="147" fill="#7a7a80" font-size="9">#f1d6c4</text>
+<rect x="598" y="80" width="86" height="42" rx="6" fill="#151a2e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="136" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="598" y="147" fill="#7a7a80" font-size="9">#151a2e</text>
+<rect x="690" y="80" width="86" height="42" rx="6" fill="#8a7bbf" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="136" fill="#c9d2ea" font-size="10">olhos</text>
+<text x="690" y="147" fill="#7a7a80" font-size="9">#8a7bbf</text>
+<rect x="782" y="80" width="86" height="42" rx="6" fill="#5b3fa8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="782" y="136" fill="#c9d2ea" font-size="10">tecnica</text>
+<text x="782" y="147" fill="#7a7a80" font-size="9">#5b3fa8</text>
+<text x="12" y="180" fill="#f4ecd8" font-size="15">Haru Tsukishiro</text>
+<rect x="230" y="150" width="86" height="42" rx="6" fill="#f4ecd8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="206" fill="#c9d2ea" font-size="10">robe</text>
+<text x="230" y="217" fill="#7a7a80" font-size="9">#f4ecd8</text>
+<rect x="322" y="150" width="86" height="42" rx="6" fill="#1f2f6b" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="206" fill="#c9d2ea" font-size="10">borda</text>
+<text x="322" y="217" fill="#7a7a80" font-size="9">#1f2f6b</text>
+<rect x="414" y="150" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="206" fill="#c9d2ea" font-size="10">ouro</text>
+<text x="414" y="217" fill="#7a7a80" font-size="9">#d4a537</text>
+<rect x="506" y="150" width="86" height="42" rx="6" fill="#f3dcc8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="206" fill="#c9d2ea" font-size="10">pele</text>
+<text x="506" y="217" fill="#7a7a80" font-size="9">#f3dcc8</text>
+<rect x="598" y="150" width="86" height="42" rx="6" fill="#8a5a3c" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="206" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="598" y="217" fill="#7a7a80" font-size="9">#8a5a3c</text>
+<rect x="690" y="150" width="86" height="42" rx="6" fill="#d9a441" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="206" fill="#c9d2ea" font-size="10">olhos</text>
+<text x="690" y="217" fill="#7a7a80" font-size="9">#d9a441</text>
+<rect x="782" y="150" width="86" height="42" rx="6" fill="#ffd77a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="782" y="206" fill="#c9d2ea" font-size="10">tecnica</text>
+<text x="782" y="217" fill="#7a7a80" font-size="9">#ffd77a</text>
+<text x="12" y="250" fill="#f4ecd8" font-size="15">Vovó Hisae</text>
+<rect x="230" y="220" width="86" height="42" rx="6" fill="#7b2d26" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="276" fill="#c9d2ea" font-size="10">quimono</text>
+<text x="230" y="287" fill="#7a7a80" font-size="9">#7b2d26</text>
+<rect x="322" y="220" width="86" height="42" rx="6" fill="#24304f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="276" fill="#c9d2ea" font-size="10">avental</text>
+<text x="322" y="287" fill="#7a7a80" font-size="9">#24304f</text>
+<rect x="414" y="220" width="86" height="42" rx="6" fill="#ffb35c" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="276" fill="#c9d2ea" font-size="10">lenco</text>
+<text x="414" y="287" fill="#7a7a80" font-size="9">#ffb35c</text>
+<rect x="506" y="220" width="86" height="42" rx="6" fill="#e3c2a8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="276" fill="#c9d2ea" font-size="10">pele</text>
+<text x="506" y="287" fill="#7a7a80" font-size="9">#e3c2a8</text>
+<rect x="598" y="220" width="86" height="42" rx="6" fill="#e9e6f2" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="276" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="598" y="287" fill="#7a7a80" font-size="9">#e9e6f2</text>
+<text x="12" y="320" fill="#f4ecd8" font-size="15">Jin Kurogane</text>
+<rect x="230" y="290" width="86" height="42" rx="6" fill="#2a2a2e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="346" fill="#c9d2ea" font-size="10">traje</text>
+<text x="230" y="357" fill="#7a7a80" font-size="9">#2a2a2e</text>
+<rect x="322" y="290" width="86" height="42" rx="6" fill="#16161a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="346" fill="#c9d2ea" font-size="10">armadura</text>
+<text x="322" y="357" fill="#7a7a80" font-size="9">#16161a</text>
+<rect x="414" y="290" width="86" height="42" rx="6" fill="#5d5d63" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="346" fill="#c9d2ea" font-size="10">capa</text>
+<text x="414" y="357" fill="#7a7a80" font-size="9">#5d5d63</text>
+<rect x="506" y="290" width="86" height="42" rx="6" fill="#d8d8de" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="346" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="506" y="357" fill="#7a7a80" font-size="9">#d8d8de</text>
+<rect x="598" y="290" width="86" height="42" rx="6" fill="#8a7bbf" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="346" fill="#c9d2ea" font-size="10">olho_esq</text>
+<text x="598" y="357" fill="#7a7a80" font-size="9">#8a7bbf</text>
+<rect x="690" y="290" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="346" fill="#c9d2ea" font-size="10">olho_dir</text>
+<text x="690" y="357" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="782" y="290" width="86" height="42" rx="6" fill="#a8401f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="782" y="346" fill="#c9d2ea" font-size="10">faixa</text>
+<text x="782" y="357" fill="#7a7a80" font-size="9">#a8401f</text>
+<text x="12" y="390" fill="#f4ecd8" font-size="15">Mukuro</text>
+<rect x="230" y="360" width="86" height="42" rx="6" fill="#0e0e14" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="416" fill="#c9d2ea" font-size="10">corpo</text>
+<text x="230" y="427" fill="#7a7a80" font-size="9">#0e0e14</text>
+<rect x="322" y="360" width="86" height="42" rx="6" fill="#4a4a52" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="416" fill="#c9d2ea" font-size="10">quimono</text>
+<text x="322" y="427" fill="#7a7a80" font-size="9">#4a4a52</text>
+<rect x="414" y="360" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="416" fill="#c9d2ea" font-size="10">nucleo</text>
+<text x="414" y="427" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="506" y="360" width="86" height="42" rx="6" fill="#e9e3d3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="416" fill="#c9d2ea" font-size="10">mascaras</text>
+<text x="506" y="427" fill="#7a7a80" font-size="9">#e9e3d3</text>
+<text x="12" y="460" fill="#f4ecd8" font-size="15">Mestra Oboro Kiyose</text>
+<rect x="230" y="430" width="86" height="42" rx="6" fill="#141d45" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="486" fill="#c9d2ea" font-size="10">robe</text>
+<text x="230" y="497" fill="#7a7a80" font-size="9">#141d45</text>
+<rect x="322" y="430" width="86" height="42" rx="6" fill="#e9e3d3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="486" fill="#c9d2ea" font-size="10">quimono</text>
+<text x="322" y="497" fill="#7a7a80" font-size="9">#e9e3d3</text>
+<rect x="414" y="430" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="486" fill="#c9d2ea" font-size="10">ouro</text>
+<text x="414" y="497" fill="#7a7a80" font-size="9">#d4a537</text>
+<rect x="506" y="430" width="86" height="42" rx="6" fill="#e8c9b3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="486" fill="#c9d2ea" font-size="10">pele</text>
+<text x="506" y="497" fill="#7a7a80" font-size="9">#e8c9b3</text>
+<rect x="598" y="430" width="86" height="42" rx="6" fill="#1c1c22" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="486" fill="#c9d2ea" font-size="10">cabelo</text>
+<text x="598" y="497" fill="#7a7a80" font-size="9">#1c1c22</text>
+<rect x="690" y="430" width="86" height="42" rx="6" fill="#8f9bb3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="486" fill="#c9d2ea" font-size="10">olhos</text>
+<text x="690" y="497" fill="#7a7a80" font-size="9">#8f9bb3</text>
+<text x="12" y="530" fill="#f4ecd8" font-size="15">Tsumugi</text>
+<rect x="230" y="500" width="86" height="42" rx="6" fill="#f4ecd8" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="556" fill="#c9d2ea" font-size="10">papel</text>
+<text x="230" y="567" fill="#7a7a80" font-size="9">#f4ecd8</text>
+<rect x="322" y="500" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="556" fill="#c9d2ea" font-size="10">ouro</text>
+<text x="322" y="567" fill="#7a7a80" font-size="9">#d4a537</text>
+<rect x="414" y="500" width="86" height="42" rx="6" fill="#2b2440" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="556" fill="#c9d2ea" font-size="10">tinta</text>
+<text x="414" y="567" fill="#7a7a80" font-size="9">#2b2440</text>
+<rect x="506" y="500" width="86" height="42" rx="6" fill="#1f2f6b" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="556" fill="#c9d2ea" font-size="10">fita</text>
+<text x="506" y="567" fill="#7a7a80" font-size="9">#1f2f6b</text>
+<text x="12" y="600" fill="#f4ecd8" font-size="15">O Xogum Cinzento</text>
+<rect x="230" y="570" width="86" height="42" rx="6" fill="#16161a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="626" fill="#c9d2ea" font-size="10">armadura</text>
+<text x="230" y="637" fill="#7a7a80" font-size="9">#16161a</text>
+<rect x="322" y="570" width="86" height="42" rx="6" fill="#7a7a80" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="626" fill="#c9d2ea" font-size="10">borda</text>
+<text x="322" y="637" fill="#7a7a80" font-size="9">#7a7a80</text>
+<rect x="414" y="570" width="86" height="42" rx="6" fill="#a8401f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="626" fill="#c9d2ea" font-size="10">cordao</text>
+<text x="414" y="637" fill="#7a7a80" font-size="9">#a8401f</text>
+<rect x="506" y="570" width="86" height="42" rx="6" fill="#e9e3d3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="626" fill="#c9d2ea" font-size="10">mascara</text>
+<text x="506" y="637" fill="#7a7a80" font-size="9">#e9e3d3</text>
+<rect x="598" y="570" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="598" y="626" fill="#c9d2ea" font-size="10">brilho</text>
+<text x="598" y="637" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="690" y="570" width="86" height="42" rx="6" fill="#5d5d63" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="690" y="626" fill="#c9d2ea" font-size="10">cinzas</text>
+<text x="690" y="637" fill="#7a7a80" font-size="9">#5d5d63</text>
+<text x="12" y="670" fill="#f4ecd8" font-size="15">Região: kazahana</text>
+<rect x="230" y="640" width="86" height="42" rx="6" fill="#24304f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="696" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="707" fill="#7a7a80" font-size="9">#24304f</text>
+<rect x="322" y="640" width="86" height="42" rx="6" fill="#ffb35c" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="696" fill="#c9d2ea" font-size="10">lanternas</text>
+<text x="322" y="707" fill="#7a7a80" font-size="9">#ffb35c</text>
+<rect x="414" y="640" width="86" height="42" rx="6" fill="#7b2d26" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="696" fill="#c9d2ea" font-size="10">madeira</text>
+<text x="414" y="707" fill="#7a7a80" font-size="9">#7b2d26</text>
+<rect x="506" y="640" width="86" height="42" rx="6" fill="#16324a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="696" fill="#c9d2ea" font-size="10">agua</text>
+<text x="506" y="707" fill="#7a7a80" font-size="9">#16324a</text>
+<text x="12" y="740" fill="#f4ecd8" font-size="15">Região: academia</text>
+<rect x="230" y="710" width="86" height="42" rx="6" fill="#e9e3d3" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="766" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="777" fill="#7a7a80" font-size="9">#e9e3d3</text>
+<rect x="322" y="710" width="86" height="42" rx="6" fill="#1f2f6b" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="766" fill="#c9d2ea" font-size="10">telhado</text>
+<text x="322" y="777" fill="#7a7a80" font-size="9">#1f2f6b</text>
+<rect x="414" y="710" width="86" height="42" rx="6" fill="#d4a537" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="766" fill="#c9d2ea" font-size="10">ouro</text>
+<text x="414" y="777" fill="#7a7a80" font-size="9">#d4a537</text>
+<rect x="506" y="710" width="86" height="42" rx="6" fill="#cfd6e6" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="766" fill="#c9d2ea" font-size="10">nuvem</text>
+<text x="506" y="777" fill="#7a7a80" font-size="9">#cfd6e6</text>
+<text x="12" y="810" fill="#f4ecd8" font-size="15">Região: floresta_bambu</text>
+<rect x="230" y="780" width="86" height="42" rx="6" fill="#18302a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="836" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="847" fill="#7a7a80" font-size="9">#18302a</text>
+<rect x="322" y="780" width="86" height="42" rx="6" fill="#3f8f6e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="836" fill="#c9d2ea" font-size="10">bambu</text>
+<text x="322" y="847" fill="#7a7a80" font-size="9">#3f8f6e</text>
+<rect x="414" y="780" width="86" height="42" rx="6" fill="#9fb8b0" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="836" fill="#c9d2ea" font-size="10">nevoa</text>
+<text x="414" y="847" fill="#7a7a80" font-size="9">#9fb8b0</text>
+<rect x="506" y="780" width="86" height="42" rx="6" fill="#e8f0d0" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="836" fill="#c9d2ea" font-size="10">luz</text>
+<text x="506" y="847" fill="#7a7a80" font-size="9">#e8f0d0</text>
+<text x="12" y="880" fill="#f4ecd8" font-size="15">Região: santuario_ruinas</text>
+<rect x="230" y="850" width="86" height="42" rx="6" fill="#33334a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="906" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="917" fill="#7a7a80" font-size="9">#33334a</text>
+<rect x="322" y="850" width="86" height="42" rx="6" fill="#a8b8ff" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="906" fill="#c9d2ea" font-size="10">luar</text>
+<text x="322" y="917" fill="#7a7a80" font-size="9">#a8b8ff</text>
+<rect x="414" y="850" width="86" height="42" rx="6" fill="#7340ff" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="906" fill="#c9d2ea" font-size="10">runa</text>
+<text x="414" y="917" fill="#7a7a80" font-size="9">#7340ff</text>
+<rect x="506" y="850" width="86" height="42" rx="6" fill="#2e4a3a" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="906" fill="#c9d2ea" font-size="10">musgo</text>
+<text x="506" y="917" fill="#7a7a80" font-size="9">#2e4a3a</text>
+<text x="12" y="950" fill="#f4ecd8" font-size="15">Região: fortaleza_eclipse</text>
+<rect x="230" y="920" width="86" height="42" rx="6" fill="#1a1a1e" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="976" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="987" fill="#7a7a80" font-size="9">#1a1a1e</text>
+<rect x="322" y="920" width="86" height="42" rx="6" fill="#7a7a80" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="976" fill="#c9d2ea" font-size="10">cinza</text>
+<text x="322" y="987" fill="#7a7a80" font-size="9">#7a7a80</text>
+<rect x="414" y="920" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="976" fill="#c9d2ea" font-size="10">brasa</text>
+<text x="414" y="987" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="506" y="920" width="86" height="42" rx="6" fill="#2a0f12" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="976" fill="#c9d2ea" font-size="10">ceu</text>
+<text x="506" y="987" fill="#7a7a80" font-size="9">#2a0f12</text>
+<text x="12" y="1020" fill="#f4ecd8" font-size="15">Região: fenda_eclipse</text>
+<rect x="230" y="990" width="86" height="42" rx="6" fill="#05060f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="230" y="1046" fill="#c9d2ea" font-size="10">base</text>
+<text x="230" y="1057" fill="#7a7a80" font-size="9">#05060f</text>
+<rect x="322" y="990" width="86" height="42" rx="6" fill="#ff5a1f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="322" y="1046" fill="#c9d2ea" font-size="10">borda</text>
+<text x="322" y="1057" fill="#7a7a80" font-size="9">#ff5a1f</text>
+<rect x="414" y="990" width="86" height="42" rx="6" fill="#3b0f4f" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="414" y="1046" fill="#c9d2ea" font-size="10">interior</text>
+<text x="414" y="1057" fill="#7a7a80" font-size="9">#3b0f4f</text>
+<rect x="506" y="990" width="86" height="42" rx="6" fill="#c9d2ea" stroke="#c9d2ea" stroke-width="0.5"/>
+<text x="506" y="1046" fill="#c9d2ea" font-size="10">estrelas</text>
+<text x="506" y="1057" fill="#7a7a80" font-size="9">#c9d2ea</text>
+</svg>

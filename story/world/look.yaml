@@ -1,0 +1,67 @@
+# IDENTIDADE VISUAL GLOBAL — STATUS: PROPOSTA.
+# Na fase 4 os "lighting_moods" viram presets reais em pipeline/look.py.
+
+style_summary: >
+  Anime japonês cinematográfico em 3D com acabamento 2D: cel-shading de 2–3 tons, contorno de tinta,
+  fundos ricos inspirados em pintura de tinta (sumi-e) e xilogravura (ukiyo-e), céus enormes,
+  névoa em camadas e magias que parecem caligrafia viva.
+
+global_palette:
+  noite_tinta:     "#0b0f24"   # fundo das noites, nunca preto puro
+  indigo_profundo: "#1f2f6b"
+  violeta_sombra:  "#5b3fa8"   # cor da classe Ninja
+  prata_lunar:     "#c9d2ea"
+  dourado_selo:    "#d4a537"   # cor da classe Mago
+  papel_antigo:    "#f4ecd8"
+  cinabrio:        "#c7372f"   # vermelho de destaque (lacres, torii, cachecol da Akane)
+  brasa_eclipse:   "#ff5a1f"   # SÓ para o eclipse, Utsuro e Corte Cinzenta
+  cinza_cinzas:    "#7a7a80"
+  jade:            "#3f8f6e"
+
+color_rules:
+  - "Laranja-brasa (#ff5a1f) é exclusivo do inimigo. Heróis nunca usam laranja."
+  - "Violeta = Ninja, Dourado = Mago. Quando os dois aparecem juntos, compor a tela em diagonal violeta/dourado."
+  - "Sem preto puro (#000) nem branco puro (#fff): sombras mais escuras são #0b0f24; luzes mais fortes são #f4ecd8."
+  - "Cenas de memória/flashback: dessaturar 60% e tingir de sépia papel_antigo."
+
+region_palettes:
+  kazahana:          {base: "#24304f", lanternas: "#ffb35c", madeira: "#7b2d26", agua: "#16324a"}
+  academia:          {base: "#e9e3d3", telhado: "#1f2f6b", ouro: "#d4a537", nuvem: "#cfd6e6"}
+  floresta_bambu:    {base: "#18302a", bambu: "#3f8f6e", nevoa: "#9fb8b0", luz: "#e8f0d0"}
+  santuario_ruinas:  {base: "#33334a", luar: "#a8b8ff", runa: "#7340ff", musgo: "#2e4a3a"}
+  fortaleza_eclipse: {base: "#1a1a1e", cinza: "#7a7a80", brasa: "#ff5a1f", ceu: "#2a0f12"}
+  fenda_eclipse:     {base: "#05060f", borda: "#ff5a1f", interior: "#3b0f4f", estrelas: "#c9d2ea"}
+
+lighting_moods:
+  luar_frio:      {key: "lua de três quartos, branco-azulado", rim: "violeta", fog: "azul baixo", use: "noites, Ninja, suspense"}
+  lanternas:      {key: "lanternas quentes de baixo", rim: "azul do céu", fog: "pouca", use: "vila, momentos humanos"}
+  amanhecer_selo: {key: "sol baixo dourado", rim: "rosa", fog: "névoa dourada em camadas", use: "vitórias, Mago, esperança"}
+  eclipse:        {key: "sol negro com coroa laranja", rim: "laranja-brasa", fog: "cinzas caindo", use: "vilões, clímax"}
+  memoria:        {key: "difusa, sem sombra", rim: "nenhum", fog: "branca", use: "flashbacks (sépia)"}
+
+art_references:
+  # Referências de ESTILO e técnica (tradições artísticas e linguagem de cinema), não de obras protegidas.
+  - "Sumi-e / pintura de tinta: fundos com camadas de névoa, montanhas em silhueta, bordas que se desfazem."
+  - "Ukiyo-e (Hokusai, Hiroshige — domínio público): ondas estilizadas, composição em diagonal, chuva em linhas retas."
+  - "Pintura de paisagem shan shui: montanhas verticais, monastérios pequenos diante de natureza gigante."
+  - "Arquitetura japonesa de madeira (torii, pagodes, pontes arqueadas) misturada com elementos chineses (telhados curvos, lanternas redondas)."
+  - "Linguagem de anime cinematográfico de alto orçamento: planos de estabelecimento longos, close nos olhos antes do golpe, 'impact frames' em alto contraste, linhas de velocidade."
+  - "Teatro noh: máscaras e movimentos lentos e solenes para a Corte Cinzenta."
+
+camera_language:
+  - "Estabelecimento: grande-angular (18–24 mm), personagem pequeno na paisagem, 3–4 s de silêncio."
+  - "Emoção: teleobjetiva (85–135 mm), close nos olhos, fundo desfocado."
+  - "Combate: câmera em movimento, cortes rápidos (0,5–1,5 s), 1 'impact frame' por golpe importante."
+  - "Ninja: ângulos baixos, câmera que perde o personagem e o reencontra em outra sombra."
+  - "Mago: câmera circular (órbita) acompanhando o traço do pincel."
+  - "Vilão: plano frontal simétrico e estático, câmera nunca treme."
+
+vfx_rules:
+  - "Magia de Mago = traço de pincel que se desenha antes de explodir (antecipação de 8–12 quadros)."
+  - "Técnica Ninja = fitas de sombra e rastros de lâmina curvos que somem em 3 quadros."
+  - "Utsuro = tinta escorrendo para cima, núcleo laranja, contorno tremido."
+  - "Partículas ambientes sempre presentes: pétalas (vila), vagalumes (floresta), cinzas (eclipse), poeira de luz (santuário)."
+
+frame_formats:
+  horizontal: "1920×1080, composição centralizada com espaço para título."
+  vertical: "1080×1920 recortado do mesmo plano: manter rostos e magias no terço central."

@@ -1,0 +1,44 @@
+id: haru
+name: "Haru Tsukishiro"
+status: proposta
+role: "Protagonista — o Mago"
+character_class: mago
+alias: "Pincel de Luz"
+age: "16"
+faction: academia_selo_lunar
+height_m: 1.66
+personality: [curioso, otimista, fala demais quando nervoso, gentil, teimoso com regras que acha injustas]
+backstory: >
+  Órfão deixado na porta da Academia do Selo Lunar com um pincel que ninguém conseguia usar. Péssimo nas provas
+  escritas, prodígio em caligrafia de luz. Foi rebaixado por usar o Círculo do Nome Verdadeiro para 'curar' um
+  Utsuro em vez de destruí-lo — algo proibido. Desce até Kazahana atrás de um fio rompido.
+motivation: "Provar que os Utsuro podem ser salvos, não só destruídos."
+fear: "Que sua magia apague as memórias de quem ele ama (o custo da Centelha)."
+arc: "De idealista que quer salvar todos a mago que aceita escolhas difíceis sem perder a compaixão."
+abilities:
+  - {name: "Selo de Luz", description: "Barreira caligráfica dourada.", visual_fx: "Ideograma dourado desenhado em 12 quadros, explode em anel."}
+  - {name: "Tinta de Cinábrio (fogo)", description: "Pinceladas que viram chamas vermelhas.", visual_fx: "Respingos vermelho-cinábrio que se acendem como lanternas."}
+  - {name: "Círculo do Nome Verdadeiro", description: "Devolve a Centelha a um Utsuro.", visual_fx: "Mandala de caracteres girando; pétalas de luz sobem."}
+relationships:
+  akane: "Admira a coragem dela; tenta fazê-la rir."
+  tsumugi: "Seu shikigami de papel e melhor amigo."
+  oboro: "Mestra rígida que ele teme decepcionar."
+voice: "Clara, rápida, sobe de tom quando empolgado; usa termos de livro de forma errada."
+visual:
+  silhouette: "Chapéu de mago de abas largas e pontudo-oriental (estilo chapéu de palha cônico com fitas) + pincel-cajado maior que ele."
+  hair: "Castanho-claro bagunçado, mecha branca na frente (marca do uso de Centelha)."
+  eyes: "Âmbar-dourado; acendem ouro ao escrever selos."
+  outfit: "Robe de mago branco-papel com bordas índigo, mangas enormes, faixa dourada na cintura com amuletos de papel (ofuda) pendurados."
+  accessories: ["chapéu cônico com fitas índigo", "estojo de pergaminhos no quadril", "ofudas presos na faixa"]
+  props: ["pincel-cajado de 1,8 m com ponta de pelo luminoso", "Tsumugi (grou de papel) no ombro"]
+  palette: {robe: "#f4ecd8", borda: "#1f2f6b", ouro: "#d4a537", pele: "#f3dcc8", cabelo: "#8a5a3c", olhos: "#d9a441", tecnica: "#ffd77a"}
+  signature_pose: "Pincel girando acima da cabeça, mangas abertas como asas, selo dourado atrás."
+  signature_expression: "Sorriso aberto com olhos fechados (de alegria)."
+  motion_style: "Amplo e circular; tropeça fora de combate; em combate vira um dançarino de caligrafia."
+  vroid_notes: "Corpo VRoid masculino jovem; robe com saia longa do VRoid; mangas largas via edição de textura; chapéu e pincel como props no Blender."
+  references: ["monge-calígrafo de pintura shan shui", "mangas e fitas como linhas de tinta em movimento"]
+default_expression: happy
+continuity:
+  mecha_branca: "Cresce a cada uso grande de Centelha: EP01 uma mecha; EP08 duas; EP12 franja metade branca."
+  pincel: "Sempre na mão DIREITA; ponta luminosa dourada."
+  tsumugi: "Fica no ombro ESQUERDO quando não está em cena própria."

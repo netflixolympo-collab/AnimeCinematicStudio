@@ -1,0 +1,9 @@
+id: fenda_eclipse
+name: "A Fenda do Eclipse"
+status: proposta
+generator: planejado
+lighting_mood: eclipse
+region: fenda_eclipse
+description: "Rachadura no céu sobre o mar: por dentro, um vazio violeta com estrelas apagando e fios dourados partidos flutuando. Cenário do clímax."
+landmarks: ["bordas laranja como papel queimando", "fios dourados soltos", "plataformas de pedra flutuando"]
+palette: {base: "#05060f", borda: "#ff5a1f", interior: "#3b0f4f", estrelas: "#c9d2ea"}

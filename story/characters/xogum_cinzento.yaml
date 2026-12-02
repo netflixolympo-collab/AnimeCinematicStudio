@@ -1,0 +1,44 @@
+id: xogum_cinzento
+name: "O Xogum Cinzento (nome verdadeiro: Kagemori Sōen)"
+status: proposta
+role: "Antagonista principal"
+character_class: corrompido
+alias: "Aquele que Corta os Fios"
+age: "Aparenta 50; viveu bem mais"
+faction: corte_cinzenta
+height_m: 2.05
+personality: [solene, convicto, nunca levanta a voz, trágico, acredita ser o herói]
+backstory: >
+  Guardião do Oitavo Pilar e ex-parceiro de Oboro. Tentou reforçar o Selo sozinho oferecendo a própria
+  Centelha; Kurohami entrou por essa abertura. Hoje ouve duas vozes, a sua e a da fome, e não sabe mais qual
+  é qual. Foi ele quem atacou o Clã Shiranami, convencido de que os pilares do sul já estavam perdidos.
+motivation: "Libertar o eclipse para devorá-lo por dentro e acabar com o ciclo de sacrifícios. Um mundo sem memória não sofre."
+fear: "Que tudo o que fez tenha sido em vão."
+arc: "Ameaça distante (Arco 1), presença (Arco 2), confronto e revelação (Arco 3). Não morre na 1ª temporada: é engolido parcialmente pela Fenda."
+abilities:
+  - {name: "Corte do Fio", description: "Corta os fios do Selo e também laços entre pessoas (faz esquecer).", visual_fx: "Lâmina que corta o próprio ar; linhas douradas se partindo em câmera lenta."}
+  - {name: "Sol Negro", description: "Esfera de eclipse que suga a luz em volta.", visual_fx: "Disco preto com coroa laranja; a cena inteira perde cor menos o laranja."}
+  - {name: "Exército Oco", description: "Comanda Utsuro.", visual_fx: "Dezenas de silhuetas de tinta se erguendo do chão."}
+relationships:
+  oboro: "Antiga parceira; ainda a chama pelo primeiro nome."
+  jin: "Filho adotivo e arma."
+  akane: "Responsável pelo fim do clã dela."
+voice: "Grave, lenta, ressoa como dentro de um templo; às vezes uma segunda voz sobreposta sussurra."
+visual:
+  silhouette: "Armadura de samurai enorme com ombreiras largas como asas, máscara noh inteira sem expressão, chifres partidos e manto de cinzas que nunca para de cair."
+  hair: "Longo, branco, preso; escapa por trás do elmo."
+  eyes: "Invisíveis atrás da máscara; brilho laranja pelas fendas."
+  outfit: "Armadura lamelar preta com bordas cinza, cordões laranja-queimado, manto em farrapos que se desfaz em cinzas."
+  accessories: ["máscara noh branca rachada no meio", "rosário de contas pretas", "fio dourado cortado amarrado ao pulso (o do seu pilar)"]
+  props: ["tachi longo de lâmina negra", "armadura (props separados no Blender sobre corpo VRoid)"]
+  palette: {armadura: "#16161a", borda: "#7a7a80", cordao: "#a8401f", mascara: "#e9e3d3", brilho: "#ff5a1f", cinzas: "#5d5d63"}
+  signature_pose: "Sentado num trono de pedra sob o sol negro, tachi fincado à frente, mãos sobre o cabo."
+  signature_expression: "Nenhuma (máscara). Expressão pela postura e pela luz nos olhos."
+  motion_style: "Lento e pesado como teatro noh; cada passo faz cinzas subirem. Nunca corre."
+  vroid_notes: "Corpo VRoid masculino alto escalado a 2,05 m; armadura toda modelada no Blender e presa aos ossos; manto com partículas de cinza."
+  references: ["teatro noh (máscara e movimento)", "armaduras de samurai em museu", "sol eclipsado de gravuras antigas"]
+default_expression: neutral
+continuity:
+  mascara: "Racha central sempre presente; parte inferior quebra no EP12 revelando a boca."
+  fio_dourado: "Pulso ESQUERDO; brilha quando ele hesita."
+  cinzas: "Caem dele em TODA cena (partículas constantes)."

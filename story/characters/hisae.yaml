@@ -1,0 +1,36 @@
+id: hisae
+name: "Vovó Hisae"
+status: proposta
+role: "Secundária — taverneira de Kazahana e mãe adotiva de Akane"
+character_class: nenhuma
+alias: "A Chaleira de Ferro"
+age: "70s"
+faction: kazahana
+height_m: 1.45
+personality: [brava, carinhosa, fofoqueira, sabe mais do que diz, cozinha para todos]
+backstory: "Dona da Casa de Chá do Vento Florido, ponto de encontro de viajantes (equivalente ao hub/loja do jogo). Ex-informante do Clã Shiranami; salvou Akane na noite do massacre."
+motivation: "Manter a vila viva e Akane longe de vinganças."
+fear: "Enterrar mais uma geração."
+arc: "Âncora emocional; a casa de chá é destruída no EP03 e reconstruída no EP12 (símbolo de esperança)."
+abilities:
+  - {name: "Rede de Informação", description: "Sabe tudo que acontece no porto.", visual_fx: "—"}
+relationships:
+  akane: "Filha adotiva."
+  haru: "Alimenta-o sem perguntar."
+voice: "Rouca, ri alto, bronca carinhosa."
+visual:
+  silhouette: "Baixinha e curvada, chaleira de ferro enorme sempre na mão, avental e lenço na cabeça."
+  hair: "Branco, coque baixo sob lenço."
+  eyes: "Pretos, enrugados de tanto sorrir."
+  outfit: "Quimono simples marrom-avermelhado, avental azul-noite, tamancos geta."
+  accessories: ["lenço na cabeça", "chaleira de ferro"]
+  props: ["chaleira de ferro tetsubin"]
+  palette: {quimono: "#7b2d26", avental: "#24304f", lenco: "#ffb35c", pele: "#e3c2a8", cabelo: "#e9e6f2"}
+  signature_pose: "Servindo chá com uma mão, apontando a chaleira para alguém com a outra."
+  signature_expression: "Olhos fechados rindo."
+  motion_style: "Devagar e decidida; surpreendentemente rápida quando briga."
+  vroid_notes: "VRoid feminino com corpo curvado (ajuste de proporção e postura no Blender)."
+  references: ["gravuras de vida cotidiana em ukiyo-e"]
+default_expression: happy
+continuity:
+  chaleira: "Sempre com ela, inclusive na destruição da casa de chá."

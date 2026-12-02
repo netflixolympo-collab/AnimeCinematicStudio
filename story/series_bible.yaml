@@ -1,7 +1,7 @@
-# Bíblia da série: regras globais de tom e visual. Provisória — será definida com você antes do episódio 1.
-title: "AnimeCinematicStudio — Teste Técnico"
-logline: "Uma conjuradora solitária atravessa as ruínas de um templo sob a lua."
-tone: [fantasia sombria, melancólico, cinematográfico, silencioso]
+# Configuração TÉCNICA de render/estilo usada pela pipeline. A bíblia narrativa completa está em story/world/.
+title: "YAMIKAZE — O Selo Partido"
+logline: "Uma ninja e um mago precisam lutar juntos antes que o Xogum Cinzento rompa o Selo do Eclipse."
+tone: [fantasia oriental sombria, cinematográfico, esperançoso]
 style:
   fps: 24
   animate_on_twos: true      # poses a 12 fps, como no anime; câmera continua suave

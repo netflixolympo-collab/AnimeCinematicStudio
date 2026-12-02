@@ -1,0 +1,9 @@
+id: academia
+name: "Academia do Selo Lunar"
+status: proposta
+generator: planejado
+lighting_mood: amanhecer_selo
+region: academia
+description: "Monastério de pagodes brancos com telhados índigo empoleirado em picos verticais acima das nuvens, ligado por pontes suspensas e escadarias infinitas."
+landmarks: ["Salão dos Oito Fios (mapa celeste)", "biblioteca vertical de pergaminhos", "pátio do grande sino"]
+palette: {base: "#e9e3d3", telhado: "#1f2f6b", ouro: "#d4a537", nuvem: "#cfd6e6"}

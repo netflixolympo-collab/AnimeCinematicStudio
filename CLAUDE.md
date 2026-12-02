@@ -14,7 +14,11 @@
   use `VrmCharacter.set_rot` — ver `pipeline/rig.py`.
 - Expressões vêm das ligações do VRM (`expression_targets`), não de nomes de shape keys de um modelo específico.
 - Blender 5.x usa ações em camadas: para F-curves use `camera._fcurves(obj)`.
-- Sempre rodar `uv run python -m pipeline validate ...` e `uv run pytest -q` antes de renderizar.
+- Sempre rodar `uv run python -m pipeline story-check`, `uv run python -m pipeline validate ...` e `uv run pytest -q` antes de renderizar.
+- Fichas com `status: proposta` NÃO recebem modelo 3D nem entram em planos; só depois de aprovação explícita da usuária.
+- `seed_san` é dublê técnica (`status: tecnico`) e nunca aparece na série.
+- Mudou algo em `story/`? Rode `uv run python -m pipeline bible` para regenerar `docs/bible/` (nunca editar esses arquivos à mão).
+- Mudança visual permanente de personagem/cenário = `continuity_events` no episódio + trava em `continuity` da ficha.
 - Na nuvem: só perfil `preview`; renderizar um `--still` antes da animação inteira; conferir o quadro visualmente.
 - Todo asset de terceiros precisa de licença registrada em `docs/CREDITOS.md`.
 - Commits pequenos e frequentes; o ambiente de nuvem é efêmero.

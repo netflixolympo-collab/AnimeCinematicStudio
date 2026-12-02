@@ -1,0 +1,42 @@
+id: jin
+name: "Jin Kurogane"
+status: proposta
+role: "Rival — Ninja da Corte Cinzenta"
+character_class: ninja
+alias: "Lâmina de Cinza"
+age: "18"
+faction: corte_cinzenta
+height_m: 1.78
+personality: [frio por fora, quebrado por dentro, orgulhoso, honra acima de tudo, humor seco]
+backstory: >
+  Amigo de infância de Akane no Clã Shiranami; foi dado como morto no massacre. Na verdade, o Xogum o
+  encontrou ferido e o criou. Trocou metade das memórias por poder e não lembra o rosto da própria mãe,
+  só lembra de Akane.
+motivation: "Pagar a dívida com o Xogum e acreditar que um mundo sem lembranças é um mundo sem dor."
+fear: "Lembrar de tudo e descobrir que escolheu o lado errado."
+arc: "Rival no Arco 2; dúvida no Arco 3; traição ao Xogum para salvar Akane no EP11 (redenção parcial, desaparece na Fenda)."
+abilities:
+  - {name: "Corte de Cinza", description: "Lâmina que deixa rastro de cinzas que queimam frio.", visual_fx: "Rastro cinza com faíscas laranja; única técnica 'ninja' com laranja (marca da Corte)."}
+  - {name: "Sombra Faminta", description: "Sua sombra morde e prende inimigos.", visual_fx: "Sombra com dentes de tinta e núcleo laranja."}
+relationships:
+  akane: "Amiga de infância; protege-a mesmo como inimigo."
+  xogum_cinzento: "Pai adotivo e mestre."
+  haru: "Despreza-o no início ('magia de livro')."
+voice: "Monótona, baixa; só muda de tom ao falar com Akane."
+visual:
+  silhouette: "Meia-máscara noh rachada cobrindo o lado direito do rosto + capa cinza esfarrapada + nodachi (espada longa) na cintura."
+  hair: "Branco-acinzentado (perdeu a cor com as memórias), curto e espetado atrás."
+  eyes: "Esquerdo violeta (como os Shiranami), direito laranja-brasa sob a máscara."
+  outfit: "Traje ninja cinza-escuro com armadura leve de placas pretas, faixas laranja-queimado, capa esfarrapada."
+  accessories: ["meia-máscara noh rachada (lado DIREITO)", "faixa do clã Shiranami escondida no pulso esquerdo"]
+  props: ["nodachi de lâmina cinza", "máscara (prop separado)"]
+  palette: {traje: "#2a2a2e", armadura: "#16161a", capa: "#5d5d63", cabelo: "#d8d8de", olho_esq: "#8a7bbf", olho_dir: "#ff5a1f", faixa: "#a8401f"}
+  signature_pose: "De costas, nodachi apoiada no ombro, olhando por cima do ombro."
+  signature_expression: "Olhar vazio; um único piscar lento antes de atacar."
+  motion_style: "Economia total: poucos movimentos longos; golpes únicos e definitivos."
+  vroid_notes: "Corpo VRoid masculino alto; cabelo curto espetado; capa como roupa VRoid ou mesh no Blender com física; máscara como prop."
+  references: ["máscaras de teatro noh", "ronin de xilogravura"]
+default_expression: neutral
+continuity:
+  mascara: "Sempre no lado DIREITO do rosto. Racha mais no EP10; cai no EP11."
+  faixa_shiranami: "Pulso ESQUERDO, escondida; só aparece em close a partir do EP07."

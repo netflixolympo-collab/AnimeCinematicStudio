@@ -1,0 +1,46 @@
+id: akane
+name: "Akane Shiranami"
+status: proposta
+role: "Protagonista — a Ninja"
+character_class: ninja
+alias: "A Última Onda"
+age: "17"
+faction: shiranami
+height_m: 1.60
+personality: [reservada, sarcástica, leal até o fim, impulsiva quando alguém inocente sofre, odeia pedir ajuda]
+backstory: >
+  Aos 5 anos sobreviveu à noite em que o Clã Shiranami foi apagado: escondida numa sombra, viu tudo e não fez
+  nada. Criada pela taverneira Hisae em Kazahana, treinou sozinha com os pergaminhos do clã. Guarda o cachecol
+  vermelho da mãe, a única cor que se permite usar.
+motivation: "Descobrir quem destruiu o clã e provar que a sombra também pode proteger."
+fear: "Ficar parada de novo enquanto alguém que ela ama desaparece."
+arc: "De vingadora solitária a protetora que confia: aprende a lutar 'à luz' do Haru e a perdoar a si mesma."
+abilities:
+  - {name: "Passo de Sombra", description: "Teleporte curto entre sombras.", visual_fx: "Fitas negras com borda violeta, rastro do cachecol vermelho fica 2 quadros no ar."}
+  - {name: "Dança das Luas Crescentes", description: "Combo de dois tantō de aço-lunar.", visual_fx: "Arcos prateados cruzados que formam uma lua."}
+  - {name: "Onda Branca (técnica do clã)", description: "Avança como uma onda de sombras que derruba vários Utsuro.", visual_fx: "Onda estilo ukiyo-e em violeta e branco com espuma de luz."}
+relationships:
+  haru: "Parceiro improvável; acha-o ingênuo, depois passa a protegê-lo como família."
+  jin: "Amigo de infância do clã que ela julgava morto; hoje rival."
+  hisae: "Mãe adotiva."
+  xogum_cinzento: "Suspeita que ele destruiu o clã."
+voice: "Grave para a idade, frases curtas, quase sem exclamações. Ri pelo nariz."
+visual:
+  silhouette: "Cachecol vermelho longo (2× a altura dela) esvoaçando + rabo de cavalo alto + dois tantō cruzados nas costas."
+  hair: "Preto-azulado, rabo de cavalo alto, franja assimétrica cobrindo o olho esquerdo."
+  eyes: "Violeta-acinzentado, olhar semicerrado; brilham violeta ao usar técnicas."
+  outfit: "Traje ninja justo azul-noite com placas leves de aço-lunar nos ombros, faixas nos antebraços e canelas, sandálias tabi."
+  accessories: ["cachecol vermelho da mãe (sempre)", "brinco de onda branca na orelha direita", "faixa na testa com o símbolo do clã riscado"]
+  props: ["2 tantō de aço-lunar (bainha nas costas, cabo para a direita)", "kunai de reserva na coxa esquerda"]
+  palette: {traje: "#1b1f3a", cachecol: "#c7372f", aco_lunar: "#c9d2ea", pele: "#f1d6c4", cabelo: "#151a2e", olhos: "#8a7bbf", tecnica: "#5b3fa8"}
+  signature_pose: "Agachada num telhado, um joelho no chão, cachecol voando contra a lua."
+  signature_expression: "Meio-sorriso torto de um lado só."
+  motion_style: "Rápida e baixa; parada total antes de atacar; nunca corre em linha reta."
+  vroid_notes: "Corpo VRoid feminino esguio; cabelo: preset de rabo de cavalo + mechas manuais; cachecol modelado à parte no Blender com spring bones (física)."
+  references: ["silhueta de ninja de xilogravura ukiyo-e", "cachecol como 'pincelada' vermelha na composição sumi-e"]
+default_expression: neutral
+continuity:
+  cachecol: "Vermelho #c7372f, sempre presente. Rasga no EP06 (ponta esquerda fica mais curta dali em diante)."
+  franja: "Sempre cobre o olho ESQUERDO."
+  tantos: "Cruzados nas costas, cabo para a DIREITA (ela é destra)."
+  brinco: "Só na orelha DIREITA."

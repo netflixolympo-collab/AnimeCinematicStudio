@@ -1,7 +1,15 @@
+# Já usado pelo teste técnico (gerador procedural). Agora com papel na história.
 id: temple_ruins
-name: "Ruínas do Templo Lunar"
+name: "Ruínas do Santuário Tsukimori (Sexto Pilar)"
+status: proposta
 generator: procedural_ruins
 seed: 7
 lighting: moonlit
+lighting_mood: luar_frio
 fog_density: 0.02
-description: "Corredor de colunas partidas que termina num arco; lua baixa ao fundo, runas flutuantes."
+region: santuario_ruinas
+description: "Corredor de colunas partidas que termina num arco; lua baixa ao fundo, runas flutuantes. Um dos oito pilares do Selo, já rompido."
+landmarks: ["arco do pilar com o fio rompido pendendo", "colunas partidas", "runas violeta flutuantes"]
+palette: {base: "#33334a", luar: "#a8b8ff", runa: "#7340ff", musgo: "#2e4a3a"}
+continuity:
+  fio: "Fio dourado rompido pendurado no arco desde antes da série."

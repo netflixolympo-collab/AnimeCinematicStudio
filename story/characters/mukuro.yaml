@@ -1,0 +1,38 @@
+id: mukuro
+name: "Mukuro"
+status: proposta
+role: "Tenente do Xogum — Utsuro consciente"
+character_class: corrompido
+alias: "O Marionetista"
+age: "—"
+faction: corte_cinzenta
+height_m: 1.90
+personality: [teatral, cruel por curiosidade, infantil, fala cantando]
+backstory: "Um Utsuro que, por algum motivo, manteve a fala. Usa fios de tinta para controlar outros Utsuro como marionetes. Coleciona máscaras e 'brinquedos' (objetos sem Centelha)."
+motivation: "Descobrir o que sente quem tem Centelha. Quer a de Haru."
+fear: "Silêncio."
+arc: "Vilão dos Arcos 1–2 (chefe de episódio); derrotado no EP08 pelo combo Luz e Sombra; o Círculo do Nome Verdadeiro de Haru revela que era uma criança da vila de Kazahana."
+abilities:
+  - {name: "Fios de Marionete", description: "Controla Utsuro e objetos.", visual_fx: "Fios pretos com contas laranja saindo dos dedos longos."}
+  - {name: "Dança dos Cem Rostos", description: "Troca de máscara e copia uma técnica vista.", visual_fx: "Máscaras girando em volta da cabeça; tinta escorrendo para cima."}
+relationships:
+  xogum_cinzento: "Mestre que ele obedece por medo."
+  haru: "Obsessão."
+voice: "Aguda e cantada, ri no meio das frases; eco atrasado."
+visual:
+  silhouette: "Magro e alto demais, braços e dedos compridos, cabeça cheia de máscaras empilhadas, fios pendendo dos dedos."
+  hair: "Nenhum: cabeça de tinta lisa."
+  eyes: "Buraco laranja no peito; máscaras com olhos vazios."
+  outfit: "Quimono de teatro em farrapos, cinza e preto, com mangas longuíssimas."
+  accessories: ["pilha de máscaras na cabeça (5–7)", "sinos sem badalo nas mangas"]
+  props: ["máscaras (props)", "fios (curvas/partículas)"]
+  palette: {corpo: "#0e0e14", quimono: "#4a4a52", nucleo: "#ff5a1f", mascaras: "#e9e3d3"}
+  signature_pose: "Pendurado de cabeça para baixo em fios, mãos abertas como de marionetista."
+  signature_expression: "Máscara sorridente trocada por chorona no meio da frase."
+  motion_style: "Desarticulado, como marionete: pausas erradas, articulações dobrando além do normal (só para ele)."
+  vroid_notes: "Corpo VRoid masculino com proporções alteradas (braços +20%) no Blender; pele com material de tinta escorrendo; máscaras como props."
+  references: ["bunraku (teatro de bonecos japonês)", "máscaras de festival"]
+default_expression: neutral
+continuity:
+  mascaras: "Número varia; a máscara de cima é sempre a sorridente branca."
+  nucleo: "Buraco laranja no peito sempre visível."

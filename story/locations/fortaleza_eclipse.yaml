@@ -1,0 +1,9 @@
+id: fortaleza_eclipse
+name: "Fortaleza do Sol Negro"
+status: proposta
+generator: planejado
+lighting_mood: eclipse
+region: fortaleza_eclipse
+description: "Castelo japonês de pedra negra sobre um mar de cinzas, torres tortas, trono de pedra sob um sol eclipsado permanente."
+landmarks: ["sala do trono a céu aberto", "ponte de correntes sobre o mar de cinzas", "jardim de pedra com Utsuro petrificados"]
+palette: {base: "#1a1a1e", cinza: "#7a7a80", brasa: "#ff5a1f", ceu: "#2a0f12"}

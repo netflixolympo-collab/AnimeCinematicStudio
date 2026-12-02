@@ -4,7 +4,7 @@ Estúdio automatizado de animação **anime 3D cinematográfico de fantasia somb
 A história é escrita em arquivos YAML; a pipeline em Python monta cada plano no **Blender (como biblioteca, sem interface)**,
 anima personagens **com esqueleto de verdade** (não só imagens com movimento de câmera), renderiza e monta o vídeo com ffmpeg.
 
-> Estado atual: **Fase 1 — teste técnico.** Nenhum episódio foi produzido ainda (cada fase precisa de aprovação, ver `docs/ROADMAP.md`).
+> Estado atual: **Fase 2 — bíblia da série (proposta).** Leia `docs/bible/BIBLIA.md`. Nenhum episódio foi produzido (cada fase precisa de aprovação, ver `docs/ROADMAP.md`).
 
 ## Como funciona
 
@@ -32,6 +32,8 @@ uv run python -m pipeline validate story/tests/tech_test.yaml
 uv run python -m pipeline render   story/tests/tech_test.yaml --shot SHOT-T01 --still 60   # um quadro
 uv run python -m pipeline render   story/tests/tech_test.yaml                              # todos os planos
 uv run python -m pipeline assemble story/tests/tech_test.yaml                              # junta os planos
+uv run python -m pipeline story-check                                         # valida bíblia e continuidade
+uv run python -m pipeline bible                                               # gera docs/bible/
 uv run pytest -q
 ```
 
@@ -41,7 +43,13 @@ Perfis de render (em `story/series_bible.yaml`): `preview` (480×270, nuvem) e `
 
 | Pasta | Conteúdo |
 |---|---|
-| `story/` | Fonte da verdade: bíblia da série, personagens, cenários, planos |
+| `story/world/` | Universo (mitologia, poderes, facções) e identidade visual global |
+| `story/characters/` | Fichas de personagem (status: tecnico / proposta / aprovado) |
+| `story/locations/` | Cenários |
+| `story/arcs/` | Temporadas, arcos e episódios |
+| `story/continuity.yaml` | Regras de continuidade |
+| `story/tests/` | Planos de teste técnico da pipeline |
+| `docs/bible/` | Bíblia legível e painel de paletas — GERADOS por `python -m pipeline bible` |
 | `assets/` | Modelos `.vrm`, futuros cenários `.blend`, biblioteca de ações |
 | `pipeline/` | Código: esquema, rig, movimentos, visual, cenário, câmera, montagem |
 | `third_party/io_scene_vrm/` | Add-on VRM para Blender (MIT), versão fixada — ver `docs/CREDITOS.md` |

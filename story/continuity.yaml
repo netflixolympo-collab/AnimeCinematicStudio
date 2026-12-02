@@ -1,0 +1,32 @@
+# REGRAS DE CONTINUIDADE — valem para toda a série. O validador (python -m pipeline story-check) confere
+# as que dá para checar por código; as demais são checadas na revisão visual de cada plano.
+
+rules:
+  identidade:
+    - "Cada personagem tem UM modelo em assets/characters/<id>/. Nunca editar o modelo dentro de um plano."
+    - "Nenhuma mudança visual permanente sem um 'continuity_event' registrado no episódio (story/arcs)."
+    - "As 'travas' (campo continuity de cada ficha) valem em TODO plano até um evento mudá-las."
+    - "Lateralidade é sagrada: lado da franja, mão da arma, lado da máscara, orelha do brinco."
+  cores:
+    - "Cores dos personagens só pelas paletas das fichas; alterações exigem aprovação."
+    - "Laranja-brasa (#ff5a1f) é exclusivo de inimigos, Utsuro e eclipse."
+  escala:
+    - "Alturas das fichas são canônicas; câmera nunca 'trapaceia' altura entre personagens no mesmo plano."
+    - "Tsumugi tem 25 cm: cabe no ombro do Haru."
+  mundo:
+    - "A Fenda do Eclipse é visível no céu em todos os planos externos a partir do EP01 e cresce por arco: A1 pequena, A2 média, A3 cobre o horizonte."
+    - "Contagem dos Oito Fios (ver threads_state): começa com 3 rompidos / 5 inteiros; EP08 rompe o 4º; EP12 impede que o 7º se rompa. Fim da temporada: 4 rompidos / 4 inteiros."
+    - "Hora do dia por episódio é registrada no roteiro e não muda dentro da cena sem corte de tempo."
+  tom:
+    - "Sem sangue; dano = rachaduras de tinta, cinzas, luz."
+    - "Utsuro nunca falam (exceto Mukuro)."
+    - "O Xogum nunca corre e nunca grita."
+  técnico:
+    - "Corpo animado em 2s (12 poses/s); rosto e câmera suaves (24 fps)."
+    - "Magias seguem vfx_rules de story/world/look.yaml."
+    - "Planos verticais (9:16) são recortes do mesmo render; manter rostos no terço central."
+
+threads_state:
+  inicio_da_serie: {rompidos: 3, restantes: 5}
+  apos_EP08: {rompidos: 4, restantes: 4}
+  fim_da_temporada: {rompidos: 4, restantes: 4, observacao: "O 7º fio, prestes a romper, é segurado pela memória de Oboro."}

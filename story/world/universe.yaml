@@ -1,0 +1,135 @@
+# BÍBLIA DO UNIVERSO — fonte da verdade narrativa. STATUS: PROPOSTA (aguardando aprovação).
+# Nomes marcados como "provisório" podem ser trocados para bater com o MMORPG no Roblox.
+
+working_title: "YAMIKAZE — O Selo Partido"   # provisório
+game_name: "[NOME DO MMORPG NO ROBLOX]"       # a definir com você
+format:
+  purpose: "Série de episódios curtos que divulgam o MMORPG: cada episódio mostra o mundo e uma habilidade das classes Ninja e Mago."
+  episode_length_s: [60, 90]
+  aspect_ratios: ["16:9 (YouTube)", "9:16 (Shorts/TikTok/Reels — corte vertical do mesmo plano)"]
+  audience: "Jogadores de Roblox, 10–17 anos e fãs de anime"
+  content_rating: "Livre para 12+: tensão e combate intensos, sem sangue, sem morte mostrada em detalhe. Ferimentos aparecem como rachaduras de tinta, cinzas e luz."
+  call_to_action: "Cada episódio termina com a escolha 'Ninja ou Mago?' e o nome do jogo."
+
+premise: >
+  Há mil anos, o céu de Yamikaze foi costurado com oito fios de luz para prender o Eclipse Faminto.
+  Agora o Selo está se partindo: uma fenda negra se abre sobre o mar, e dela caem os Utsuro — criaturas ocas
+  feitas de tinta e cinza que apagam tudo o que tocam. Akane, a última ninja de um clã extinto, e Haru,
+  um aprendiz de mago que escreve feitiços no ar com um pincel de luz, precisam aprender a lutar juntos
+  antes que o Xogum Cinzento complete o eclipse e mergulhe o mundo numa noite sem fim.
+
+themes:
+  - "Luz e sombra não são inimigas: a sombra só existe onde há luz (Ninja + Mago)."
+  - "Herança e culpa: o que fazer com o que nossos antepassados quebraram."
+  - "Laços escolhidos valem mais que linhagem."
+  - "Memória: os Utsuro apagam lembranças; lembrar é resistir."
+
+tone:
+  - "Fantasia oriental sombria, mas com esperança — noites longas, amanheceres conquistados."
+  - "Cinematográfico: silêncio antes da ação, planos amplos de paisagem, explosões de cor nas magias."
+  - "Humor leve vindo do espírito-companheiro Tsumugi, nunca em cenas de luto."
+
+# ---------------- MITOLOGIA ----------------
+mythology:
+  creation: >
+    No início havia só o Mar de Tinta, escuro e sem forma. A Tecelã Celeste, Amaori, mergulhou seu pincel
+    nesse mar e pintou o mundo: as montanhas com traços grossos, os rios com traços finos, as pessoas com
+    um único ponto de luz no peito — a Centelha. Tudo o que tem nome tem Centelha.
+  the_eclipse: >
+    Da sombra deixada pelo pincel nasceu Kurohami, o Eclipse Faminto: uma fome sem forma que devora Centelhas
+    e deixa cascas vazias (os Utsuro). Kurohami tentou engolir o sol; o céu ficou negro por cem dias.
+  the_sealing: >
+    Oito heróis — quatro sombras e quatro sábios — ofereceram suas memórias para formar os Oito Fios
+    (Yatsuito). Os Magos escreveram o Selo no céu com luz; os Ninjas carregaram os fios pelas sombras até os
+    oito pilares do mundo. Kurohami foi preso atrás da lua. Os heróis esqueceram quem eram e seus nomes se perderam.
+  the_breaking: >
+    Mil anos depois (início da série), três fios já se romperam. O Xogum Cinzento corta os restantes,
+    um por um. Cada fio rompido abre mais a Fenda do Eclipse e acorda mais Utsuro.
+  secret_truth: >
+    (Revelação do fim da 1ª temporada) O Xogum foi o guardião do último pilar. Ao tentar consertar o Selo
+    sozinho, deixou Kurohami entrar em sua Centelha. Ele acredita que só libertando o eclipse e devorando-o
+    por dentro poderá salvar o mundo — e já não sabe distinguir a própria voz da voz da fome.
+
+timeline:
+  - {era: "Ano 0", event: "Amaori pinta o mundo."}
+  - {era: "Ano ~300", event: "Kurohami desperta; Cem Dias de Noite."}
+  - {era: "Ano 312", event: "Os Oito Heróis criam o Selo (Yatsuito)."}
+  - {era: "Ano 1300", event: "Queda do Clã Shiranami (ataque do Xogum); a Academia perde contato com os pilares do sul."}
+  - {era: "Ano 1302", event: "Primeiro fio se rompe. Surgem os primeiros Utsuro."}
+  - {era: "Ano 1312", event: "INÍCIO DA SÉRIE: a Fenda do Eclipse aparece sobre Kazahana."}
+
+# ---------------- SISTEMA DE PODER ----------------
+power_system:
+  centelha: >
+    Toda pessoa tem uma Centelha (luz interior). Ninjas a escondem e a movem pelas sombras; Magos a
+    projetam para fora como tinta luminosa. Usar demais a Centelha cansa, esfria as mãos e apaga lembranças
+    recentes — custo visível em cena (a respiração vira vapor, os olhos perdem o brilho).
+  classes:
+    ninja:
+      name: "Ninja — Caminho da Sombra (Kage no Michi)"
+      philosophy: "Ver sem ser visto. A sombra é uma porta, não um esconderijo."
+      techniques:
+        - {name: "Passo de Sombra", description: "Entra numa sombra e sai em outra próxima.", visual_fx: "O corpo se desfaz em fitas negras com bordas violeta; som de pano rasgando."}
+        - {name: "Lâmina Lua-Crescente", description: "Kunai e tantō de aço-lunar que cortam Utsuro.", visual_fx: "Rastro curvo prateado que permanece 3 quadros no ar."}
+        - {name: "Véu de Vento", description: "Rajada que apaga lanternas e esconde o grupo.", visual_fx: "Folhas e pétalas em espiral; névoa azulada."}
+        - {name: "Sombra-Espelho", description: "Cria um clone feito da própria sombra.", visual_fx: "Silhueta preta chapada com contorno violeta, sem rosto."}
+      color_code: "Violeta-escuro, preto azulado, prata. Efeitos FRIOS e CORTANTES."
+      animation_language: "Movimentos rápidos e econômicos, poses baixas, paradas secas (animação em 2s, pausas de 6–8 quadros antes do golpe)."
+    mago:
+      name: "Mago — Caminho do Selo (Fūin no Michi)"
+      philosophy: "Toda coisa tem um nome. Quem escreve o nome certo, conversa com o mundo."
+      techniques:
+        - {name: "Selo de Luz", description: "Escreve um ideograma inventado no ar; ele vira barreira.", visual_fx: "Traço de pincel dourado que se desenha em 12 quadros e explode em círculo."}
+        - {name: "Cinco Tintas", description: "Feitiços de madeira, fogo, terra, metal e água (cada um uma cor de tinta).", visual_fx: "Cada elemento é uma cor de tinta (verde-jade, vermelho-cinábrio, ocre, prata, azul-índigo) que respinga e se transforma."}
+        - {name: "Shikigami de Papel", description: "Dobra papel em criaturas que obedecem.", visual_fx: "Papel branco que se dobra sozinho com estalos; olhos de luz."}
+        - {name: "Círculo do Nome Verdadeiro", description: "Prende um Utsuro e devolve sua Centelha (cura em vez de destruir).", visual_fx: "Mandala de caracteres girando no chão; pétalas de luz sobem."}
+      color_code: "Dourado, branco-papel, azul-índigo. Efeitos QUENTES e CALIGRÁFICOS."
+      animation_language: "Movimentos amplos e circulares, como caligrafia; o pincel sempre lidera o corpo; poses altas e abertas."
+    combo:
+      name: "Luz e Sombra (técnica conjunta)"
+      description: "O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atravessar o campo. É a assinatura da dupla e o gancho de divulgação das duas classes jogando juntas."
+      visual_fx: "Tela dividida em dourado e violeta; o Selo vira lua cheia atrás da silhueta da Ninja."
+  game_tie_in: "Os nomes das técnicas são provisórios: trocar pelos nomes das habilidades reais do MMORPG."
+
+# ---------------- FACÇÕES ----------------
+factions:
+  - id: shiranami
+    name: "Clã Shiranami (Onda Branca)"
+    type: ninja
+    summary: "Clã ninja que guardava os pilares do sul. Exterminado há 12 anos numa noite de eclipse parcial (Akane tinha 5, Jin 6); Akane é a última."
+    symbol: "Onda branca dentro de um círculo partido."
+    colors: ["#1b1530", "#e9e6f2", "#b1202f"]
+  - id: academia_selo_lunar
+    name: "Academia do Selo Lunar"
+    type: mago
+    summary: "Monastério-escola nas montanhas onde Magos estudam os Oito Fios. Burocrática e dividida entre esconder ou revelar a verdade."
+    symbol: "Lua crescente atravessada por um pincel."
+    colors: ["#f4ecd8", "#1f2f6b", "#d4a537"]
+  - id: corte_cinzenta
+    name: "A Corte Cinzenta"
+    type: vilões
+    summary: "Seguidores do Xogum Cinzento: guerreiros que trocaram memórias por poder e Utsuro domados. Querem 'um mundo sem dor' — sem lembranças."
+    symbol: "Máscara noh rachada sobre um sol negro."
+    colors: ["#2a2a2e", "#7a7a80", "#ff5a1f"]
+  - id: kazahana
+    name: "Povo de Kazahana"
+    type: civis
+    summary: "Vila portuária de lanternas e pontes; ponto de partida (equivalente ao hub do jogo)."
+    symbol: "Lanterna de papel com flor de vento."
+    colors: ["#ffb35c", "#7b2d26", "#24304f"]
+
+creatures:
+  - id: utsuro
+    name: "Utsuro (os Ocos)"
+    description: "Pessoas, animais ou objetos cuja Centelha foi devorada. Corpos de tinta escorrendo com um buraco brilhante no peito. Não sangram: rachaduras de tinta e cinzas."
+    tiers: ["Fiapo (pequeno, em bando)", "Casca (tamanho humano)", "Colosso (gigante, chefe de arco)"]
+    visual_rule: "Sempre preto-tinta com núcleo laranja-brasa; contorno tremido (Line Art com ruído)."
+
+glossary:
+  Amaori: "A Tecelã Celeste, criadora do mundo."
+  Centelha: "Luz interior de tudo o que tem nome; fonte de toda técnica."
+  Kurohami: "O Eclipse Faminto."
+  Yatsuito: "Os Oito Fios do Selo."
+  Utsuro: "Criaturas ocas, sem Centelha."
+  Fenda do Eclipse: "Rachadura no céu por onde Kurohami vaza."
+  Aço-lunar: "Metal forjado sob a lua; corta Utsuro."

@@ -1,0 +1,9 @@
+id: floresta_bambu
+name: "Floresta de Bambu dos Sussurros"
+status: proposta
+generator: planejado
+lighting_mood: luar_frio
+region: floresta_bambu
+description: "Bambuzal altíssimo com névoa baixa e vaga-lumes; o vento faz o bambu 'sussurrar' memórias perdidas. Local do duelo Akane × Jin."
+landmarks: ["clareira com torii coberto de musgo", "riacho raso de pedras", "bambus cortados em diagonal (marcas de duelos antigos)"]
+palette: {base: "#18302a", bambu: "#3f8f6e", nevoa: "#9fb8b0", luz: "#e8f0d0"}

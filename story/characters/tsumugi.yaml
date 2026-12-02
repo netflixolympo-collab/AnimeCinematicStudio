@@ -1,0 +1,38 @@
+id: tsumugi
+name: "Tsumugi"
+status: proposta
+role: "Companheiro — espírito de papel (mascote)"
+character_class: espirito
+alias: "O Grou que Fala Demais"
+age: "Desconhecida (diz ter 900 anos; mente)"
+faction: academia_selo_lunar
+height_m: 0.25
+personality: [dramático, guloso (come tinta), covarde engraçado, surpreendentemente sábio em momentos raros]
+backstory: "Shikigami de papel que Haru dobrou por acidente no primeiro dia na Academia, usando uma folha antiga de um pergaminho do Selo. Lembra fragmentos da Era dos Oito Heróis sem entender por quê."
+motivation: "Comer a melhor tinta do mundo. E, secretamente, proteger Haru."
+fear: "Água e fogo (é de papel)."
+arc: "Do alívio cômico à chave do mistério: é feito de um pedaço do Selo original."
+abilities:
+  - {name: "Origami de Batalha", description: "Muda de forma: grou, sapo, escudo, raposa.", visual_fx: "Dobras rápidas com estalos de papel e brilho dourado nas bordas."}
+  - {name: "Lembrança Antiga", description: "Mostra memórias dos Oito Heróis como sombras chinesas.", visual_fx: "Teatro de sombras sépia projetado no ar."}
+relationships:
+  haru: "Criador e melhor amigo; reclama dele o tempo todo."
+  akane: "Tem medo dela; ela finge não gostar dele."
+voice: "Aguda, teatral, fala de si na terceira pessoa quando se acha importante."
+visual:
+  silhouette: "Grou de origami branco com as pontas das asas douradas e dois olhinhos de luz."
+  hair: "—"
+  eyes: "Dois pontos de luz dourada que mudam de forma (^ ^, > <, O O) como expressões."
+  outfit: "Papel branco-amarelado com caracteres apagados (pedaço do Selo)."
+  accessories: ["fita índigo no pescoço (presente do Haru)"]
+  props: ["modelo próprio no Blender (não é VRoid)"]
+  palette: {papel: "#f4ecd8", ouro: "#d4a537", tinta: "#2b2440", fita: "#1f2f6b"}
+  signature_pose: "Pousado no chapéu do Haru com as asas cruzadas."
+  signature_expression: "Olhos em > < quando reclama."
+  motion_style: "Flutua em curvas; dobra-se e desdobra-se para reagir (squash & stretch de papel)."
+  vroid_notes: "NÃO usa VRoid: modelar em Blender (low-poly, papel dobrado) com rig simples de asas; olhos como textura trocável."
+  references: ["origami tradicional", "teatro de sombras"]
+default_expression: neutral
+continuity:
+  pontas_douradas: "Pontas das asas sempre douradas."
+  dano: "Molhado = fica mole e lento até secar (no mínimo o resto do episódio)."

@@ -3,6 +3,8 @@
   validate <shots.yaml>                         valida esquema e continuidade
   render <shots.yaml> [--shot ID] [--profile preview|final] [--still N] [--save-blend]
   assemble <shots.yaml> [--profile ...]          concatena os planos renderizados
+  story-check                                   valida bíblia, fichas, cenários, temporada e continuidade
+  bible                                         gera docs/bible/BIBLIA.md e docs/bible/paletas.svg
 """
 from __future__ import annotations
 
@@ -28,7 +30,23 @@ def main(argv=None):
     a = sub.add_parser("assemble")
     a.add_argument("shots", type=Path)
     a.add_argument("--profile", default="preview")
+    sub.add_parser("story-check")
+    sub.add_parser("bible")
     args = ap.parse_args(argv)
+
+    if args.cmd in ("story-check", "bible"):
+        from . import bible
+
+        problems = bible.validate_story()
+        if problems:
+            print("PROBLEMAS:\n  - " + "\n  - ".join(problems))
+            return 1
+        if args.cmd == "story-check":
+            print("OK: bíblia e continuidade consistentes")
+            return 0
+        print(bible.write_markdown())
+        print(bible.write_palette_svg())
+        return 0
 
     problems = schema.validate_all(args.shots)
     if problems:

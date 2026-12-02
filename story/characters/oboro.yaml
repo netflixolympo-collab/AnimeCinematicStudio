@@ -1,0 +1,41 @@
+id: oboro
+name: "Mestra Oboro Kiyose"
+status: proposta
+role: "Mentora — Maga sênior"
+character_class: mago
+alias: "Guardiã do Sétimo Fio"
+age: "40s"
+faction: academia_selo_lunar
+height_m: 1.72
+personality: [rígida, irônica, protetora, carrega segredos demais, chá é sagrado]
+backstory: >
+  A maga mais forte da Academia e guardiã do Sétimo Fio. Sabe que a Academia escondeu a verdade sobre o Selo
+  e que cada fio se alimenta da memória de um guardião vivo — inclusive a dela. Perde lembranças aos poucos e
+  anota tudo num caderno que esconde.
+motivation: "Ganhar tempo para que a próxima geração termine o que a dela não conseguiu."
+fear: "Esquecer o rosto dos alunos."
+arc: "Revela a verdade sobre o Selo no Arco 2 e oferece sua memória para segurar o Sétimo Fio no clímax (não morre; esquece os protagonistas — gancho emocional da 2ª temporada)."
+abilities:
+  - {name: "Grande Selo dos Cinco Pincéis", description: "Cinco pincéis flutuantes escrevem ao mesmo tempo.", visual_fx: "Cinco traços coloridos (cinco tintas) formando um pentágono gigante."}
+  - {name: "Chuva de Nanquim", description: "Chuva de tinta que revela coisas invisíveis.", visual_fx: "Gotas pretas que, ao tocar algo invisível, desenham seu contorno."}
+relationships:
+  haru: "Aluno que ela pune porque vê nele a si mesma jovem."
+  xogum_cinzento: "Foram parceiros guardiões antes da queda."
+voice: "Baixa e calma, pausas longas; nunca grita."
+visual:
+  silhouette: "Robe longo com cauda que arrasta no chão + coque alto atravessado por dois pincéis + cachimbo longo."
+  hair: "Preto com fios grisalhos, coque alto preso por dois pincéis."
+  eyes: "Cinza-azulado, cansados; óculos redondos pendurados no pescoço."
+  outfit: "Robe índigo-escuro sobre quimono branco, faixa dourada larga, manto com bordado de lua crescente."
+  accessories: ["óculos redondos no pescoço", "caderno de memórias amarrado na cintura", "cachimbo kiseru"]
+  props: ["cachimbo kiseru", "caderno", "5 pincéis flutuantes (em combate)"]
+  palette: {robe: "#141d45", quimono: "#e9e3d3", ouro: "#d4a537", pele: "#e8c9b3", cabelo: "#1c1c22", olhos: "#8f9bb3"}
+  signature_pose: "Ereta, mãos escondidas nas mangas, olhando de cima."
+  signature_expression: "Sobrancelha erguida, sem sorrir."
+  motion_style: "Lenta e precisa; quase não se move até atacar — então tudo acontece de uma vez."
+  vroid_notes: "Corpo VRoid feminino adulto e alto; robe de saia longa; coque com preset + pincéis como props."
+  references: ["retratos de sábios em pintura chinesa", "silhueta vertical de shan shui"]
+default_expression: neutral
+continuity:
+  pincels_no_cabelo: "Sempre dois, cruzados em X."
+  caderno: "Aparece em toda cena dela a partir do EP05."

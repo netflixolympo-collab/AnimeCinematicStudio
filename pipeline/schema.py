@@ -51,30 +51,86 @@ class SeriesBible(Strict):
 
 
 # ---------- Personagens e cenários ----------
+HEX = r"^#[0-9a-fA-F]{6}$"
+Status = Literal["tecnico", "proposta", "aprovado"]
+# tecnico  = dublê só para testes da pipeline (não aparece na série)
+# proposta = ficha apresentada, aguardando aprovação; não tem modelo 3D definitivo
+# aprovado = ficha aprovada; pode ganhar modelo (VRoid) e entrar em planos
+
+
+class Ability(Strict):
+    name: str
+    description: str
+    visual_fx: str  # como a habilidade aparece na tela (cor, forma, som)
+
+
+class CharacterVisual(Strict):
+    silhouette: str  # o que torna a silhueta reconhecível mesmo em preto
+    hair: str
+    eyes: str
+    outfit: str
+    accessories: list[str] = []
+    props: list[str] = []  # armas/objetos que precisam ser modelados à parte (Blender)
+    palette: dict[str, str] = {}  # nome -> #RRGGBB
+    signature_pose: str = ""
+    signature_expression: str = ""
+    motion_style: str = ""  # como se move (para a biblioteca de movimentos)
+    vroid_notes: str = ""  # instruções para montar no VRoid Studio
+    references: list[str] = []  # referências artísticas (estilo, não cópia)
+
+    @model_validator(mode="after")
+    def _hex(self):
+        import re
+
+        for k, v in self.palette.items():
+            if not re.match(HEX, v):
+                raise ValueError(f"cor '{k}' inválida: {v} (use #RRGGBB)")
+        return self
+
+
 class Character(Strict):
     id: str
     name: str
-    model: str  # caminho relativo à raiz do projeto (.vrm)
-    credit: str
-    license: str
+    status: Status = "proposta"
+    model: str | None = None  # caminho relativo à raiz do projeto (.vrm); só depois de aprovado
+    credit: str = ""
+    license: str = ""
     role: str = ""
+    character_class: Literal["ninja", "mago", "nenhuma", "corrompido", "espirito"] = "nenhuma"
+    alias: str = ""
+    age: str = ""
+    faction: str = ""
     height_m: float = 1.5
     personality: list[str] = []
+    backstory: str = ""
+    motivation: str = ""
+    fear: str = ""
+    arc: str = ""  # arco pessoal na temporada
+    abilities: list[Ability] = []
+    relationships: dict[str, str] = {}  # id de outro personagem -> relação
+    voice: str = ""
+    visual: CharacterVisual | None = None
     default_expression: str = "neutral"
-    continuity: dict[str, str] = {}  # estado fixo: roupa, cicatrizes, arma...
+    continuity: dict[str, str] = {}  # travas: coisas que NUNCA mudam sem evento registrado
 
-    def model_path(self) -> Path:
-        return ROOT / self.model
+    def model_path(self) -> Path | None:
+        return ROOT / self.model if self.model else None
 
 
 class Location(Strict):
     id: str
     name: str
-    generator: Literal["procedural_ruins"]
+    status: Status = "proposta"
+    generator: Literal["procedural_ruins", "planejado"] = "planejado"
     seed: int = 7
     lighting: Literal["moonlit", "ember_dusk"] = "moonlit"
+    lighting_mood: str = ""  # preset narrativo de story/world/look.yaml
     fog_density: float = 0.02
+    region: str = ""
     description: str = ""
+    landmarks: list[str] = []
+    palette: dict[str, str] = {}
+    continuity: dict[str, str] = {}
 
 
 # ---------- Planos ----------
@@ -184,7 +240,8 @@ def validate_all(shots_path: Path) -> list[str]:
     locs = load_locations()
     shots = load_shots(shots_path)
     for c in chars.values():
-        if not c.model_path().exists():
+        mp = c.model_path()
+        if mp is not None and not mp.exists():
             problems.append(f"personagem {c.id}: modelo não encontrado: {c.model}")
     seen = set()
     for s in shots.shots:
@@ -193,9 +250,13 @@ def validate_all(shots_path: Path) -> list[str]:
         seen.add(s.id)
         if s.location not in locs:
             problems.append(f"{s.id}: cenário desconhecido '{s.location}'")
+        elif locs[s.location].generator == "planejado":
+            problems.append(f"{s.id}: cenário '{s.location}' ainda é só planejado (sem gerador/arquivo)")
         for c in s.characters:
             if c.id not in chars:
                 problems.append(f"{s.id}: personagem desconhecido '{c.id}'")
+            elif chars[c.id].model is None:
+                problems.append(f"{s.id}: '{c.id}' ainda não tem modelo 3D (status: {chars[c.id].status})")
             for k in c.expressions:
                 if k.expression not in EXPRESSIONS:
                     problems.append(f"{s.id}: expressão desconhecida '{k.expression}'")
