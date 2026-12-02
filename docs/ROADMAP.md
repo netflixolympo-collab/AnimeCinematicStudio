@@ -19,6 +19,8 @@
 - **02/12/2026:** a usuária escolheu seguir com a proposta original: Amaori, Kurohami, Centelha, Oito Fios; Akane e Haru
   como protagonistas; os 8 personagens; os 6 cenários; os 3 arcos e os 12 episódios. **Tudo continua como PROPOSTA até a
   aprovação final** — nada de modelos, fase 3 ou episódios antes disso.
+- **02/12/2026:** registrada a ideia de longo prazo **SIDONIA** (saga futura, só após o fim definitivo de YAMIKAZE) em
+  `docs/FUTURE_UNIVERSE.md`. Não é canon, não entra na Fase 2 e não gera conteúdo até pedido explícito.
 
 ## Aprovação da Fase 2 (checklist)
 Cada item pode ser aprovado, ajustado ou recusado separadamente. Ao aprovar uma ficha, o `status` muda de `proposta` para `aprovado`

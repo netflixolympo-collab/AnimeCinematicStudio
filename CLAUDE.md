@@ -5,6 +5,8 @@
 - **Ao final de toda resposta, enviar a resposta também dentro de um bloco de código (```` ```markdown ````) para ela copiar pelo celular.**
 - Respeitar as etapas de aprovação de `docs/ROADMAP.md`: não avançar de fase nem produzir episódios sem aprovação explícita.
 - Não usar serviços pagos ou APIs com custo (ex.: ElevenLabs, geradores de vídeo por IA) sem autorização explícita.
+- SIDONIA (`docs/FUTURE_UNIVERSE.md`) é só uma ideia futura: nunca antecipar elementos espaciais em YAMIKAZE, nunca definir
+  sobreviventes/destinos e nunca produzir conteúdo dela sem pedido explícito.
 - Não presumir acesso ao computador Windows dela; tudo que for para Windows vai como script + instrução.
 
 ## Regras técnicas
