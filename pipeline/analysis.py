@@ -1,8 +1,10 @@
 """Medições objetivas de qualidade de animação (Fase 3).
 
 Tudo é medido no pose AVALIADO pelo Blender (depois de constraints/IK), frame a frame:
-- deslizamento dos pés: velocidade horizontal do ponto de contato enquanto o pé está no chão;
-- contato/penetração: altura mínima da sola (calcanhar e ponta) em relação ao chão (z=0);
+- pés (Fase 3.1): pela MALHA DEFORMADA — vértices ligados aos ossos do pé/dedos. No início de cada apoio o
+  vértice mais baixo vira "âncora" e seu deslocamento horizontal é o deslizamento real da sola; a altura mínima
+  desses vértices é o contato/penetração. Sem medidas fixas de nenhum modelo. (Se o modelo não tiver pesos
+  nos ossos do pé, cai para a estimativa por ossos e o relatório avisa: foot_method="ossos");
 - suavidade/transições: maior variação angular de um osso entre frames consecutivos (picos = "estalos");
 - interpenetração (aproximação por ossos): mão dentro do tronco, joelhos cruzando.
 """
@@ -14,7 +16,8 @@ import bpy  # noqa: F401  (importar bpy é o que disponibiliza o módulo mathuti
 from mathutils import Vector
 
 CONTACT_Z = 0.025  # m: sola abaixo disso = pé no chão
-HEEL_OFFSET_REST = Vector((0.0, 0.03, -0.07))  # do tornozelo ao calcanhar, em espaço de repouso do armature
+HEEL_OFFSET_REST = Vector((0.0, 0.03, -0.07))  # só no modo de reserva por ossos (sem pesos de pé na malha)
+FOOT_WEIGHT_MIN = 0.3
 
 
 @dataclass
@@ -34,6 +37,7 @@ class FootSample:
 @dataclass
 class Report:
     frames: int
+    foot_method: str = "malha"
     planted_slide_max_cm: dict[str, float] = field(default_factory=dict)  # pé que DEVERIA estar parado
     planted_float_max_cm: dict[str, float] = field(default_factory=dict)  # sola acima do chão quando apoiado
     slide_max_cm_per_frame: dict[str, float] = field(default_factory=dict)
@@ -68,6 +72,42 @@ def foot_sample(arm, bones: dict[str, str], side: str) -> FootSample:
     return FootSample(heel=heel, toe=toe)
 
 
+class FootMesh:
+    """Vértices da malha ligados aos ossos do pé/dedos de cada lado (pesos >= FOOT_WEIGHT_MIN)."""
+
+    def __init__(self, arm, bones: dict[str, str]):
+        self.sets: dict[str, list[tuple[object, list[int]]]] = {"left": [], "right": []}
+        for side in ("left", "right"):
+            names = {bones.get(f"{side}_foot"), bones.get(f"{side}_toes")} - {None}
+            for o in bpy.data.objects:
+                if o.type != "MESH" or o.parent != arm:
+                    continue
+                gidx = {g.index for g in o.vertex_groups if g.name in names}
+                if not gidx:
+                    continue
+                ids = [v.index for v in o.data.vertices
+                       if sum(g.weight for g in v.groups if g.group in gidx) >= FOOT_WEIGHT_MIN]
+                if ids:
+                    self.sets[side].append((o, ids))
+        self.ok = all(self.sets[s] for s in ("left", "right"))
+
+    def sample(self, depsgraph) -> dict[str, list[tuple[tuple, Vector]]]:
+        """Por lado: lista de ((objeto, índice), posição no mundo) dos vértices do pé."""
+        out = {"left": [], "right": []}
+        cache = {}
+        for side in ("left", "right"):
+            for o, ids in self.sets[side]:
+                if o.name not in cache:
+                    ev = o.evaluated_get(depsgraph)
+                    me = ev.to_mesh()
+                    mw = o.matrix_world.copy()
+                    cache[o.name] = [mw @ v.co for v in me.vertices]
+                    ev.to_mesh_clear()
+                co = cache[o.name]
+                out[side].extend(((o.name, i), co[i]) for i in ids if i < len(co))
+        return out
+
+
 def analyze(scene, arm, bones: dict[str, str], frame_range: tuple[int, int] | None = None,
             ignore_step_frames: set[int] | None = None, planted: dict | None = None) -> Report:
     f0, f1 = frame_range or (scene.frame_start, scene.frame_end)
@@ -89,23 +129,39 @@ def analyze(scene, arm, bones: dict[str, str], frame_range: tuple[int, int] | No
     watch = [b for k, b in bones.items() if k in (
         "hips", "spine", "chest", "neck", "head", "left_upper_leg", "right_upper_leg", "left_lower_leg",
         "right_lower_leg", "left_upper_arm", "right_upper_arm", "left_lower_arm", "right_lower_arm")]
+    fm = FootMesh(arm, bones)
+    rep.foot_method = "malha" if fm.ok else "ossos"
+    anchor_id: dict[str, tuple | None] = {s: None for s in sides}
+    lat = abs((arm.data.bones[bones["left_upper_leg"]].head_local.x))  # largura do quadril: escala do modelo
     for f in range(f0, f1 + 1):
         scene.frame_set(f)
+        verts = fm.sample(bpy.context.evaluated_depsgraph_get()) if fm.ok else None
         for s in sides:
-            fs = foot_sample(arm, bones, s)
+            if verts is not None:
+                low_id, low_p = min(verts[s], key=lambda t: t[1].z)
+                fs = FootSample(heel=low_p, toe=low_p)
+            else:
+                fs = foot_sample(arm, bones, s)
             if fs.low < min_z:
                 min_z, min_where = fs.low, f"{s}@{f}({'calcanhar' if fs.heel.z <= fs.toe.z else 'ponta'})"
             if planted is not None:
                 inside = any(a <= f <= b for a, b in planted.get(s, []))
                 if inside:
-                    cp = fs.contact_point
-                    if anchor[s] is None:
-                        anchor[s] = cp.copy()
+                    if verts is not None:
+                        if anchor_id[s] is None:
+                            anchor_id[s] = low_id
+                            anchor[s] = low_p.copy()
+                        cp = dict(verts[s])[anchor_id[s]]  # o MESMO vértice da sola ao longo do apoio
+                    else:
+                        cp = fs.contact_point
+                        if anchor[s] is None:
+                            anchor[s] = cp.copy()
                     dev = (Vector((cp.x, cp.y)) - Vector((anchor[s].x, anchor[s].y))).length * 100
                     rep.planted_slide_max_cm[s] = max(rep.planted_slide_max_cm[s], dev)
                     rep.planted_float_max_cm[s] = max(rep.planted_float_max_cm[s], fs.low * 100)
                 else:
                     anchor[s] = None
+                    anchor_id[s] = None
             p = prev_feet.get(s)
             if p is not None and fs.low < CONTACT_Z and p.low < CONTACT_Z:
                 a, b = p.contact_point, fs.contact_point
@@ -134,11 +190,11 @@ def analyze(scene, arm, bones: dict[str, str], frame_range: tuple[int, int] | No
         for s in sides:
             h = _world(arm, bones[f"{s}_hand"])
             t = max(0.0, min(1.0, (h - hips).dot(axis) / axis.length_squared))
-            if (h - (hips + axis * t)).length < 0.11:
+            if (h - (hips + axis * t)).length < 1.24 * lat:  # raio do tronco ~ proporcional ao quadril
                 rep.hand_in_torso_frames += 1
         kl, kr = _world(arm, bones["left_lower_leg"]), _world(arm, bones["right_lower_leg"])
         lateral = (arm.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
-        if (kl - kr).dot(lateral) < 0.04:
+        if (kl - kr).dot(lateral) < 0.45 * lat:
             rep.knee_cross_frames += 1
     # POP = pico ISOLADO de rotação (descontinuidade): a variação em 2 frames é grande (>25°) e maior que o
     # dobro das variações dos intervalos vizinhos (f-2 e f+2). Movimento rápido sustentado (golpe, balanço de
