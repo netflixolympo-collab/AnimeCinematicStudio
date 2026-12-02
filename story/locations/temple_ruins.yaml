@@ -1,7 +1,8 @@
 # Já usado pelo teste técnico (gerador procedural). Agora com papel na história.
 id: temple_ruins
 name: "Ruínas do Santuário Tsukimori (Sexto Pilar)"
-status: proposta
+status: aprovado
+approval: "Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada."
 generator: procedural_ruins
 seed: 7
 lighting: moonlit

@@ -1,5 +1,7 @@
-# REGRAS DE CONTINUIDADE — valem para toda a série. O validador (python -m pipeline story-check) confere
+# REGRAS DE CONTINUIDADE — STATUS: APROVADO (Fase 2, 02/12/2026). Valem para toda a série. O validador (python -m pipeline story-check) confere
 # as que dá para checar por código; as demais são checadas na revisão visual de cada plano.
+
+approval: "Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada."
 
 rules:
   identidade:

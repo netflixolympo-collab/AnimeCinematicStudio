@@ -21,9 +21,13 @@ def test_documents_generate(tmp_path: Path):
     assert svg.read_text(encoding="utf-8").startswith("<svg")
 
 
-def test_proposals_cannot_be_used_in_shots():
+def test_phase2_approved_without_3d_models():
+    """Fase 2 aprovou conceitos, não modelos: nenhum personagem da série tem modelo 3D ainda."""
     chars = schema.load_characters()
-    assert all(c.model is None for c in chars.values() if c.status == "proposta")
+    series = [c for c in chars.values() if c.status != "tecnico"]
+    assert series and all(c.status == "aprovado" and c.approval for c in series)
+    assert all(c.model is None and not c.model_approval for c in series)
+    assert bible.load_universe().approval and bible.load_seasons()[0].approval
 
 
 @pytest.fixture
@@ -55,3 +59,9 @@ def test_technical_standin_rejected_in_series(story_copy):
 def test_bad_palette_color_rejected(story_copy):
     _edit(story_copy / "characters" / "akane.yaml", lambda d: d["visual"]["palette"].update(cachecol="vermelho"))
     assert any("inválida" in p for p in bible.validate_story())
+
+
+def test_model_without_model_approval_rejected(story_copy):
+    _edit(story_copy / "characters" / "akane.yaml",
+          lambda d: d.update(model="assets/characters/seed_san/seed_san.vrm"))
+    assert any("model_approval" in p for p in bible.validate_story())

@@ -55,7 +55,7 @@ HEX = r"^#[0-9a-fA-F]{6}$"
 Status = Literal["tecnico", "proposta", "aprovado"]
 # tecnico  = dublê só para testes da pipeline (não aparece na série)
 # proposta = ficha apresentada, aguardando aprovação; não tem modelo 3D definitivo
-# aprovado = ficha aprovada; pode ganhar modelo (VRoid) e entrar em planos
+# aprovado = CONCEITO aprovado (narrativa + visual). O modelo 3D final é aprovado à parte (model_approval)
 
 
 class Ability(Strict):
@@ -92,7 +92,9 @@ class Character(Strict):
     id: str
     name: str
     status: Status = "proposta"
-    model: str | None = None  # caminho relativo à raiz do projeto (.vrm); só depois de aprovado
+    approval: str = ""  # registro histórico da aprovação do conceito
+    model: str | None = None  # caminho relativo à raiz do projeto (.vrm)
+    model_approval: str = ""  # registro da aprovação do MODELO 3D (separada da ficha)
     credit: str = ""
     license: str = ""
     role: str = ""
@@ -121,6 +123,7 @@ class Location(Strict):
     id: str
     name: str
     status: Status = "proposta"
+    approval: str = ""
     generator: Literal["procedural_ruins", "planejado"] = "planejado"
     seed: int = 7
     lighting: Literal["moonlit", "ember_dusk"] = "moonlit"

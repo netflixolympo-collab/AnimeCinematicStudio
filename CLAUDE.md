@@ -17,7 +17,10 @@
 - Expressões vêm das ligações do VRM (`expression_targets`), não de nomes de shape keys de um modelo específico.
 - Blender 5.x usa ações em camadas: para F-curves use `camera._fcurves(obj)`.
 - Sempre rodar `uv run python -m pipeline story-check`, `uv run python -m pipeline validate ...` e `uv run pytest -q` antes de renderizar.
-- Fichas com `status: proposta` NÃO recebem modelo 3D nem entram em planos; só depois de aprovação explícita da usuária.
+- Fichas com `status: proposta` NÃO recebem modelo 3D nem entram em planos.
+- `status: aprovado` = CONCEITO aprovado (Fase 2, 02/12/2026). Modelo 3D final precisa de aprovação própria (`model_approval`).
+- Mitologia, personagens, cenários e acontecimentos aprovados (story/) só mudam com autorização explícita da autora.
+- YAMIKAZE é independente: não conectar a nenhum outro projeto, jogo ou franquia.
 - `seed_san` é dublê técnica (`status: tecnico`) e nunca aparece na série.
 - Mudou algo em `story/`? Rode `uv run python -m pipeline bible` para regenerar `docs/bible/` (nunca editar esses arquivos à mão).
 - Mudança visual permanente de personagem/cenário = `continuity_events` no episódio + trava em `continuity` da ficha.

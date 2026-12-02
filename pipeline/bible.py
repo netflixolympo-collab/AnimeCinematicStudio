@@ -82,6 +82,7 @@ class Creature(Strict):
 
 
 class Universe(Strict):
+    approval: str = ""
     working_title: str
     ip_notice: str
     format: dict[str, Any]
@@ -98,6 +99,7 @@ class Universe(Strict):
 
 # ---------------- visual ----------------
 class Look(Strict):
+    approval: str = ""
     style_summary: str
     global_palette: dict[str, str]
     color_rules: list[str]
@@ -162,6 +164,7 @@ class Arc(Strict):
 
 
 class Season(Strict):
+    approval: str = ""
     season: int
     title: str
     episode_length_s: int
@@ -171,6 +174,7 @@ class Season(Strict):
 
 
 class Continuity(Strict):
+    approval: str = ""
     rules: dict[str, list[str]]
     threads_state: dict[str, dict[str, Any]]
 
@@ -212,6 +216,10 @@ def validate_story() -> list[str]:
                 problems.append(f"{c.id}: relação com personagem desconhecido '{other}'")
         if c.status == "proposta" and c.model:
             problems.append(f"{c.id}: é proposta e já tem modelo — aprovar a ficha antes de criar o personagem")
+        if c.status == "aprovado" and not c.approval:
+            problems.append(f"{c.id}: aprovado sem registro de aprovação (campo approval)")
+        if c.status == "aprovado" and c.model and not c.model_approval:
+            problems.append(f"{c.id}: tem modelo 3D sem aprovação do modelo (model_approval) — conceito aprovado não é modelo aprovado")
         if c.status != "tecnico" and c.visual is None:
             problems.append(f"{c.id}: ficha sem identidade visual")
     for loc in locs.values():
@@ -268,7 +276,7 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
     a = L.append
     a(f"# {uni.working_title} — Bíblia da Série\n")
     a("> Documento GERADO a partir de `story/` (`python -m pipeline bible`). Não edite aqui: edite os YAML.\n")
-    a(f"**Propriedade:** {uni.ip_notice}  \n**Status:** proposta, aguardando aprovação.\n")
+    a(f"**Propriedade:** {uni.ip_notice}  \n**Status:** {uni.approval or 'proposta, aguardando aprovação.'}\n")
     a("## 1. Formato\n")
     for k, v in uni.format.items():
         a(f"- **{k}:** {v if not isinstance(v, list) else ', '.join(map(str, v))}")
@@ -299,10 +307,10 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
         a(f"- **{f.name}** ({f.type}) — {f.summary} *Símbolo:* {f.symbol} — {' '.join(f'`{c}`' for c in f.colors)}")
     for cr in uni.creatures:
         a(f"- **{cr.name}** — {cr.description} Níveis: {', '.join(cr.tiers)}. *Regra visual:* {cr.visual_rule}")
-    a("\n## 6. Elenco (fichas — PROPOSTAS)\n")
+    a("\n## 6. Elenco (fichas)\n")
     for c in chars.values():
         v = c.visual
-        a(f"### {c.name} — {c.role}\n")
+        a(f"### {c.name} — {c.role}\n\n**Status:** `{c.status}` — {c.approval}\n")
         a(f"| | |\n|---|---|\n| Classe | {c.character_class} |\n| Apelido | {c.alias} |\n| Idade / altura | {c.age} / {c.height_m:.2f} m |"
           f"\n| Facção | {c.faction} |\n| Personalidade | {', '.join(c.personality)} |\n| Voz | {c.voice} |\n")
         a(f"**História:** {c.backstory.strip()}\n\n**Quer:** {c.motivation}  \n**Teme:** {c.fear}  \n**Arco:** {c.arc}\n")
@@ -323,9 +331,9 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
               f"\n- Montagem (VRoid/Blender): {v.vroid_notes}\n- Referências: {'; '.join(v.references)}\n- Paleta: {_swatches(v.palette)}\n")
         if c.continuity:
             a("**Travas de continuidade:**\n" + "\n".join(f"- *{k}*: {r}" for k, r in c.continuity.items()) + "\n")
-    a("## 7. Cenários (propostas)\n")
+    a("## 7. Cenários\n")
     for loc in locs.values():
-        a(f"### {loc.name}\n{loc.description}\n\n- Iluminação: {loc.lighting_mood}\n- Marcos: {'; '.join(loc.landmarks)}"
+        a(f"### {loc.name}\n**Status:** `{loc.status}`\n\n{loc.description}\n\n- Iluminação: {loc.lighting_mood}\n- Marcos: {'; '.join(loc.landmarks)}"
           f"\n- Paleta: {_swatches(loc.palette)}\n- Construção: {'procedural (já existe)' if loc.generator != 'planejado' else 'planejado (fase 4)'}\n")
     a("## 8. Identidade visual global\n\n" + look.style_summary.strip() + "\n")
     a("**Paleta global:** " + _swatches(look.global_palette) + "\n")

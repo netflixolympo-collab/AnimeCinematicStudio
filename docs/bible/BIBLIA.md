@@ -3,7 +3,7 @@
 > Documento GERADO a partir de `story/` (`python -m pipeline bible`). Não edite aqui: edite os YAML.
 
 **Propriedade:** Universo original e independente. Mitologia, geografia, personagens e história são exclusivos de YAMIKAZE e não reutilizam nada de outros projetos.  
-**Status:** proposta, aguardando aprovação.
+**Status:** Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 ## 1. Formato
 
@@ -101,9 +101,11 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - **Povo de Kazahana** (civis) — Vila portuária de lanternas e pontes; ponto de partida da série. *Símbolo:* Lanterna de papel com flor de vento. — `#ffb35c` `#7b2d26` `#24304f`
 - **Utsuro (os Ocos)** — Pessoas, animais ou objetos cuja Centelha foi devorada. Corpos de tinta escorrendo com um buraco brilhante no peito. Não sangram: rachaduras de tinta e cinzas. Níveis: Fiapo (pequeno, em bando), Casca (tamanho humano), Colosso (gigante, chefe de arco). *Regra visual:* Sempre preto-tinta com núcleo laranja-brasa; contorno tremido (Line Art com ruído).
 
-## 6. Elenco (fichas — PROPOSTAS)
+## 6. Elenco (fichas)
 
 ### Akane Shiranami — Protagonista — a Ninja
+
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -150,6 +152,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Haru Tsukishiro — Protagonista — o Mago
 
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+
 | | |
 |---|---|
 | Classe | mago |
@@ -194,6 +198,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Vovó Hisae — Secundária — taverneira de Kazahana e mãe adotiva de Akane
 
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+
 | | |
 |---|---|
 | Classe | nenhuma |
@@ -233,6 +239,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - *chaleira*: Sempre com ela, inclusive na destruição da casa de chá.
 
 ### Jin Kurogane — Rival — Ninja da Corte Cinzenta
+
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -276,6 +284,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Mukuro — Tenente do Xogum — Utsuro consciente
 
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+
 | | |
 |---|---|
 | Classe | corrompido |
@@ -317,6 +327,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - *nucleo*: Buraco laranja no peito sempre visível.
 
 ### Mestra Oboro Kiyose — Mentora — Maga sênior
+
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -360,6 +372,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Tsumugi — Companheiro — espírito de papel (mascote)
 
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
+
 | | |
 |---|---|
 | Classe | espirito |
@@ -401,6 +415,8 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - *dano*: Molhado = fica mole e lento até secar (no mínimo o resto do episódio).
 
 ### O Xogum Cinzento (nome verdadeiro: Kagemori Sōen) — Antagonista principal
+
+**Status:** `aprovado` — Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -444,9 +460,11 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - *fio_dourado*: Pulso ESQUERDO; brilha quando ele hesita.
 - *cinzas*: Caem dele em TODA cena (partículas constantes).
 
-## 7. Cenários (propostas)
+## 7. Cenários
 
 ### Academia do Selo Lunar
+**Status:** `aprovado`
+
 Monastério de pagodes brancos com telhados índigo empoleirado em picos verticais acima das nuvens, ligado por pontes suspensas e escadarias infinitas.
 
 - Iluminação: amanhecer_selo
@@ -455,6 +473,8 @@ Monastério de pagodes brancos com telhados índigo empoleirado em picos vertica
 - Construção: planejado (fase 4)
 
 ### A Fenda do Eclipse
+**Status:** `aprovado`
+
 Rachadura no céu sobre o mar: por dentro, um vazio violeta com estrelas apagando e fios dourados partidos flutuando. Cenário do clímax.
 
 - Iluminação: eclipse
@@ -463,6 +483,8 @@ Rachadura no céu sobre o mar: por dentro, um vazio violeta com estrelas apagand
 - Construção: planejado (fase 4)
 
 ### Floresta de Bambu dos Sussurros
+**Status:** `aprovado`
+
 Bambuzal altíssimo com névoa baixa e vaga-lumes; o vento faz o bambu 'sussurrar' memórias perdidas. Local do duelo Akane × Jin.
 
 - Iluminação: luar_frio
@@ -471,6 +493,8 @@ Bambuzal altíssimo com névoa baixa e vaga-lumes; o vento faz o bambu 'sussurra
 - Construção: planejado (fase 4)
 
 ### Fortaleza do Sol Negro
+**Status:** `aprovado`
+
 Castelo japonês de pedra negra sobre um mar de cinzas, torres tortas, trono de pedra sob um sol eclipsado permanente.
 
 - Iluminação: eclipse
@@ -479,6 +503,8 @@ Castelo japonês de pedra negra sobre um mar de cinzas, torres tortas, trono de 
 - Construção: planejado (fase 4)
 
 ### Vila Portuária de Kazahana
+**Status:** `aprovado`
+
 Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares de lanternas de papel e um farol-pagode. Ponto de partida da série.
 
 - Iluminação: lanternas
@@ -487,6 +513,8 @@ Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares d
 - Construção: planejado (fase 4)
 
 ### Ruínas do Santuário Tsukimori (Sexto Pilar)
+**Status:** `aprovado`
+
 Corredor de colunas partidas que termina num arco; lua baixa ao fundo, runas flutuantes. Um dos oito pilares do Selo, já rompido.
 
 - Iluminação: luar_frio

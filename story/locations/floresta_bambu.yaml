@@ -1,6 +1,7 @@
 id: floresta_bambu
 name: "Floresta de Bambu dos Sussurros"
-status: proposta
+status: aprovado
+approval: "Proposto em 02/12/2026; aprovado pela autora em 02/12/2026 (Fase 2): bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada."
 generator: planejado
 lighting_mood: luar_frio
 region: floresta_bambu
