@@ -23,7 +23,7 @@ render_profiles:
     line_art: true
   demo:                      # nuvem: demonstrações técnicas da Fase 3 (o mais barato possível)
     engine: BLENDER_EEVEE
-    resolution: {width: 400, height: 225}
+    resolution: {width: 400, height: 224}
     eevee_samples: 2
     frame_step: 2
     volumetrics: false

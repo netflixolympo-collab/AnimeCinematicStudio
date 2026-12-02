@@ -185,7 +185,6 @@ class Performer:
 
     # ---------------- passa 1 + 2
     def plan(self):
-        tl, d = self.tl, self.dims
         ranges = self._ranges()
         idx = 0
         while idx < len(ranges):

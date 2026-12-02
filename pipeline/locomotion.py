@@ -117,7 +117,7 @@ def plan_locomotion(tl: Timeline, segments: list[tuple[int, int, float, list[Vec
     f_start, f_end = segments[0][0], segments[-1][1]
     pos, yaw, v = tl.root[f_start].copy(), tl.yaw[f_start], 0.0
     cursor = f_start  # último frame já calculado (trechos encadeados não podem deixar buraco)
-    for si, (s0, s1, speed, path) in enumerate(segments):
+    for si, (_s0, s1, speed, path) in enumerate(segments):
         last = si == len(segments) - 1
         r = max(0.0, min(1.0, (speed - 1.6) / 1.2))
         a_max = speed / (0.45 + 0.35 * r)
@@ -295,7 +295,7 @@ def settle(tl: Timeline, dims: RigDims, f: int, frames_per_step: int = 8):
             need.append((err, side, target))
     need.sort(reverse=True)
     start = max(f, max((s[-1].f_land for s in tl.swings.values() if s), default=0) + 1)
-    for err, side, target in need:
+    for _err, side, target in need:
         if start + frames_per_step > tl.n:
             break
         tl.add_swing(side, Swing(start, start + frames_per_step, target, tl.yaw[f], arc=0.05, toe_off=10, heel_strike=6))

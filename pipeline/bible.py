@@ -379,7 +379,7 @@ def write_palette_svg(out: Path = DOCS / "paletas.svg") -> Path:
     width = lw + sw * max(len(p) for _, p in rows) + 20
     h = rh * len(rows) + 20
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{h}" font-family="sans-serif">',
-             f'<rect width="100%" height="100%" fill="#0b0f24"/>']
+             '<rect width="100%" height="100%" fill="#0b0f24"/>']
     for i, (label, pal) in enumerate(rows):
         y = 10 + i * rh
         parts.append(f'<text x="12" y="{y + 30}" fill="#f4ecd8" font-size="15">{escape(label)}</text>')

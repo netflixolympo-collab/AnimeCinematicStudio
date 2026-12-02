@@ -23,7 +23,8 @@ def ffmpeg() -> str:
 def frames_to_mp4(frames_dir: Path, out_mp4: Path, fps: int, grade: str = "dark_fantasy"):
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     cmd = [ffmpeg(), "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames_dir / "%04d.png"),
-           "-vf", GRADES.get(grade, "null") + ",format=yuv420p", "-c:v", "libx264", "-crf", "18",
+           # H.264/yuv420p exige largura e altura pares: arredonda sempre (evita falha com 400x225 etc.)
+           "-vf", GRADES.get(grade, "null") + ",scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p", "-c:v", "libx264", "-crf", "18",
            "-preset", "medium", str(out_mp4)]
     subprocess.run(cmd, check=True)
     return out_mp4

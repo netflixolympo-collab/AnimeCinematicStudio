@@ -8,7 +8,6 @@ Critérios (medidos no pose AVALIADO, depois do IK):
   - mão não entra no tronco, joelhos não se cruzam;
   - cabelo responde ao movimento e assenta depois (energia final baixa), sem juntas instáveis.
 """
-from pathlib import Path
 
 import pytest
 

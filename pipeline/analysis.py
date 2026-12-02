@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-import bpy
+import bpy  # noqa: F401  (importar bpy é o que disponibiliza o módulo mathutils)
 from mathutils import Vector
 
 CONTACT_Z = 0.025  # m: sola abaixo disso = pé no chão

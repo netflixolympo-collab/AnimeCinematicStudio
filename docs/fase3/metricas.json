@@ -1,0 +1,752 @@
+{
+ "SHOT-M01-WALK": {
+  "frames": 120,
+  "planted_slide_max_cm": {
+   "left": 0.02,
+   "right": 0.03
+  },
+  "planted_float_max_cm": {
+   "left": 0.59,
+   "right": 0.55
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.68,
+   "right": 25.67
+  },
+  "slide_total_cm": {
+   "left": 155.14,
+   "right": 129.5
+  },
+  "contact_frames": {
+   "left": 76,
+   "right": 80
+  },
+  "min_sole_z_cm": 0.43,
+  "min_sole_where": "right@15(calcanhar)",
+  "max_bone_step_deg": 30.76,
+  "max_bone_step_where": "thigh.R@23",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 16.5,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 18.5,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "bag_rope_L.001": 18.5,
+    "bag_rope_R.001": 18.5,
+    "robo_wire.002": 17.5,
+    "robo_wire.001": 15.8,
+    "robo_wire.003": 13.0,
+    "robo_wire.005": 11.5
+   },
+   "energy_peak": 2.7,
+   "energy_last10": 0.1,
+   "energy_curve_every8": [
+    0.0,
+    1.523,
+    2.005,
+    1.789,
+    1.749,
+    1.721,
+    1.628,
+    1.737,
+    1.732,
+    1.751,
+    1.722,
+    1.786,
+    0.914,
+    0.52,
+    0.098
+   ]
+  }
+ },
+ "SHOT-M02-RUN": {
+  "frames": 110,
+  "planted_slide_max_cm": {
+   "left": 0.0,
+   "right": 0.04
+  },
+  "planted_float_max_cm": {
+   "left": 0.61,
+   "right": 0.52
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.67,
+   "right": 25.72
+  },
+  "slide_total_cm": {
+   "left": 154.35,
+   "right": 154.33
+  },
+  "contact_frames": {
+   "left": 45,
+   "right": 45
+  },
+  "min_sole_z_cm": 0.32,
+  "min_sole_where": "left@21(calcanhar)",
+  "max_bone_step_deg": 66.03,
+  "max_bone_step_where": "shin.R@23",
+  "pops": [
+   "shin.R@23:66°(viz 24/17°)",
+   "shin.R@24:66°(viz 24/17°)"
+  ],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 13.7,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 55.3,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "bag_rope_L.001": 55.3,
+    "bag_rope_R.001": 55.1,
+    "robo_wire.001": 24.6,
+    "robo_wire.002": 24.0,
+    "bag_rope_R": 19.3,
+    "bag_rope_L": 19.2
+   },
+   "energy_peak": 5.7,
+   "energy_last10": 1.1,
+   "energy_curve_every8": [
+    0.0,
+    2.411,
+    3.906,
+    4.1,
+    4.231,
+    4.501,
+    4.548,
+    4.495,
+    4.548,
+    4.495,
+    4.548,
+    4.379,
+    2.263,
+    1.351
+   ]
+  }
+ },
+ "SHOT-M03-TURNS": {
+  "frames": 170,
+  "planted_slide_max_cm": {
+   "left": 0.13,
+   "right": 0.14
+  },
+  "planted_float_max_cm": {
+   "left": 0.62,
+   "right": 0.54
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.68,
+   "right": 25.67
+  },
+  "slide_total_cm": {
+   "left": 207.27,
+   "right": 181.57
+  },
+  "contact_frames": {
+   "left": 109,
+   "right": 116
+  },
+  "min_sole_z_cm": 0.44,
+  "min_sole_where": "right@13(calcanhar)",
+  "max_bone_step_deg": 28.83,
+  "max_bone_step_where": "thigh.L@91",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 17.0,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 28.4,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "hair_tail_6": 28.4,
+    "hair_tail_5": 27.3,
+    "hair_A.001": 25.8,
+    "hair_C.001": 25.8,
+    "bag_rope_R.001": 24.7,
+    "hair_D.001": 24.2
+   },
+   "energy_peak": 4.9,
+   "energy_last10": 0.0,
+   "energy_curve_every8": [
+    0.0,
+    1.747,
+    1.917,
+    1.608,
+    1.935,
+    3.457,
+    1.601,
+    1.492,
+    1.606,
+    1.589,
+    3.776,
+    1.598,
+    1.504,
+    1.606,
+    1.814,
+    1.578,
+    2.395,
+    1.972,
+    1.067,
+    0.851,
+    0.113,
+    0.021
+   ]
+  }
+ },
+ "SHOT-M04-JUMP": {
+  "frames": 64,
+  "planted_slide_max_cm": {
+   "left": 0.07,
+   "right": 0.07
+  },
+  "planted_float_max_cm": {
+   "left": 0.55,
+   "right": 0.54
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.67,
+   "right": 25.67
+  },
+  "slide_total_cm": {
+   "left": 25.79,
+   "right": 25.79
+  },
+  "contact_frames": {
+   "left": 46,
+   "right": 46
+  },
+  "min_sole_z_cm": 0.4,
+  "min_sole_where": "right@39(calcanhar)",
+  "max_bone_step_deg": 66.39,
+  "max_bone_step_where": "forearm.L@21",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 12.4,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 47.2,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "bag_rope_R.001": 47.2,
+    "bag_rope_L.001": 47.1,
+    "robo_wire.001": 31.8,
+    "robo_wire.002": 28.5,
+    "hair_A.001": 26.5,
+    "hair_E.001": 26.4
+   },
+   "energy_peak": 6.8,
+   "energy_last10": 0.1,
+   "energy_curve_every8": [
+    0.0,
+    0.224,
+    2.174,
+    3.072,
+    5.266,
+    1.482,
+    0.8,
+    0.15
+   ]
+  }
+ },
+ "SHOT-M05-LOOK-GESTURE": {
+  "frames": 216,
+  "planted_slide_max_cm": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "planted_float_max_cm": {
+   "left": 0.55,
+   "right": 0.55
+  },
+  "slide_max_cm_per_frame": {
+   "left": 0.0,
+   "right": 0.0
+  },
+  "slide_total_cm": {
+   "left": 0.01,
+   "right": 0.01
+  },
+  "contact_frames": {
+   "left": 215,
+   "right": 215
+  },
+  "min_sole_z_cm": 0.54,
+  "min_sole_where": "right@59(calcanhar)",
+  "max_bone_step_deg": 60.88,
+  "max_bone_step_where": "forearm.R@101",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 18.2,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 30.4,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "hair_B.001": 30.4,
+    "hair_tail_6": 28.9,
+    "hair_A.001": 28.3,
+    "hair_C.001": 27.9,
+    "hair_D.001": 27.7,
+    "hair_E.001": 27.4
+   },
+   "energy_peak": 3.5,
+   "energy_last10": 2.1,
+   "energy_curve_every8": [
+    0.0,
+    0.489,
+    0.155,
+    0.052,
+    0.05,
+    1.755,
+    1.13,
+    0.435,
+    0.13,
+    1.632,
+    0.633,
+    0.144,
+    0.081,
+    0.129,
+    0.362,
+    0.09,
+    0.329,
+    0.24,
+    0.417,
+    0.473,
+    0.242,
+    0.242,
+    0.064,
+    0.193,
+    2.233,
+    1.221,
+    1.146
+   ]
+  }
+ },
+ "SHOT-M06-PICK-PLACE": {
+  "frames": 104,
+  "planted_slide_max_cm": {
+   "left": 0.11,
+   "right": 0.11
+  },
+  "planted_float_max_cm": {
+   "left": 0.54,
+   "right": 0.54
+  },
+  "slide_max_cm_per_frame": {
+   "left": 0.02,
+   "right": 0.02
+  },
+  "slide_total_cm": {
+   "left": 0.49,
+   "right": 0.49
+  },
+  "contact_frames": {
+   "left": 103,
+   "right": 103
+  },
+  "min_sole_z_cm": 0.36,
+  "min_sole_where": "left@23(calcanhar)",
+  "max_bone_step_deg": 11.99,
+  "max_bone_step_where": "head 1@67",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 16.2,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 26.5,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "hair_B.001": 26.5,
+    "hair_A.001": 24.8,
+    "hair_E.001": 24.4,
+    "hair_D.001": 24.3,
+    "hair_C.001": 24.2,
+    "hair_tail_6": 20.8
+   },
+   "energy_peak": 2.8,
+   "energy_last10": 0.2,
+   "energy_curve_every8": [
+    0.0,
+    1.026,
+    2.364,
+    0.967,
+    2.665,
+    0.87,
+    0.475,
+    0.283,
+    2.537,
+    1.332,
+    2.669,
+    1.588,
+    0.244
+   ]
+  }
+ },
+ "SHOT-M07-SIT-STAND": {
+  "frames": 120,
+  "planted_slide_max_cm": {
+   "left": 0.02,
+   "right": 0.02
+  },
+  "planted_float_max_cm": {
+   "left": 0.67,
+   "right": 0.65
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.68,
+   "right": 25.68
+  },
+  "slide_total_cm": {
+   "left": 25.81,
+   "right": 25.84
+  },
+  "contact_frames": {
+   "left": 110,
+   "right": 112
+  },
+  "min_sole_z_cm": 0.47,
+  "min_sole_where": "right@111(calcanhar)",
+  "max_bone_step_deg": 16.61,
+  "max_bone_step_where": "shin.R@101",
+  "pops": [],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 16.0,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 23.7,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "hair_B.001": 23.7,
+    "hair_D.001": 22.7,
+    "hair_E.001": 22.2,
+    "hair_A.001": 22.1,
+    "hair_C.001": 21.6,
+    "robo_wire.005": 20.1
+   },
+   "energy_peak": 2.6,
+   "energy_last10": 0.1,
+   "energy_curve_every8": [
+    0.0,
+    0.095,
+    2.105,
+    1.329,
+    2.216,
+    0.429,
+    0.033,
+    0.029,
+    0.038,
+    0.409,
+    2.089,
+    1.892,
+    1.432,
+    0.243,
+    0.133
+   ]
+  }
+ },
+ "SHOT-M08-COMBAT": {
+  "frames": 150,
+  "planted_slide_max_cm": {
+   "left": 0.08,
+   "right": 0.02
+  },
+  "planted_float_max_cm": {
+   "left": 0.56,
+   "right": 0.56
+  },
+  "slide_max_cm_per_frame": {
+   "left": 25.68,
+   "right": 25.69
+  },
+  "slide_total_cm": {
+   "left": 51.73,
+   "right": 103.14
+  },
+  "contact_frames": {
+   "left": 141,
+   "right": 121
+  },
+  "min_sole_z_cm": 0.38,
+  "min_sole_where": "left@117(calcanhar)",
+  "max_bone_step_deg": 37.37,
+  "max_bone_step_where": "forearm.L@9",
+  "pops": [
+   "thigh.L@49:31°(viz 7/7°)",
+   "thigh.L@50:31°(viz 7/7°)"
+  ],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 19.3,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 66.4,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "bag_rope_R.001": 66.4,
+    "bag_rope_L.001": 42.8,
+    "robo_wire.005": 38.4,
+    "hair_D.001": 37.0,
+    "hair_C.001": 36.7,
+    "hair_A.001": 35.7
+   },
+   "energy_peak": 13.7,
+   "energy_last10": 0.5,
+   "energy_curve_every8": [
+    0.0,
+    0.96,
+    8.346,
+    1.21,
+    1.942,
+    1.057,
+    7.567,
+    1.409,
+    1.841,
+    1.306,
+    2.433,
+    0.774,
+    0.378,
+    0.35,
+    2.362,
+    4.006,
+    0.812,
+    1.568,
+    0.695
+   ]
+  }
+ },
+ "SHOT-M09-TRANSITIONS": {
+  "frames": 250,
+  "planted_slide_max_cm": {
+   "left": 0.09,
+   "right": 0.14
+  },
+  "planted_float_max_cm": {
+   "left": 0.58,
+   "right": 0.55
+  },
+  "slide_max_cm_per_frame": {
+   "left": 26.28,
+   "right": 25.74
+  },
+  "slide_total_cm": {
+   "left": 284.58,
+   "right": 276.61
+  },
+  "contact_frames": {
+   "left": 155,
+   "right": 149
+  },
+  "min_sole_z_cm": 0.37,
+  "min_sole_where": "left@59(calcanhar)",
+  "max_bone_step_deg": 62.74,
+  "max_bone_step_where": "forearm.L@199",
+  "pops": [
+   "thigh.L@75:31°(viz 4/7°)",
+   "thigh.L@76:31°(viz 4/7°)"
+  ],
+  "hand_in_torso_frames": 0,
+  "knee_cross_frames": 0,
+  "build_s": 23.4,
+  "secondary": {
+   "bones": 30,
+   "max_deflection_deg": 55.1,
+   "clamped": 0,
+   "audit": {
+    "springs": 11,
+    "degenerate": [
+     "FrontHairF",
+     "FrontHairG"
+    ],
+    "no_colliders": [
+     "FrontHairA",
+     "FrontHairB",
+     "FrontHairC",
+     "FrontHairD",
+     "FrontHairE",
+     "FrontHairF",
+     "FrontHairG"
+    ]
+   },
+   "per_bone_max": {
+    "bag_rope_L.001": 55.1,
+    "bag_rope_R.001": 54.6,
+    "robo_wire.001": 27.9,
+    "robo_wire.002": 26.0,
+    "hair_B.001": 25.1,
+    "hair_D.001": 24.7
+   },
+   "energy_peak": 6.9,
+   "energy_last10": 0.1,
+   "energy_curve_every8": [
+    0.0,
+    1.89,
+    2.08,
+    1.703,
+    1.734,
+    1.741,
+    2.152,
+    4.236,
+    4.574,
+    3.941,
+    4.295,
+    4.309,
+    4.299,
+    3.847,
+    2.225,
+    2.048,
+    1.586,
+    1.616,
+    0.971,
+    0.923,
+    0.712,
+    1.692,
+    1.118,
+    1.157,
+    2.188,
+    3.5,
+    4.242,
+    1.308,
+    0.86,
+    0.311,
+    0.046,
+    0.151
+   ]
+  }
+ }
+}
