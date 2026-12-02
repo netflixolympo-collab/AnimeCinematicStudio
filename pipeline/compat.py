@@ -125,6 +125,11 @@ def check_file(path: Path, report: CompatReport) -> dict | None:
                            "A pipeline não importa modelos cuja licença proíbe edição.")
     except ImportError:
         report.add(AVISO, "LICENCA_NAO_VERIFICADA", "add-on VRM indisponível para validar a licença")
+    # No VRM 1.0 o add-on NÃO confere licença (só no 0.x): aplicamos os campos de permissão do próprio padrão
+    # e pedimos revisão humana quando há licença personalizada (URL não pode ser interpretada automaticamente).
+    if meta.get("otherLicenseUrl"):
+        report.add(AVISO, "LICENCA_PERSONALIZADA",
+                   f"licença adicional em {meta['otherLicenseUrl']}: leia e confirme manualmente antes de usar.")
     if meta.get("modification") == "prohibited":
         report.add(ERRO, "LICENCA_PROIBE_MODIFICACAO", "meta.modification = prohibited: animar exige modificar a pose.")
     if meta.get("allowExcessivelyViolentUsage") is False:

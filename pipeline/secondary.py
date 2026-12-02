@@ -33,8 +33,10 @@ MIN_BONE_LEN = 0.001  # m: ossos menores que isso deixam a simulação instável
 # limit = desvio máximo (graus) em relação ao repouso — alto o bastante para movimento legítimo (saia empurrada
 # pela coxa, cabelo esvoaçando na corrida), servindo só como proteção contra explosão numérica.
 CATEGORIES = {
-    "hair": {"drag_min": 0.45, "stiffness_scale": 1.3, "limit": 120.0},
-    "skirt": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 130.0},
+    # cabelo: amortecimento 0,75 medido como o ponto em que a tremulação por colisão com a cabeça some
+    # (2º modelo, corrida: 615 -> 21 inversões rápidas) mantendo reação visível (pico ~5,5°/quadro)
+    "hair": {"drag_min": 0.75, "stiffness_scale": 1.3, "limit": 120.0},
+    "skirt": {"drag_min": 0.50, "stiffness_scale": 1.0, "limit": 130.0},
     "sleeve": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 110.0},
     "scarf": {"drag_min": 0.30, "stiffness_scale": 0.8, "limit": 160.0},
     "accessory": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 100.0},
@@ -138,7 +140,8 @@ def _joint_index(c: VrmCharacter, skip: set[str]) -> dict[str, tuple]:
 
 
 def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
-         max_angle_deg: float | None = None, warmup_s: float = 1.0, on_twos: bool = False) -> dict:
+         max_angle_deg: float | None = None, warmup_s: float = 1.0, on_twos: bool = False,
+         substeps: int | None = 3) -> dict:
     """Simula e grava keyframes nas juntas de spring. Retorna estatísticas para os testes."""
     h = _handler_module()
     arm = c.armature
@@ -167,7 +170,10 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
     sb.enable_animation = True
     per_bone_max: dict[str, float] = {}
     stats = {"bones": len(bones), "max_deflection_deg": 0.0, "clamped": 0, "energy": [], "audit": audit,
-             "clamped_by_category": {}, "max_by_category": {}}
+             "clamped_by_category": {}, "max_by_category": {}, "jitter_flips": 0, "jitter_by_category": {}}
+    last_defl: dict[str, float] = {}
+    last_vel: dict[str, float] = {}
+    last_vel2: dict[str, float] = {}
     jidx = _joint_index(c, set(audit["degenerate"]))
     prev_q = {}
     try:
@@ -180,10 +186,14 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
         for f in range(frame_start, frame_end + 1):
             scene.frame_set(f)
             if f > frame_start:
-                acc += 60 / fps
-                while acc >= 1.0:
-                    h.update_pose_bone_rotations(ctx, 1 / 60)
-                    acc -= 1.0
+                if substeps:  # passo UNIFORME: mesmo número de subpassos em todo quadro
+                    for _ in range(substeps):
+                        h.update_pose_bone_rotations(ctx, 1 / (fps * substeps))
+                else:  # comportamento anterior: 60 Hz fixo (2 ou 3 subpassos alternados a 24 fps)
+                    acc += 60 / fps
+                    while acc >= 1.0:
+                        h.update_pose_bone_rotations(ctx, 1 / 60)
+                        acc -= 1.0
             e_sum = 0.0
             clamped_now = []
             for b in bones:
@@ -194,6 +204,19 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
                 cat, nxt = jidx.get(b, ("accessory", None))
                 limit = max_angle_deg if max_angle_deg is not None else CATEGORIES[cat]["limit"]
                 stats["max_by_category"][cat] = round(max(stats["max_by_category"].get(cat, 0.0), ang), 1)
+                # TREMULAÇÃO = vibração de alta frequência: o sentido alterna em quadros CONSECUTIVOS (+,-,+)
+                # com amplitude > 1,5°/quadro. Um balanço amortecido (inverte a cada meio ciclo) não conta.
+                if b in last_defl:
+                    vel = ang - last_defl[b]
+                    v1, v2 = last_vel.get(b), last_vel2.get(b)
+                    if v1 is not None and v2 is not None and vel * v1 < 0 and v1 * v2 < 0 \
+                            and min(abs(vel), abs(v1), abs(v2)) > 1.5:
+                        stats["jitter_flips"] += 1
+                        stats["jitter_by_category"][cat] = stats["jitter_by_category"].get(cat, 0) + 1
+                    if v1 is not None:
+                        last_vel2[b] = v1
+                    last_vel[b] = vel
+                last_defl[b] = ang
                 if ang > limit:
                     pb.rotation_quaternion = rest[b].slerp(qv, limit / ang)
                     stats["clamped"] += 1
