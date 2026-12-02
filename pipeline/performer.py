@@ -151,7 +151,7 @@ class Rig:
         for side in SIDES:
             con = self.c.pbone(f"{side}_lower_leg").constraints["IK_leg"]
 
-            def score(ang_deg: float) -> float:
+            def score(ang_deg: float, con=con, side=side) -> float:
                 con.pole_angle = math.radians(ang_deg)
                 bpy.context.view_layer.update()
                 f_, lat_ = self._knee_offsets(side)

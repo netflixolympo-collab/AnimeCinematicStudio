@@ -27,6 +27,9 @@
 - Movimento (Fase 3): nunca animar pernas por rotação; usar ações do ator (`performer.py`), que planeja passos
   e resolve pernas por IK. Antes de renderizar movimento novo: `python tools/measure_shot.py` (pés < 0,5 cm, sem pops).
 - Física de cabelo/tecido = spring bones do VRM (via `secondary.py`); cadeias extras na ficha técnica (`secondary_chains`).
+- Fase 3.1: todo modelo novo passa por `python -m pipeline check-model <vrm>` (só VRM 1.0). Nunca declarar um modelo
+  compatível sem rodar `tests/test_compat.py` com ele. Física por categoria (cabelo/saia/manga/cachecol/acessório).
+- Modelos de TESTE externos ficam em `assets/_external/` (ignorado pelo Git; `tools/fetch_test_models.py`). Não versionar.
 - Na nuvem: só perfis `preview`/`demo`; renderizar um `--still` antes da animação inteira; conferir o quadro visualmente.
 - Todo asset de terceiros precisa de licença registrada em `docs/CREDITOS.md`.
 - Commits pequenos e frequentes; o ambiente de nuvem é efêmero.

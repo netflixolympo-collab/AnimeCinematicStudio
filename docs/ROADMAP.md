@@ -6,6 +6,7 @@
 | 1 | Teste técnico: Blender sem interface, VRM com esqueleto, caminhada/gesto/expressões, câmera, render EEVEE — prévia em `docs/media/tech_test_preview.mp4` (480×270, ~10 min de render na CPU) | Nuvem | ✅ feito (aguardando sua avaliação) |
 | 2 | Bíblia da série, mitologia, 8 fichas de personagem, 6 cenários, identidade visual, 12 episódios em 3 arcos, regras de continuidade — ver `docs/bible/BIBLIA.md` | Nuvem | ✅ **APROVADA** em 02/12/2026 (conceitos; modelos 3D não incluídos) |
 | 3 | Biblioteca de movimentos ampliada (correr, lutar, sentar, virar, olhar, pegar objetos), pés sem deslizar (IK), física de cabelo/roupa (spring bones) | Nuvem | ✅ concluída — **aguardando sua aprovação** (relatório: `docs/fase3/RELATORIO_TECNICO.md`) |
+| 3.1 | Compatibilidade de modelos: verificador VRM, pés pela malha, física por categoria, IK/proporções, testes com 4 modelos | Nuvem | ✅ concluída — **aguardando sua aprovação** (`docs/fase3_1/`) |
 | 4 | Visual: cenários mais ricos, névoa volumétrica, céu pintado, partículas, pós-processamento | Nuvem (preview) + Windows (final) | ⏸ |
 | 5 | Áudio: vozes locais (Piper TTS), lip sync (Rhubarb), música/efeitos livres, mixagem | Nuvem | ⏸ |
 | 6 | Windows: setup, render 1080p na GTX 1660 Super, medir tempo por quadro | Windows | ⏸ quando você voltar para casa |
@@ -39,6 +40,8 @@
   (crescimento dos dois, respeito mútuo às origens, sem romance declarado na 1ª temporada). **Fase 2 concluída.**
 - **02/12/2026:** **Fase 3 autorizada** (base `d08b145`) e executada com a dublê técnica Seed-san: motor de movimento com
   pés presos + IK, 15 ações, física secundária (spring bones do VRM), 37 testes, 9 demonstrações. Aguarda aprovação.
+- **02/12/2026:** **Fase 3.1 autorizada** (compatibilidade de modelos) e executada. O 2º modelo de teste (pixiv) fica fora
+  do repositório (`assets/_external/`). Nenhum personagem definitivo criado. Aguarda aprovação.
 
 ## Aprovação da Fase 2 (checklist) — APROVADO em 02/12/2026
 Aprovação da bíblia narrativa e dos conceitos visuais. **Não inclui modelos 3D finais.**

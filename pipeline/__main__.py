@@ -28,9 +28,12 @@ def main(argv=None):
     r.add_argument("--profile", default="preview")
     r.add_argument("--still", type=int)
     r.add_argument("--save-blend", action="store_true")
+    r.add_argument("--model", type=Path, help="TESTE: troca em memória o modelo da dublê técnica (seed_san)")
+    r.add_argument("--out-suffix", default="", help="sufixo da pasta de saída (ex.: _twist)")
     a = sub.add_parser("assemble")
     a.add_argument("shots", type=Path)
     a.add_argument("--profile", default="preview")
+    a.add_argument("--out-suffix", default="")
     sub.add_parser("story-check")
     sub.add_parser("bible")
     cm = sub.add_parser("check-model")
@@ -68,13 +71,17 @@ def main(argv=None):
 
     bible = schema.load_bible()
     shots = schema.load_shots(args.shots)
-    base = OUT / shots.sequence / args.profile
+    base = OUT / shots.sequence / f"{args.profile}{getattr(args, 'out_suffix', '')}"
 
     if args.cmd == "render":
         from . import assemble, build_shot  # importa bpy só aqui
 
         prof = bible.render_profiles[args.profile]
         chars, locs = schema.load_characters(), schema.load_locations()
+        if args.model:  # só para planos de TESTE com a dublê; nunca altera a ficha
+            chars["seed_san"] = chars["seed_san"].model_copy(update={"model": str(args.model.resolve()),
+                                                                      "secondary_chains": []})
+            base.mkdir(parents=True, exist_ok=True)
         for s in shots.shots:
             if args.shot and s.id not in args.shot:
                 continue

@@ -35,6 +35,15 @@ uv run python tools\measure_shot.py story\tests\motion_lib.yaml              # m
 uv run pytest -q                                                              # inclui os testes de movimento
 ```
 
+## Fase 3.1 no Windows (compatibilidade de modelos)
+```powershell
+uv run python tools\fetch_test_models.py                     # baixa o 2º modelo de teste (não vai para o Git)
+uv run python -m pipeline check-model caminho\do\modelo.vrm   # verifica qualquer VRM antes de usar
+uv run pytest -q tests\test_compat.py                         # bateria de compatibilidade (~17 min na nuvem)
+```
+Ao exportar do VRoid Studio para este projeto: **VRM 1.0**, T-pose, sem alterar escala, licença própria e
+colisores nas roupas soltas — ver `docs/fase3_1/REQUISITOS_DE_MODELO.md`.
+
 ## Notas sobre a GTX 1660 Super (6 GB)
 - EEVEE é o motor principal (rápido, ideal para toon).
 - Cycles também funciona via CUDA/OptiX (sem núcleos RT, então mais lento); é detectado automaticamente.

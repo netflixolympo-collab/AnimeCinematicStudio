@@ -5,7 +5,7 @@ Primeira série: **YAMIKAZE — O Selo Partido**, um universo original e indepen
 A história é escrita em arquivos YAML; a pipeline em Python monta cada plano no **Blender (como biblioteca, sem interface)**,
 anima personagens **com esqueleto de verdade** (não só imagens com movimento de câmera), renderiza e monta o vídeo com ffmpeg.
 
-> Estado atual: **Fase 3 concluída, aguardando aprovação** — biblioteca de movimentos (dublê técnica); demos em `docs/fase3/demos/`. Fase 2 aprovada (bíblia em `docs/bible/BIBLIA.md`). Ver `docs/fase3/`. Nenhum episódio foi produzido (cada fase precisa de aprovação, ver `docs/ROADMAP.md`).
+> Estado atual: **Fase 3.1 concluída, aguardando aprovação** — compatibilidade de modelos VRM (`docs/fase3_1/`). Fase 3: biblioteca de movimentos (`docs/fase3/`). Fase 2 aprovada (bíblia em `docs/bible/BIBLIA.md`). Ver `docs/fase3/`. Nenhum episódio foi produzido (cada fase precisa de aprovação, ver `docs/ROADMAP.md`).
 
 ## Como funciona
 

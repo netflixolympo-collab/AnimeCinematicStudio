@@ -139,3 +139,12 @@ Folhas de contato: `*_sheet.png`. No Windows, a mesma lista renderiza em 1080p c
 **Observação sobre o combate:** a coreografia funciona (antecipação, impacto, continuação, recuperação), mas a
 *leitura visual* do golpe ainda é tímida — rastro da lâmina, *impact frames*, câmera de combate e efeitos são
 escopo da Fase 4 (visual).
+
+## Errata (descoberta na Fase 3.1)
+1. **Vibração de alta frequência na física**: a simulação rodava a 60 Hz com 2 e 3 subpassos alternados por quadro
+   (24 fps), o que gerava vibração (sentido do cabelo alternando a cada quadro). A saída gravada "em 2s" amostrava a
+   cada 2 quadros e **escondia** isso das métricas desta fase. Medido depois: Seed-san 104 (salto) e 382 (corrida)
+   inversões rápidas. Corrigido na Fase 3.1 (subpassos uniformes + amortecimento por categoria): 3 e 0.
+2. **Medição dos pés por ossos** usava medidas fixas do pé do Seed-san (calcanhar/dedo). Os números desta fase
+   para o Seed-san continuam válidos, mas a ferramenta não servia para outros modelos. A Fase 3.1 mede pela malha
+   deformada (Seed-san: sola mais baixa −0,25 cm pela malha, em vez de +0,32 cm estimado por ossos).
