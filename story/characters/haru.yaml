@@ -1,12 +1,13 @@
 id: haru
 name: "Haru Tsukishiro"
-status: proposta
-approval: ""
+status: aprovado
+approval: "v2 aprovada pela autora em 02/12/2026 (Fase 2), com as decisões C1–C5 do commit 483c384: bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada."
 approval_history:
   - "02/12/2026 — v1 proposta (Fase 2): órfão da Academia, curioso, otimista, fala demais quando nervoso; cabelo castanho com mecha branca."
   - "02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D."
   - "02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados."
   - "02/12/2026 — decisões da autora: C3 APROVADO (custo da Centelha = fios dourado-luminosos no cabelo branco; trava renomeada de mecha_branca para fios_dourados nos eventos do EP08 e do EP12). C4 TROCADO (EP02: Haru chega calmamente comendo um bolinho de arroz no meio do caos). Equilíbrio da dupla registrado como regra de continuidade."
+  - "02/12/2026 — v2 APROVADA pela autora (fichas finais com C1–C5 do commit 483c384; regras de continuidade da dupla também aprovadas). Sem modelo 3D."
 review_notes: []
 role: "Protagonista — o Mago"
 character_class: mago

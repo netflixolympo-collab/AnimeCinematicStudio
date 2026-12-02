@@ -69,13 +69,13 @@ def test_model_without_model_approval_rejected(story_copy):
 
 
 def test_revised_protagonists_keep_history():
-    """Akane e Haru (revisão v2) voltam a 'proposta' sem apagar o histórico da aprovação v1."""
+    """Akane e Haru: v2 aprovada sem apagar o histórico (v1 proposta/aprovada, revisão, decisões, aprovação v2)."""
     chars = schema.load_characters()
     for cid in ("akane", "haru"):
         c = chars[cid]
-        assert c.status == "proposta"
-        assert len(c.approval_history) >= 4 and "aprovada" in c.approval_history[1]
-        assert "decisões da autora" in c.approval_history[-1]
+        assert c.status == "aprovado" and "v2 aprovada" in c.approval
+        assert len(c.approval_history) >= 5 and "aprovada" in c.approval_history[1]
+        assert "decisões da autora" in c.approval_history[-2] and "v2 APROVADA" in c.approval_history[-1]
         assert c.review_notes == []  # C1–C5 decididos
 
 

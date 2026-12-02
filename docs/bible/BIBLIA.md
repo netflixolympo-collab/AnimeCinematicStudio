@@ -105,7 +105,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Akane Shiranami — Protagonista — a Ninja
 
-**Status:** `proposta` — 
+**Status:** `aprovado` — v2 aprovada pela autora em 02/12/2026 (Fase 2), com as decisões C1–C5 do commit 483c384: bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -151,6 +151,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
 - 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (nascida em família nobre, criada com conforto e privilégios, meiga e curiosa, aprende a se virar). Volta para 'proposta' até a autora conferir. Massacre, Hisae como mãe adotiva, Jin e a mitologia preservados.
 - 02/12/2026 — decisões da autora: C1 ACEITO (casa nobre Shiranami; Hisae a criou na mansão herdada). C2 APROVADO (traje nobre do EP01 ao EP03; traje ninja do clã e tantō a partir do EP04, registrado como evento de continuidade). C5 APROVADO (EP01: despertar instintivo e descontrolado; Haru precisa salvá-la; ela tem potencial, mas ainda não domina o Caminho da Sombra).
+- 02/12/2026 — v2 APROVADA pela autora (fichas finais com C1–C5 do commit 483c384; regras de continuidade da dupla também aprovadas). Sem modelo 3D.
 
 **Travas de continuidade:**
 - *cachecol*: Vermelho #c7372f, sempre presente. Rasga no EP06 (ponta esquerda fica mais curta dali em diante).
@@ -162,7 +163,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 
 ### Haru Tsukishiro — Protagonista — o Mago
 
-**Status:** `proposta` — 
+**Status:** `aprovado` — v2 aprovada pela autora em 02/12/2026 (Fase 2), com as decisões C1–C5 do commit 483c384: bíblia narrativa e conceito visual. NÃO inclui o modelo 3D final, que exige aprovação separada.
 
 | | |
 |---|---|
@@ -208,6 +209,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 - 02/12/2026 — v1 aprovada pela autora (Fase 2): bíblia narrativa e conceito visual; sem modelo 3D.
 - 02/12/2026 — v2 em REVISÃO a pedido da autora: nova direção oficial (garoto de cabelo branco, origem humilde de vilarejo, tranquilo, paciente, resistente). Volta para 'proposta' até a autora conferir. Personagens, mitologia e acontecimentos aprovados preservados.
 - 02/12/2026 — decisões da autora: C3 APROVADO (custo da Centelha = fios dourado-luminosos no cabelo branco; trava renomeada de mecha_branca para fios_dourados nos eventos do EP08 e do EP12). C4 TROCADO (EP02: Haru chega calmamente comendo um bolinho de arroz no meio do caos). Equilíbrio da dupla registrado como regra de continuidade.
+- 02/12/2026 — v2 APROVADA pela autora (fichas finais com C1–C5 do commit 483c384; regras de continuidade da dupla também aprovadas). Sem modelo 3D.
 
 **Travas de continuidade:**
 - *fios_dourados*: Cabelo branco natural; cada uso grande de Centelha deixa um fio dourado-luminoso permanente: EP01 um fio; EP08 dois; EP12 franja metade dourada.

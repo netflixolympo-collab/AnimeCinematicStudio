@@ -35,6 +35,8 @@
   (fios dourado-luminosos; trava `mecha_branca` → `fios_dourados` no EP08/EP12), **C4 trocado** (EP02: Haru chega calmo
   comendo bolinho de arroz), **C5 aprovado** (EP01: despertar instintivo e descontrolado; Haru a salva). Equilíbrio da dupla
   e "sem romance declarado na 1ª temporada" viram regras em `story/continuity.yaml` (grupo `dupla`).
+- **02/12/2026:** **v2 de Akane e Haru APROVADA** pela autora (commit 483c384), junto com as regras de continuidade da dupla
+  (crescimento dos dois, respeito mútuo às origens, sem romance declarado na 1ª temporada). **Fase 2 concluída.**
 
 ## Aprovação da Fase 2 (checklist) — APROVADO em 02/12/2026
 Aprovação da bíblia narrativa e dos conceitos visuais. **Não inclui modelos 3D finais.**
@@ -44,8 +46,8 @@ Aprovação da bíblia narrativa e dos conceitos visuais. **Não inclui modelos 
 - [x] 3. Sistema de poder: Ninja (Caminho da Sombra), Mago (Caminho do Selo), "Luz e Sombra", custo de memória
 - [x] 4. Facções e criaturas: Clã Shiranami, Academia do Selo Lunar, Corte Cinzenta, Povo de Kazahana, Utsuro
 - [x] 5. Fichas (conceitos):
-  - [ ] Akane Shiranami — **v2**: C1/C2/C5 decididos; aguarda aprovação final da ficha
-  - [ ] Haru Tsukishiro — **v2**: C3/C4 decididos; aguarda aprovação final da ficha
+  - [x] Akane Shiranami — **v2 aprovada** (C1/C2/C5)
+  - [x] Haru Tsukishiro — **v2 aprovado** (C3/C4)
   - [x] Tsumugi
   - [x] Mestra Oboro Kiyose
   - [x] Jin Kurogane
