@@ -10,62 +10,43 @@ from mathutils import Euler, Vector
 
 from . import camera as camera_mod
 from . import location as location_mod
-from . import look, motion
+from . import look, motion, performer, secondary
 from .blender_env import fresh_scene
 from .rig import VrmCharacter
 from .schema import CharacterInShot, RenderProfile, SeriesBible, Shot
 
 TRANSITION = 6  # frames de mistura entre expressões
+_PERF: dict = {}  # últimas performances montadas (usado por testes e medições)
 
 
-def _active_action(ch: CharacterInShot, f: int, frames: int):
-    cur = None
-    for a in ch.actions:
-        if a.start <= f <= (a.end or frames):
-            cur = a
-    return cur
-
-
-def _animate_body(c: VrmCharacter, ch: CharacterInShot, shot: Shot, fps: int, on_twos: bool):
-    arm = c.armature
-    face = math.radians(ch.facing_deg)
-    fwd = Euler((0, 0, face)).to_matrix() @ Vector((0, -1, 0))
-    pos = Vector((*ch.position, 0))
-    walk_t = 0.0
-    step = 2 if on_twos else 1
-    frames = list(range(1, shot.frames + 1, step))
-    if frames[-1] != shot.frames:
-        frames.append(shot.frames)
-    prev_f = 1
-    for f in range(1, shot.frames + 1):
-        a = _active_action(ch, f, shot.frames)
-        t = (f - 1) / fps
-        if a and a.type == "walk" and f > prev_f:
-            pos += fwd * (a.speed / fps)
-            walk_t += 1 / fps
-        prev_f = f
-        if f not in frames:
-            continue
-        if a is None or a.type == "idle":
-            motion.idle(c, t, seed=hash(ch.id) % 7)
-        elif a.type == "walk":
-            motion.walk(c, walk_t, speed=a.speed)
-        elif a.type == "cast":
-            motion.cast(c, (f - a.start) / fps, ((a.end or shot.frames) - a.start) / fps)
-        elif a.type == "look":
-            motion.idle(c, t)
-            k = min(1.0, (f - a.start) / 12)
-            c.set_rot("head", motion.axis_q("z", a.look_yaw_deg * k))
-        c.key_pose(f)
-        arm.location = pos
-        arm.rotation_euler = (0, 0, face)
-        arm.keyframe_insert("location", frame=f)
-        arm.keyframe_insert("rotation_euler", frame=f)
-    if on_twos:
-        for o in (arm,):
-            for fc in camera_mod._fcurves(o):
-                for kp in fc.keyframe_points:
-                    kp.interpolation = "CONSTANT"
+def _make_props(shot: Shot, scene) -> dict:
+    """Objetos simples de teste (não são assets da série)."""
+    objs = {}
+    for p in shot.props:
+        if p.kind == "orb":
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=p.size[0] / 2, location=p.position)
+        elif p.kind == "blade":
+            bpy.ops.mesh.primitive_cube_add(size=1, location=p.position)
+        else:
+            bpy.ops.mesh.primitive_cube_add(size=1, location=p.position)
+        o = bpy.context.active_object
+        o.name = f"PROP_{p.id}"
+        if p.kind == "blade":
+            o.scale = (0.025, 0.012, 0.42)  # lâmina ao longo do Z local
+            o.data.materials.append(look.toon_material(f"blade_{p.id}", (0.78, 0.82, 0.92), 0.35))
+        elif p.kind == "seat":
+            o.scale = p.size
+            o.data.materials.append(look.toon_material(f"seat_{p.id}", (0.30, 0.20, 0.14), 0.35))
+        elif p.kind == "box":
+            o.scale = p.size
+            o.data.materials.append(look.toon_material(f"box_{p.id}", (0.75, 0.55, 0.25), 0.35))
+        else:
+            o.data.materials.append(look.emissive_material(f"orb_{p.id}", (0.45, 0.25, 1.0), 6))
+        o.rotation_euler = (0, 0, math.radians(p.yaw_deg))
+        if p.kind == "blade":
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+        objs[p.id] = o
+    return objs
 
 
 def _expression_weights(ch: CharacterInShot, f: int) -> dict[str, float]:
@@ -121,12 +102,25 @@ def build(shot: Shot, bible: SeriesBible, chars: dict, locs: dict, profile: Rend
     if profile.line_art:
         look.add_line_art(scene, env)
 
-    actors = {}
+    props = _make_props(shot, scene)
+    specs = {p.id: p for p in shot.props}
+    actors, performances = {}, {}
+    on_twos = bible.style.animate_on_twos
     for ch in shot.characters:
         c = VrmCharacter(ch.id, str(chars[ch.id].model_path()))
-        _animate_body(c, ch, shot, bible.style.fps, bible.style.animate_on_twos)
+        performances[ch.id] = performer.perform(scene, c, ch, shot, bible.style.fps, on_twos, props, specs)
         _animate_face(c, ch, shot, bible.style.fps)
+        if ch.secondary_motion:
+            for chain in chars[ch.id].secondary_chains:
+                ok = secondary.add_chain_as_spring(c, chain.name, chain.bones, chain.stiffness, chain.drag,
+                                                   chain.gravity, chain.hit_radius)
+                if not ok:
+                    print(f"[secondary] cadeia {chain.name} ignorada: ossos não encontrados em {ch.id}")
+            secondary.tune(c)
+            performances[ch.id].secondary = secondary.bake(scene, c, 1, shot.frames, bible.style.fps, on_twos=on_twos)
         actors[ch.id] = c
+    _PERF.clear()
+    _PERF.update(performances)
 
     follow = actors[shot.camera.follow].armature if shot.camera.follow else None
     camera_mod.build(shot.camera, scene, shot.frames, follow)

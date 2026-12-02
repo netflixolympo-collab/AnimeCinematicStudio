@@ -11,3 +11,7 @@ personality: [determinada, silenciosa]
 default_expression: neutral
 continuity:
   figurino: "traje original do modelo"
+# Fase 3 (técnico): cordas da mochila como "partes soltas" para testar física de tecido/cordas.
+secondary_chains:
+  - {name: BagRopeL, bones: [bag_rope_L, bag_rope_L.001, bag_rope_L.002], stiffness: 0.6, drag: 0.35, gravity: 1.0}
+  - {name: BagRopeR, bones: [bag_rope_R, bag_rope_R.001, bag_rope_R.002], stiffness: 0.6, drag: 0.35, gravity: 1.0}

@@ -88,6 +88,16 @@ class CharacterVisual(Strict):
         return self
 
 
+class SpringChain(Strict):
+    """Cadeia de ossos extra com física (tecido solto, cordas, cachecol, mangas)."""
+    name: str
+    bones: list[str]
+    stiffness: float = 1.0
+    drag: float = 0.4
+    gravity: float = 0.6
+    hit_radius: float = 0.02
+
+
 class Character(Strict):
     id: str
     name: str
@@ -116,6 +126,7 @@ class Character(Strict):
     visual: CharacterVisual | None = None
     default_expression: str = "neutral"
     continuity: dict[str, str] = {}  # travas: coisas que NUNCA mudam sem evento registrado
+    secondary_chains: list[SpringChain] = []  # física extra além das spring bones do próprio VRM
 
     def model_path(self) -> Path | None:
         return ROOT / self.model if self.model else None
@@ -145,12 +156,38 @@ class ExpressionKey(Strict):
     weight: float = 1.0
 
 
+ActionType = Literal["idle", "walk", "run", "turn", "look", "jump", "pick", "place", "sit", "stand",
+                     "gesture", "attack", "dodge", "hit", "cast"]
+
+
 class CharacterAction(Strict):
-    type: Literal["idle", "walk", "cast", "look"]
+    type: ActionType
     start: int = 1
     end: int | None = None
-    speed: float = 1.0  # walk: metros/segundo
-    look_yaw_deg: float = 0.0
+    speed: float | None = None  # walk/run: m/s (padrão 1.2 / 3.6)
+    path: list[Vec2] = []  # walk/run: pontos a seguir; para no último
+    to_yaw_deg: float | None = None  # turn: direção final (0 = olhando para -Y)
+    look_at: Vec3 | None = None  # look: ponto no mundo
+    look_yaw_deg: float = 0.0  # look: ângulo relativo ao corpo (se não houver look_at)
+    look_pitch_deg: float = 0.0
+    height: float = 0.45  # jump: altura do salto (m)
+    distance: float = 0.0  # jump/attack: avanço (m)
+    direction: Literal["left", "right", "back", "forward"] = "left"  # dodge / hit
+    name: str = "wave"  # gesture: wave | point | nod | shrug | bow
+    prop: str | None = None  # pick/place: id do objeto
+    place_at: Vec3 | None = None  # place: onde soltar
+    seat: str | None = None  # sit: id do assento
+
+
+class Prop(Strict):
+    """Objeto de cena simples para testes (caixa, lâmina, assento, esfera)."""
+    id: str
+    kind: Literal["box", "blade", "seat", "orb"]
+    position: Vec3 = (0.0, 0.0, 0.0)
+    size: Vec3 = (0.2, 0.2, 0.2)
+    yaw_deg: float = 0.0
+    held_by: str | None = None  # id do personagem que segura desde o início (ex.: lâmina)
+    hand: Literal["left", "right"] = "right"
 
 
 class CharacterInShot(Strict):
@@ -161,6 +198,7 @@ class CharacterInShot(Strict):
     expressions: list[ExpressionKey] = []
     blink: bool = True
     talking: list[tuple[int, int]] = []  # intervalos de frames com boca animada (placeholder até o lip sync)
+    secondary_motion: bool = True  # física de cabelo/partes soltas (spring bones), assada frame a frame
 
 
 class CameraKey(Strict):
@@ -185,6 +223,7 @@ class Shot(Strict):
     frames: int = Field(gt=0)
     characters: list[CharacterInShot]
     camera: Camera
+    props: list[Prop] = []
 
     @model_validator(mode="after")
     def _frames_in_range(self):
