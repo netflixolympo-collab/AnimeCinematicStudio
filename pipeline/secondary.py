@@ -6,7 +6,11 @@ colisores de esfera/cápsula). O add-on simula em tempo real ao trocar de frame;
 simulador em passos de 1/60 s e gravamos as rotações resultantes como keyframes.
 
 Extras deste módulo:
-- limite de ângulo por junta (evita oscilação exagerada e atravessamento extremo);
+- CATEGORIAS por cadeia (Fase 3.1): cabelo, saia, manga, cachecol, acessório — cada uma com amortecimento,
+  rigidez e limite angular próprios. Detectadas pelo nome (convenção VRoid: Hair, Skirt, TopsUpperLeg,
+  TopsUpperArm/Sleeve, Muffler/Scarf, Bust…) ou definidas na ficha técnica;
+- limite angular SINCRONIZADO com o simulador: ao limitar uma junta, a posição da ponta também é escrita no
+  estado interno do add-on (senão a simulação continua de onde estava e o limite "briga" com ela = tremulação);
 - pré-aquecimento (warm-up) para o cabelo já começar assentado no frame 1;
 - adicionar cadeias extras (ex.: cordas da mochila do Seed-san, futuramente mangas/cachecol).
 """
@@ -25,6 +29,33 @@ def _handler_module():
 
 MIN_BONE_LEN = 0.001  # m: ossos menores que isso deixam a simulação instável (divisão por ~0)
 
+# Parâmetros por categoria. drag_min = amortecimento mínimo; stiffness_scale multiplica a rigidez do modelo;
+# limit = desvio máximo (graus) em relação ao repouso — alto o bastante para movimento legítimo (saia empurrada
+# pela coxa, cabelo esvoaçando na corrida), servindo só como proteção contra explosão numérica.
+CATEGORIES = {
+    "hair": {"drag_min": 0.45, "stiffness_scale": 1.3, "limit": 120.0},
+    "skirt": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 130.0},
+    "sleeve": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 110.0},
+    "scarf": {"drag_min": 0.30, "stiffness_scale": 0.8, "limit": 160.0},
+    "accessory": {"drag_min": 0.40, "stiffness_scale": 1.0, "limit": 100.0},
+}
+_RULES = [  # (trecho do nome, categoria) — primeira que casar vence; nomes comparados em minúsculas
+    ("hair", "hair"), ("bang", "hair"), ("ponytail", "hair"),
+    ("skirt", "skirt"), ("upperleg", "skirt"), ("tops_leg", "skirt"), ("coat", "skirt"),
+    ("sleeve", "sleeve"), ("upperarm", "sleeve"), ("lowerarm", "sleeve"),
+    ("scarf", "scarf"), ("muffler", "scarf"), ("mufla", "scarf"), ("cachecol", "scarf"),
+]
+
+
+def categorize(name: str, overrides: dict[str, str] | None = None) -> str:
+    if overrides and name in overrides:
+        return overrides[name]
+    low = name.lower()
+    for key, cat in _RULES:
+        if key in low:
+            return cat
+    return "accessory"
+
 
 def audit_springs(c: VrmCharacter) -> dict:
     """Auditoria do rig de física: juntas degeneradas (comprimento ~0) e cadeias sem colisor."""
@@ -37,7 +68,11 @@ def audit_springs(c: VrmCharacter) -> dict:
             degenerate.append(spring.vrm_name)
         if len(spring.collider_groups) == 0:
             no_colliders.append(spring.vrm_name)
-    return {"springs": len(sb.springs), "degenerate": degenerate, "no_colliders": no_colliders}
+    cats: dict[str, int] = {}
+    for spring in sb.springs:
+        cat = categorize(spring.vrm_name, getattr(c, "spring_categories", None))
+        cats[cat] = cats.get(cat, 0) + 1
+    return {"springs": len(sb.springs), "degenerate": degenerate, "no_colliders": no_colliders, "categories": cats}
 
 
 def spring_joint_bones(c: VrmCharacter, skip_springs: set[str] | None = None) -> list[str]:
@@ -71,17 +106,39 @@ def add_chain_as_spring(c: VrmCharacter, name: str, bone_names: list[str], stiff
     return True
 
 
-def tune(c: VrmCharacter, drag_min: float = 0.35, stiffness_scale: float = 1.0):
-    """Arrasto mínimo (amortecimento) para o retorno ao repouso não 'quicar' demais."""
+def tune(c: VrmCharacter, overrides: dict[str, str] | None = None) -> dict[str, str]:
+    """Ajuste POR CATEGORIA (amortecimento mínimo e rigidez). Retorna {cadeia: categoria}."""
     sb = c.armature.data.vrm_addon_extension.spring_bone1
+    c.spring_categories = overrides or {}
+    chosen = {}
     for spring in sb.springs:
+        cat = categorize(spring.vrm_name, overrides)
+        p = CATEGORIES[cat]
+        chosen[spring.vrm_name] = cat
         for j in spring.joints:
-            j.drag_force = max(j.drag_force, drag_min)
-            j.stiffness *= stiffness_scale
+            j.drag_force = max(j.drag_force, p["drag_min"])
+            j.stiffness *= p["stiffness_scale"]
+    return chosen
+
+
+def _joint_index(c: VrmCharacter, skip: set[str]) -> dict[str, tuple]:
+    """osso -> (categoria, junta seguinte do simulador) para sincronizar o estado ao limitar."""
+    sb = c.armature.data.vrm_addon_extension.spring_bone1
+    out = {}
+    for spring in sb.springs:
+        if spring.vrm_name in skip:
+            continue
+        cat = categorize(spring.vrm_name, getattr(c, "spring_categories", None))
+        joints = list(spring.joints)
+        for i, j in enumerate(joints):
+            if j.node.bone_name:
+                nxt = joints[i + 1] if i + 1 < len(joints) else None
+                out.setdefault(j.node.bone_name, (cat, nxt))
+    return out
 
 
 def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
-         max_angle_deg: float = 80.0, warmup_s: float = 1.0, on_twos: bool = False) -> dict:
+         max_angle_deg: float | None = None, warmup_s: float = 1.0, on_twos: bool = False) -> dict:
     """Simula e grava keyframes nas juntas de spring. Retorna estatísticas para os testes."""
     h = _handler_module()
     arm = c.armature
@@ -109,7 +166,9 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
                         stepped.append(kp)
     sb.enable_animation = True
     per_bone_max: dict[str, float] = {}
-    stats = {"bones": len(bones), "max_deflection_deg": 0.0, "clamped": 0, "energy": [], "audit": audit}
+    stats = {"bones": len(bones), "max_deflection_deg": 0.0, "clamped": 0, "energy": [], "audit": audit,
+             "clamped_by_category": {}, "max_by_category": {}}
+    jidx = _joint_index(c, set(audit["degenerate"]))
     prev_q = {}
     try:
         ctx = bpy.context
@@ -126,14 +185,21 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
                     h.update_pose_bone_rotations(ctx, 1 / 60)
                     acc -= 1.0
             e_sum = 0.0
+            clamped_now = []
             for b in bones:
                 pb = arm.pose.bones[b]
                 qv = pb.rotation_quaternion
                 ang = rest[b].rotation_difference(qv).angle * 57.2958
-                if ang > max_angle_deg:
-                    pb.rotation_quaternion = rest[b].slerp(qv, max_angle_deg / ang)
+                ang = min(ang, 360.0 - ang)
+                cat, nxt = jidx.get(b, ("accessory", None))
+                limit = max_angle_deg if max_angle_deg is not None else CATEGORIES[cat]["limit"]
+                stats["max_by_category"][cat] = round(max(stats["max_by_category"].get(cat, 0.0), ang), 1)
+                if ang > limit:
+                    pb.rotation_quaternion = rest[b].slerp(qv, limit / ang)
                     stats["clamped"] += 1
-                    ang = max_angle_deg
+                    stats["clamped_by_category"][cat] = stats["clamped_by_category"].get(cat, 0) + 1
+                    clamped_now.append((b, nxt))
+                    ang = limit
                 stats["max_deflection_deg"] = max(stats["max_deflection_deg"], ang)
                 per_bone_max[b] = max(per_bone_max.get(b, 0.0), ang)
                 if b in prev_q:
@@ -143,6 +209,15 @@ def bake(scene, c: VrmCharacter, frame_start: int, frame_end: int, fps: int,
                 if not on_twos or (f - frame_start) % 2 == 0 or f == frame_end:
                     pb.keyframe_insert("rotation_quaternion", frame=f)
             stats["energy"].append(round(e_sum / max(1, len(bones)), 3))  # graus/frame médios das juntas
+            if clamped_now:  # sincroniza: a ponta limitada vira o estado do simulador (sem velocidade "fantasma")
+                bpy.context.view_layer.update()
+                for b, nxt in clamped_now:
+                    if nxt is None:
+                        continue
+                    tail = arm.matrix_world @ arm.pose.bones[b].tail
+                    st = nxt.animation_state
+                    st.current_world_translation = tail
+                    st.previous_world_translation = tail
     finally:
         for kp in stepped:
             kp.interpolation = "CONSTANT"

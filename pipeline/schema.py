@@ -96,6 +96,7 @@ class SpringChain(Strict):
     drag: float = 0.4
     gravity: float = 0.6
     hit_radius: float = 0.02
+    category: Literal["hair", "skirt", "sleeve", "scarf", "accessory"] | None = None
 
 
 class Character(Strict):
@@ -127,6 +128,7 @@ class Character(Strict):
     default_expression: str = "neutral"
     continuity: dict[str, str] = {}  # travas: coisas que NUNCA mudam sem evento registrado
     secondary_chains: list[SpringChain] = []  # física extra além das spring bones do próprio VRM
+    spring_categories: dict[str, Literal["hair", "skirt", "sleeve", "scarf", "accessory"]] = {}  # cadeia -> categoria
 
     def model_path(self) -> Path | None:
         return ROOT / self.model if self.model else None

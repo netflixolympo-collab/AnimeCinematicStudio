@@ -115,7 +115,9 @@ def build(shot: Shot, bible: SeriesBible, chars: dict, locs: dict, profile: Rend
                                                    chain.gravity, chain.hit_radius)
                 if not ok:
                     print(f"[secondary] cadeia {chain.name} ignorada: ossos não encontrados em {ch.id}")
-            secondary.tune(c)
+            overrides = {chain.name: chain.category for chain in chars[ch.id].secondary_chains if chain.category}
+            overrides.update(chars[ch.id].spring_categories)
+            secondary.tune(c, overrides)
             performances[ch.id].secondary = secondary.bake(scene, c, 1, shot.frames, bible.style.fps, on_twos=on_twos)
         actors[ch.id] = c
     _PERF.clear()
