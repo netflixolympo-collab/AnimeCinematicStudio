@@ -5,6 +5,7 @@
   assemble <shots.yaml> [--profile ...]          concatena os planos renderizados
   story-check                                   valida bíblia, fichas, cenários, temporada e continuidade
   bible                                         gera docs/bible/BIBLIA.md e docs/bible/paletas.svg
+  check-model <arquivo.vrm>                     verifica compatibilidade do modelo (Fase 3.1)
 """
 from __future__ import annotations
 
@@ -32,7 +33,16 @@ def main(argv=None):
     a.add_argument("--profile", default="preview")
     sub.add_parser("story-check")
     sub.add_parser("bible")
+    cm = sub.add_parser("check-model")
+    cm.add_argument("vrm", type=Path)
     args = ap.parse_args(argv)
+
+    if args.cmd == "check-model":
+        from . import compat
+
+        rep = compat.check_model(args.vrm)
+        print(rep.text())
+        return 0 if rep.ok else 2
 
     if args.cmd in ("story-check", "bible"):
         from . import bible

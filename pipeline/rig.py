@@ -21,11 +21,26 @@ HUMANOID = [
 
 
 class VrmCharacter:
-    def __init__(self, char_id: str, filepath: str):
+    def __init__(self, char_id: str, filepath: str, check: bool = True):
+        """Importa o VRM. Com check=True, roda o verificador de compatibilidade (Fase 3.1) e recusa o modelo
+        com mensagens claras se houver ERRO; AVISOS são impressos."""
+        from pathlib import Path
+
+        from . import compat
+
+        report = compat.CompatReport(model=Path(filepath).name)
+        if check:
+            compat.check_file(Path(filepath), report)
+            if not report.ok:
+                raise compat.IncompatibleModel(report)
         before = set(bpy.data.objects)
         res = bpy.ops.import_scene.vrm(filepath=filepath)
         if res != {"FINISHED"}:
-            raise RuntimeError(f"falha ao importar {filepath}: {res}")
+            # descobre a causa real (licença, formato) em vez de só "CANCELLED"
+            why = compat.CompatReport(model=Path(filepath).name)
+            compat.check_file(Path(filepath), why)
+            detail = "; ".join(str(f) for f in why.findings) or "o add-on cancelou sem detalhar (veja o log [VRM Add-on])"
+            raise RuntimeError(f"falha ao importar {filepath}: {res}. Causa: {detail}")
         new = [o for o in bpy.data.objects if o not in before]
         self.id = char_id
         self.armature = next(o for o in new if o.type == "ARMATURE")
@@ -43,6 +58,14 @@ class VrmCharacter:
         self._expr = ext.expressions
         for pb in self.armature.pose.bones:
             pb.rotation_mode = "QUATERNION"
+        self.compat = report
+        if check:
+            compat.check_rig(self, report)
+            if not report.ok:
+                raise compat.IncompatibleModel(report)
+            for f in report.findings:
+                if f.level == compat.AVISO:
+                    print(f"[compat] {char_id}: {f}")
 
     # ----- ossos -----
     def pbone(self, humanoid: str):

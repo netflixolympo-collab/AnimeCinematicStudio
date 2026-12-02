@@ -7,3 +7,6 @@ out/
 .pytest_cache/
 Thumbs.db
 .DS_Store
+
+# modelos de TESTE baixados de fontes externas (nunca versionados): tools/fetch_test_models.py
+assets/_external/
