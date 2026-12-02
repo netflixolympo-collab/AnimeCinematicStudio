@@ -8,7 +8,7 @@ from pathlib import Path
 GRADES = {
     # contraste levemente alto, pretos azulados, vinheta: fantasia sombria
     "dark_fantasy": "eq=contrast=1.08:saturation=1.05:gamma=0.97,"
-                    "colorbalance=bs=0.04:ms=0.01:hs=-0.02,vignette=PI/5",
+                    "colorbalance=bs=0.04:bm=0.015:rh=-0.01:bh=0.02,vignette=PI/5",
     "none": "null",
 }
 
