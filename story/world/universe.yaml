@@ -1,15 +1,15 @@
 # BÍBLIA DO UNIVERSO — fonte da verdade narrativa. STATUS: PROPOSTA (aguardando aprovação).
-# Nomes marcados como "provisório" podem ser trocados para bater com o MMORPG no Roblox.
+# YAMIKAZE é um universo ORIGINAL E INDEPENDENTE: não se conecta a nenhum outro projeto, jogo ou franquia.
 
 working_title: "YAMIKAZE — O Selo Partido"   # provisório
-game_name: "[NOME DO MMORPG NO ROBLOX]"       # a definir com você
+ip_notice: "Universo original e independente. Mitologia, geografia, personagens e história são exclusivos de YAMIKAZE e não reutilizam nada de outros projetos."
 format:
-  purpose: "Série de episódios curtos que divulgam o MMORPG: cada episódio mostra o mundo e uma habilidade das classes Ninja e Mago."
+  purpose: "Série original de anime cinematográfico em episódios curtos; cada episódio avança a história e destaca uma técnica Ninja ou Mago."
   episode_length_s: [60, 90]
   aspect_ratios: ["16:9 (YouTube)", "9:16 (Shorts/TikTok/Reels — corte vertical do mesmo plano)"]
-  audience: "Jogadores de Roblox, 10–17 anos e fãs de anime"
+  audience: "Adolescentes (12+) e fãs de anime e fantasia oriental"
   content_rating: "Livre para 12+: tensão e combate intensos, sem sangue, sem morte mostrada em detalhe. Ferimentos aparecem como rachaduras de tinta, cinzas e luz."
-  call_to_action: "Cada episódio termina com a escolha 'Ninja ou Mago?' e o nome do jogo."
+  episode_ending: "Cada episódio termina com um gancho e o cartão de título YAMIKAZE."
 
 premise: >
   Há mil anos, o céu de Yamikaze foi costurado com oito fios de luz para prender o Eclipse Faminto.
@@ -87,9 +87,9 @@ power_system:
       animation_language: "Movimentos amplos e circulares, como caligrafia; o pincel sempre lidera o corpo; poses altas e abertas."
     combo:
       name: "Luz e Sombra (técnica conjunta)"
-      description: "O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atravessar o campo. É a assinatura da dupla e o gancho de divulgação das duas classes jogando juntas."
+      description: "O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atravessar o campo. É a assinatura visual da dupla."
       visual_fx: "Tela dividida em dourado e violeta; o Selo vira lua cheia atrás da silhueta da Ninja."
-  game_tie_in: "Os nomes das técnicas são provisórios: trocar pelos nomes das habilidades reais do MMORPG."
+  gameplay_note: "Ninja e Mago também funcionam como conceitos de gameplay (classes) caso YAMIKAZE ganhe uma adaptação em jogo no futuro; a história não depende de nenhum jogo."
 
 # ---------------- FACÇÕES ----------------
 factions:
@@ -114,7 +114,7 @@ factions:
   - id: kazahana
     name: "Povo de Kazahana"
     type: civis
-    summary: "Vila portuária de lanternas e pontes; ponto de partida (equivalente ao hub do jogo)."
+    summary: "Vila portuária de lanternas e pontes; ponto de partida da série."
     symbol: "Lanterna de papel com flor de vento."
     colors: ["#ffb35c", "#7b2d26", "#24304f"]
 

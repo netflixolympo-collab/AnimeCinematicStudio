@@ -2,17 +2,17 @@
 
 > Documento GERADO a partir de `story/` (`python -m pipeline bible`). Não edite aqui: edite os YAML.
 
-**Jogo:** [NOME DO MMORPG NO ROBLOX]  
+**Propriedade:** Universo original e independente. Mitologia, geografia, personagens e história são exclusivos de YAMIKAZE e não reutilizam nada de outros projetos.  
 **Status:** proposta, aguardando aprovação.
 
 ## 1. Formato
 
-- **purpose:** Série de episódios curtos que divulgam o MMORPG: cada episódio mostra o mundo e uma habilidade das classes Ninja e Mago.
+- **purpose:** Série original de anime cinematográfico em episódios curtos; cada episódio avança a história e destaca uma técnica Ninja ou Mago.
 - **episode_length_s:** 60, 90
 - **aspect_ratios:** 16:9 (YouTube), 9:16 (Shorts/TikTok/Reels — corte vertical do mesmo plano)
-- **audience:** Jogadores de Roblox, 10–17 anos e fãs de anime
+- **audience:** Adolescentes (12+) e fãs de anime e fantasia oriental
 - **content_rating:** Livre para 12+: tensão e combate intensos, sem sangue, sem morte mostrada em detalhe. Ferimentos aparecem como rachaduras de tinta, cinzas e luz.
-- **call_to_action:** Cada episódio termina com a escolha 'Ninja ou Mago?' e o nome do jogo.
+- **episode_ending:** Cada episódio termina com um gancho e o cartão de título YAMIKAZE.
 
 ## 2. Premissa
 
@@ -87,18 +87,18 @@ Toda pessoa tem uma Centelha (luz interior). Ninjas a escondem e a movem pelas s
 - **Animação:** Movimentos amplos e circulares, como caligrafia; o pincel sempre lidera o corpo; poses altas e abertas.
 
 ### Luz e Sombra (técnica conjunta)
-O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atravessar o campo. É a assinatura da dupla e o gancho de divulgação das duas classes jogando juntas.
+O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atravessar o campo. É a assinatura visual da dupla.
 
 *Na tela:* Tela dividida em dourado e violeta; o Selo vira lua cheia atrás da silhueta da Ninja.
 
-> Os nomes das técnicas são provisórios: trocar pelos nomes das habilidades reais do MMORPG.
+> Ninja e Mago também funcionam como conceitos de gameplay (classes) caso YAMIKAZE ganhe uma adaptação em jogo no futuro; a história não depende de nenhum jogo.
 
 ## 5. Facções e criaturas
 
 - **Clã Shiranami (Onda Branca)** (ninja) — Clã ninja que guardava os pilares do sul. Exterminado há 12 anos numa noite de eclipse parcial (Akane tinha 5, Jin 6); Akane é a última. *Símbolo:* Onda branca dentro de um círculo partido. — `#1b1530` `#e9e6f2` `#b1202f`
 - **Academia do Selo Lunar** (mago) — Monastério-escola nas montanhas onde Magos estudam os Oito Fios. Burocrática e dividida entre esconder ou revelar a verdade. *Símbolo:* Lua crescente atravessada por um pincel. — `#f4ecd8` `#1f2f6b` `#d4a537`
 - **A Corte Cinzenta** (vilões) — Seguidores do Xogum Cinzento: guerreiros que trocaram memórias por poder e Utsuro domados. Querem 'um mundo sem dor' — sem lembranças. *Símbolo:* Máscara noh rachada sobre um sol negro. — `#2a2a2e` `#7a7a80` `#ff5a1f`
-- **Povo de Kazahana** (civis) — Vila portuária de lanternas e pontes; ponto de partida (equivalente ao hub do jogo). *Símbolo:* Lanterna de papel com flor de vento. — `#ffb35c` `#7b2d26` `#24304f`
+- **Povo de Kazahana** (civis) — Vila portuária de lanternas e pontes; ponto de partida da série. *Símbolo:* Lanterna de papel com flor de vento. — `#ffb35c` `#7b2d26` `#24304f`
 - **Utsuro (os Ocos)** — Pessoas, animais ou objetos cuja Centelha foi devorada. Corpos de tinta escorrendo com um buraco brilhante no peito. Não sangram: rachaduras de tinta e cinzas. Níveis: Fiapo (pequeno, em bando), Casca (tamanho humano), Colosso (gigante, chefe de arco). *Regra visual:* Sempre preto-tinta com núcleo laranja-brasa; contorno tremido (Line Art com ruído).
 
 ## 6. Elenco (fichas — PROPOSTAS)
@@ -203,7 +203,7 @@ O Mago acende um Selo; a luz projeta sombras; a Ninja usa essas sombras para atr
 | Personalidade | brava, carinhosa, fofoqueira, sabe mais do que diz, cozinha para todos |
 | Voz | Rouca, ri alto, bronca carinhosa. |
 
-**História:** Dona da Casa de Chá do Vento Florido, ponto de encontro de viajantes (equivalente ao hub/loja do jogo). Ex-informante do Clã Shiranami; salvou Akane na noite do massacre.
+**História:** Dona da Casa de Chá do Vento Florido, ponto de encontro de viajantes e coração da vila. Ex-informante do Clã Shiranami; salvou Akane na noite do massacre.
 
 **Quer:** Manter a vila viva e Akane longe de vinganças.  
 **Teme:** Enterrar mais uma geração.  
@@ -479,7 +479,7 @@ Castelo japonês de pedra negra sobre um mar de cinzas, torres tortas, trono de 
 - Construção: planejado (fase 4)
 
 ### Vila Portuária de Kazahana
-Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares de lanternas de papel e um farol-pagode. Ponto de partida da série (equivalente ao hub do jogo).
+Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares de lanternas de papel e um farol-pagode. Ponto de partida da série.
 
 - Iluminação: lanternas
 - Marcos: Casa de Chá do Vento Florido (Hisae); farol-pagode de cinco andares; ponte vermelha grande; mercado flutuante
@@ -558,8 +558,8 @@ Durante o Festival das Lanternas, o céu racha e Utsuro caem sobre Kazahana; Aka
 
 - Personagens: akane, hisae, haru
 - Cenários: kazahana
-- Vitrine do jogo: ninja → Passo de Sombra, Dança das Luas Crescentes
-- Gancho: Quem é o mago? — 'Ninja ou Mago? Escolha seu caminho em [JOGO].'
+- Técnica em destaque: ninja → Passo de Sombra, Dança das Luas Crescentes
+- Gancho: Quem é o mago no alto da ponte?
 
 #### EP02 — Pincel de Luz
 Haru tenta curar um Utsuro em vez de destruí-lo; Akane acha loucura, até ver um rosto voltar.
@@ -571,7 +571,7 @@ Haru tenta curar um Utsuro em vez de destruí-lo; Akane acha loucura, até ver u
 
 - Personagens: haru, tsumugi, akane
 - Cenários: kazahana
-- Vitrine do jogo: mago → Selo de Luz, Círculo do Nome Verdadeiro
+- Técnica em destaque: mago → Selo de Luz, Círculo do Nome Verdadeiro
 - Gancho: Uma risada cantada ecoa entre os barcos.
 
 #### EP03 — O Marionetista
@@ -584,7 +584,7 @@ Mukuro ataca a casa de chá usando os moradores-Utsuro como marionetes; a casa d
 
 - Personagens: mukuro, akane, haru, hisae, tsumugi
 - Cenários: kazahana
-- Vitrine do jogo: ninja → Véu de Vento
+- Técnica em destaque: ninja → Véu de Vento
 - Gancho: Mukuro foge levando um fio dourado: 'O Xogum manda lembranças.'
 - **Continuidade:** kazahana.casa_de_cha → destruída
 
@@ -598,7 +598,7 @@ Na ponte vermelha, a dupla descobre que o Selo de Haru cria sombras que Akane po
 
 - Personagens: akane, haru, tsumugi, mukuro, hisae
 - Cenários: kazahana
-- Vitrine do jogo: ambos → Luz e Sombra (técnica conjunta) — versão inicial
+- Técnica em destaque: ambos → Luz e Sombra (técnica conjunta) — versão inicial
 - Gancho: Fim do Arco 1: a dupla parte ao amanhecer.
 
 ### Arco A2 — A Trilha dos Oito Fios
@@ -614,7 +614,7 @@ Na Academia, Mestra Oboro revela que cada fio do Selo é sustentado pela memóri
 
 - Personagens: oboro, haru, akane, tsumugi
 - Cenários: academia
-- Vitrine do jogo: mago → Grande Selo dos Cinco Pincéis
+- Técnica em destaque: mago → Grande Selo dos Cinco Pincéis
 - Gancho: Um ninja de máscara rachada observa de um telhado.
 
 #### EP06 — Bambu que Sussurra
@@ -627,7 +627,7 @@ Na floresta, Jin enfrenta Akane; ela reconhece o golpe do clã. O cachecol rasga
 
 - Personagens: akane, jin, haru, tsumugi
 - Cenários: floresta_bambu
-- Vitrine do jogo: ninja → Sombra-Espelho, Corte de Cinza (vilão)
+- Técnica em destaque: ninja → Sombra-Espelho, Corte de Cinza (vilão)
 - Gancho: Jin some: 'Akane morreu naquela noite. Eu também.'
 - **Continuidade:** akane.cachecol → ponta esquerda rasgada e mais curta
 
@@ -641,7 +641,7 @@ Tsumugi projeta memórias dos Oito Heróis: Ninjas e Magos selaram o eclipse jun
 
 - Personagens: tsumugi, akane, haru, jin
 - Cenários: temple_ruins
-- Vitrine do jogo: ambos → Lembrança Antiga (lore)
+- Técnica em destaque: ambos → Lembrança Antiga (lore)
 - Gancho: Mukuro chega ao Sexto Pilar.
 
 #### EP08 — O Nome Verdadeiro de Mukuro
@@ -654,7 +654,7 @@ Combo completo Luz e Sombra derrota Mukuro; o Círculo de Haru revela que ele er
 
 - Personagens: akane, haru, tsumugi, mukuro
 - Cenários: temple_ruins
-- Vitrine do jogo: ambos → Luz e Sombra (técnica conjunta), Onda Branca
+- Técnica em destaque: ambos → Luz e Sombra (técnica conjunta), Onda Branca
 - Gancho: Fim do Arco 2: no céu, o quarto fio se rompe.
 - **Continuidade:** haru.mecha_branca → duas mechas brancas
 
@@ -670,7 +670,7 @@ A dupla atravessa a ponte de correntes até a Fortaleza do Sol Negro; Oboro vai 
 
 - Personagens: akane, haru, tsumugi, oboro
 - Cenários: fortaleza_eclipse
-- Vitrine do jogo: mago → Chuva de Nanquim
+- Técnica em destaque: mago → Chuva de Nanquim
 - Gancho: O trono vazio. Uma voz dupla: 'Bem-vindos, filhos do Selo.'
 
 #### EP10 — O Xogum Cinzento
@@ -683,7 +683,7 @@ O Xogum revela seu plano e corta o laço entre Akane e Haru: ela esquece quem el
 
 - Personagens: xogum_cinzento, akane, haru, jin, tsumugi
 - Cenários: fortaleza_eclipse
-- Vitrine do jogo: vilao → Corte do Fio, Sol Negro
+- Técnica em destaque: vilao → Corte do Fio, Sol Negro
 - Gancho: Jin hesita com a espada sobre Akane.
 - **Continuidade:** jin.mascara → racha maior
 
@@ -697,7 +697,7 @@ Jin trai o Xogum para salvar Akane; Haru reescreve o laço cortado usando o cach
 
 - Personagens: jin, akane, haru, xogum_cinzento, tsumugi
 - Cenários: fortaleza_eclipse
-- Vitrine do jogo: ambos → Luz e Sombra — versão final
+- Técnica em destaque: ambos → Luz e Sombra — versão final
 - Gancho: A Fenda se abre sobre o mar inteiro.
 - **Continuidade:** jin.mascara → caiu; rosto inteiro visível
 
@@ -712,8 +712,8 @@ Na Fenda, Oboro oferece sua memória para segurar o Sétimo Fio; o Xogum é engo
 
 - Personagens: oboro, akane, haru, tsumugi, xogum_cinzento, hisae
 - Cenários: fenda_eclipse, kazahana
-- Vitrine do jogo: ambos → Grande Selo dos Cinco Pincéis, Luz e Sombra
-- Gancho: Fim da temporada: 'Restam quatro fios.' — chamada para o jogo.
+- Técnica em destaque: ambos → Grande Selo dos Cinco Pincéis, Luz e Sombra
+- Gancho: Fim da temporada: 'Restam quatro fios.' — cartão de título e prévia da 2ª temporada.
 - **Continuidade:** kazahana.casa_de_cha → reconstruída
 - **Continuidade:** xogum_cinzento.mascara → parte inferior quebrada
 - **Continuidade:** haru.mecha_branca → franja metade branca

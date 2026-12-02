@@ -35,7 +35,7 @@ episodes:
     characters: [akane, hisae, haru]
     locations: [kazahana]
     showcase: {class: ninja, skills: ["Passo de Sombra", "Dança das Luas Crescentes"]}
-    hook: "Quem é o mago? — 'Ninja ou Mago? Escolha seu caminho em [JOGO].'"
+    hook: "Quem é o mago no alto da ponte?"
   - id: EP02
     arc: A1
     title: "Pincel de Luz"
@@ -188,7 +188,7 @@ episodes:
     characters: [oboro, akane, haru, tsumugi, xogum_cinzento, hisae]
     locations: [fenda_eclipse, kazahana]
     showcase: {class: ambos, skills: ["Grande Selo dos Cinco Pincéis", "Luz e Sombra"]}
-    hook: "Fim da temporada: 'Restam quatro fios.' — chamada para o jogo."
+    hook: "Fim da temporada: 'Restam quatro fios.' — cartão de título e prévia da 2ª temporada."
     continuity_events:
       - {location: kazahana, key: casa_de_cha, change: "reconstruída"}
       - {character: xogum_cinzento, key: mascara, change: "parte inferior quebrada"}

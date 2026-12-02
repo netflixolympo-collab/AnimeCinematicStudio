@@ -46,7 +46,7 @@ class ComboInfo(Strict):
 class PowerSystem(Strict):
     centelha: str
     classes: dict[str, Any]
-    game_tie_in: str = ""
+    gameplay_note: str = ""
 
     @model_validator(mode="after")
     def _classes(self):
@@ -83,7 +83,7 @@ class Creature(Strict):
 
 class Universe(Strict):
     working_title: str
-    game_name: str
+    ip_notice: str
     format: dict[str, Any]
     premise: str
     themes: list[str]
@@ -268,7 +268,7 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
     a = L.append
     a(f"# {uni.working_title} — Bíblia da Série\n")
     a("> Documento GERADO a partir de `story/` (`python -m pipeline bible`). Não edite aqui: edite os YAML.\n")
-    a(f"**Jogo:** {uni.game_name}  \n**Status:** proposta, aguardando aprovação.\n")
+    a(f"**Propriedade:** {uni.ip_notice}  \n**Status:** proposta, aguardando aprovação.\n")
     a("## 1. Formato\n")
     for k, v in uni.format.items():
         a(f"- **{k}:** {v if not isinstance(v, list) else ', '.join(map(str, v))}")
@@ -292,8 +292,8 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
     if "combo" in ps.classes:
         co = ComboInfo(**ps.classes["combo"])
         a(f"### {co.name}\n{co.description}\n\n*Na tela:* {co.visual_fx}\n")
-    if ps.game_tie_in:
-        a(f"> {ps.game_tie_in}\n")
+    if ps.gameplay_note:
+        a(f"> {ps.gameplay_note}\n")
     a("## 5. Facções e criaturas\n")
     for f in uni.factions:
         a(f"- **{f.name}** ({f.type}) — {f.summary} *Símbolo:* {f.symbol} — {' '.join(f'`{c}`' for c in f.colors)}")
@@ -344,7 +344,7 @@ def write_markdown(out: Path = DOCS / "BIBLIA.md") -> Path:
                 a(f"#### {e.id} — {e.title}\n{e.logline}\n")
                 a("\n".join(f"{i}. {b}" for i, b in enumerate(e.beats, 1)))
                 a(f"\n- Personagens: {', '.join(e.characters)}\n- Cenários: {', '.join(e.locations)}"
-                  f"\n- Vitrine do jogo: {e.showcase.class_} → {', '.join(e.showcase.skills)}\n- Gancho: {e.hook}")
+                  f"\n- Técnica em destaque: {e.showcase.class_} → {', '.join(e.showcase.skills)}\n- Gancho: {e.hook}")
                 for ev in e.continuity_events:
                     a(f"- **Continuidade:** {ev.character or ev.location}.{ev.key} → {ev.change}")
                 a("")

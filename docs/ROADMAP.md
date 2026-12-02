@@ -12,11 +12,19 @@
 | 7 | Elenco definitivo no VRoid Studio (Windows) substituindo a dublê Seed-san | Windows | ⏸ |
 | 8 | Primeiro episódio curto | Ambos | ⏸ só com aprovação explícita |
 
+## Decisões registradas
+- **02/12/2026:** YAMIKAZE é um universo **original e independente**. Não se conecta a nenhum outro projeto, jogo ou franquia
+  nem reutiliza mitologia, geografia, personagens ou história de outros projetos. Ninja e Mago permanecem como conceitos
+  de gameplay (classes), sem vínculo de divulgação.
+- **02/12/2026:** a usuária escolheu seguir com a proposta original: Amaori, Kurohami, Centelha, Oito Fios; Akane e Haru
+  como protagonistas; os 8 personagens; os 6 cenários; os 3 arcos e os 12 episódios. **Tudo continua como PROPOSTA até a
+  aprovação final** — nada de modelos, fase 3 ou episódios antes disso.
+
 ## Aprovação da Fase 2 (checklist)
 Cada item pode ser aprovado, ajustado ou recusado separadamente. Ao aprovar uma ficha, o `status` muda de `proposta` para `aprovado`
 e só então ela pode ganhar modelo 3D (fase 7, VRoid no Windows).
 
-- [ ] Título provisório "YAMIKAZE — O Selo Partido" e nome do jogo
+- [ ] Título "YAMIKAZE — O Selo Partido" e posição como universo original e independente
 - [ ] Mitologia (Amaori, Kurohami, Oito Fios, Centelha)
 - [ ] Sistema de poder: Ninja (Caminho da Sombra) e Mago (Caminho do Selo) + técnica conjunta
 - [ ] Fichas: Akane, Haru, Tsumugi, Oboro, Jin, Xogum Cinzento, Mukuro, Hisae

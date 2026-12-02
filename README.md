@@ -1,6 +1,7 @@
 # AnimeCinematicStudio
 
 Estúdio automatizado de animação **anime 3D cinematográfico de fantasia sombria**, feito para ser dirigido pelo Claude Code.
+Primeira série: **YAMIKAZE — O Selo Partido**, um universo original e independente.
 A história é escrita em arquivos YAML; a pipeline em Python monta cada plano no **Blender (como biblioteca, sem interface)**,
 anima personagens **com esqueleto de verdade** (não só imagens com movimento de câmera), renderiza e monta o vídeo com ffmpeg.
 

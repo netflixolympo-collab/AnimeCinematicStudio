@@ -4,7 +4,7 @@ status: proposta
 generator: planejado
 lighting_mood: lanternas
 region: kazahana
-description: "Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares de lanternas de papel e um farol-pagode. Ponto de partida da série (equivalente ao hub do jogo)."
+description: "Vila de casas de madeira sobre palafitas, pontes arqueadas vermelhas, milhares de lanternas de papel e um farol-pagode. Ponto de partida da série."
 landmarks: ["Casa de Chá do Vento Florido (Hisae)", "farol-pagode de cinco andares", "ponte vermelha grande", "mercado flutuante"]
 palette: {base: "#24304f", lanternas: "#ffb35c", madeira: "#7b2d26", agua: "#16324a"}
 continuity:
