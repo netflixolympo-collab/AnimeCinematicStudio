@@ -1,0 +1,20 @@
+# Instruções para o Claude neste projeto
+
+## Preferências da usuária
+- Responder em português do Brasil.
+- **Ao final de toda resposta, enviar a resposta também dentro de um bloco de código (```` ```markdown ````) para ela copiar pelo celular.**
+- Respeitar as etapas de aprovação de `docs/ROADMAP.md`: não avançar de fase nem produzir episódios sem aprovação explícita.
+- Não usar serviços pagos ou APIs com custo (ex.: ElevenLabs, geradores de vídeo por IA) sem autorização explícita.
+- Não presumir acesso ao computador Windows dela; tudo que for para Windows vai como script + instrução.
+
+## Regras técnicas
+- A história em `story/` é a fonte da verdade. Mudou a cena? Edite o YAML e re-renderize; nunca edite `.blend` gerado à mão.
+- Personagens existem uma única vez (`assets/characters/<id>/`); nunca duplicar/alterar o modelo por plano.
+- Rotações de osso são escritas no espaço de repouso do armature (personagem olha para -Y, X = esquerda dele, Z = cima);
+  use `VrmCharacter.set_rot` — ver `pipeline/rig.py`.
+- Expressões vêm das ligações do VRM (`expression_targets`), não de nomes de shape keys de um modelo específico.
+- Blender 5.x usa ações em camadas: para F-curves use `camera._fcurves(obj)`.
+- Sempre rodar `uv run python -m pipeline validate ...` e `uv run pytest -q` antes de renderizar.
+- Na nuvem: só perfil `preview`; renderizar um `--still` antes da animação inteira; conferir o quadro visualmente.
+- Todo asset de terceiros precisa de licença registrada em `docs/CREDITOS.md`.
+- Commits pequenos e frequentes; o ambiente de nuvem é efêmero.

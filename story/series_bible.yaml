@@ -1,0 +1,33 @@
+# Bíblia da série: regras globais de tom e visual. Provisória — será definida com você antes do episódio 1.
+title: "AnimeCinematicStudio — Teste Técnico"
+logline: "Uma conjuradora solitária atravessa as ruínas de um templo sob a lua."
+tone: [fantasia sombria, melancólico, cinematográfico, silencioso]
+style:
+  fps: 24
+  animate_on_twos: true      # poses a 12 fps, como no anime; câmera continua suave
+  view_transform: Standard   # cores planas de anime (sem AgX/Filmic)
+  grade: dark_fantasy
+palette:
+  noite: "#0b0f24"
+  pedra: "#33334a"
+  luar: "#a8b8ff"
+  runa: "#7340ff"
+  brasa: "#ff5a1f"
+render_profiles:
+  preview:                   # nuvem (CPU, renderização por software)
+    engine: BLENDER_EEVEE
+    resolution: {width: 480, height: 270}
+    eevee_samples: 3
+    frame_step: 2              # só na nuvem: CPU leva ~1,5 s por amostra
+    volumetrics: false
+    line_art: true
+  final:                     # Windows, GTX 1660 Super (6 GB)
+    engine: BLENDER_EEVEE
+    resolution: {width: 1920, height: 1080}
+    eevee_samples: 64
+    volumetrics: true
+    line_art: true
+visual_rules:
+  - "Personagens nunca são copiados entre planos: sempre importados do arquivo único em assets/characters."
+  - "Luz principal fria (luar), recorte violeta por trás dos personagens."
+  - "Corpo animado em 2s; câmera e expressões faciais suaves."

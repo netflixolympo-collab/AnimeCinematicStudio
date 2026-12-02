@@ -1,0 +1,12 @@
+# Personagem PROVISÓRIO de teste. O elenco real será criado depois (VRoid Studio, no Windows).
+id: seed_san
+name: "Seed-san (teste)"
+model: assets/characters/seed_san/seed_san.vrm
+credit: "Seed-san model by VirtualCast, Inc."
+license: "VRM Public License 1.0 — uso comercial, violência e modificação permitidos; crédito obrigatório"
+role: "dublê técnica"
+height_m: 1.47
+personality: [determinada, silenciosa]
+default_expression: neutral
+continuity:
+  figurino: "traje original do modelo"

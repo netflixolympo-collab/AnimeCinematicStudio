@@ -1,0 +1,79 @@
+"""CLI: python -m pipeline <comando>
+
+  validate <shots.yaml>                         valida esquema e continuidade
+  render <shots.yaml> [--shot ID] [--profile preview|final] [--still N] [--save-blend]
+  assemble <shots.yaml> [--profile ...]          concatena os planos renderizados
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+from . import OUT, schema
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="pipeline")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    v = sub.add_parser("validate")
+    v.add_argument("shots", type=Path)
+    r = sub.add_parser("render")
+    r.add_argument("shots", type=Path)
+    r.add_argument("--shot", action="append")
+    r.add_argument("--profile", default="preview")
+    r.add_argument("--still", type=int)
+    r.add_argument("--save-blend", action="store_true")
+    a = sub.add_parser("assemble")
+    a.add_argument("shots", type=Path)
+    a.add_argument("--profile", default="preview")
+    args = ap.parse_args(argv)
+
+    problems = schema.validate_all(args.shots)
+    if problems:
+        print("PROBLEMAS:\n  - " + "\n  - ".join(problems))
+        return 1
+    if args.cmd == "validate":
+        print("OK: história válida")
+        return 0
+
+    bible = schema.load_bible()
+    shots = schema.load_shots(args.shots)
+    base = OUT / shots.sequence / args.profile
+
+    if args.cmd == "render":
+        from . import assemble, build_shot  # importa bpy só aqui
+
+        prof = bible.render_profiles[args.profile]
+        chars, locs = schema.load_characters(), schema.load_locations()
+        for s in shots.shots:
+            if args.shot and s.id not in args.shot:
+                continue
+            d = base / s.id
+            t0 = time.time()
+            scene = build_shot.build(s, bible, chars, locs, prof, d)
+            if args.save_blend:
+                print("blend:", build_shot.save_blend(d, s.id))
+            res = build_shot.render(scene, d, args.still)
+            if args.still is None:
+                mp4 = assemble.frames_to_mp4(d / "frames", base / f"{s.id}.mp4", bible.style.fps, bible.style.grade)
+                assemble.contact_sheet(mp4, base / f"{s.id}_sheet.png")
+                res = mp4
+            print(f"{s.id}: {res} ({time.time() - t0:.0f}s)")
+        return 0
+
+    if args.cmd == "assemble":
+        from . import assemble
+
+        mp4s = [base / f"{s.id}.mp4" for s in shots.shots]
+        missing = [p for p in mp4s if not p.exists()]
+        if missing:
+            print("faltam renders:", *missing, sep="\n  ")
+            return 1
+        print(assemble.concat(mp4s, base / f"{shots.sequence}.mp4"))
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

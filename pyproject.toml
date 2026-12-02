@@ -1,0 +1,16 @@
+[project]
+name = "anime-cinematic-studio"
+version = "0.1.0"
+description = "Estúdio automatizado de animação anime 3D (fantasia sombria) com Blender como biblioteca Python"
+requires-python = "==3.13.*"   # bpy 5.3 só existe para CPython 3.13
+dependencies = [
+    "bpy==5.3.0",               # Blender completo como módulo Python (Linux, Windows, macOS)
+    "pydantic>=2.8",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

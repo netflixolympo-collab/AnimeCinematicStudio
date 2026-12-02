@@ -1,0 +1,7 @@
+id: temple_ruins
+name: "Ruínas do Templo Lunar"
+generator: procedural_ruins
+seed: 7
+lighting: moonlit
+fog_density: 0.02
+description: "Corredor de colunas partidas que termina num arco; lua baixa ao fundo, runas flutuantes."
